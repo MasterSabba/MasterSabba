@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://mastersabba.github.io/MasterSabba/">
 
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#06080e">
+    <meta name="theme-color" content="#060a16">
     <meta name="mobile-web-app-capable" content="yes">
     
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,7 +21,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -30,21 +30,22 @@
 
     <style>
         :root {
-            --bg-dark: #06080e;
-            --bg-card: rgba(18, 24, 38, 0.8);
-            --bg-card-hover: rgba(26, 35, 56, 0.95);
+            --bg-dark: #050811;
+            --bg-card: rgba(13, 20, 38, 0.84);
+            --bg-card-hover: rgba(19, 30, 56, 0.96);
             --neon-cyan: #00f3ff;
+            --neon-blue: #258cff;
             --neon-purple: #a811ff;
             --neon-pink: #ff0055;
             --neon-green: #00ff66;
             --neon-yellow: #ffb700;
-            --text-primary: #f0f4f8;
-            --text-secondary: #94a3b8;
-            --text-dim: #64748b;
+            --text-primary: #f2f7ff;
+            --text-secondary: #9fb2cc;
+            --text-dim: #687b96;
             --font-heading: 'Orbitron', sans-serif;
             --font-body: 'Rajdhani', sans-serif;
-            --border-glass: 1px solid rgba(255, 255, 255, 0.1);
-            --shadow-neon: 0 0 25px rgba(0, 243, 255, 0.2);
+            --border-glass: 1px solid rgba(110, 215, 255, 0.16);
+            --shadow-neon: 0 0 25px rgba(0, 243, 255, 0.22);
             --admin-red: #ff2a2a;
             --admin-dark-bg: rgba(20, 5, 8, 0.98);
         }
@@ -52,7 +53,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(6, 8, 14, 0.85); }
+        ::-webkit-scrollbar-track { background: rgba(5, 8, 17, 0.9); }
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(var(--neon-purple), var(--neon-cyan));
             border-radius: 3px;
@@ -60,11 +61,15 @@
 
         body {
             background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(168, 17, 255, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(0, 243, 255, 0.12) 0%, transparent 45%),
-                radial-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 28px 28px;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(24, 118, 255, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 82% 20%, rgba(155, 38, 255, 0.22) 0%, transparent 48%),
+                radial-gradient(circle at 50% 65%, rgba(0, 243, 255, 0.11) 0%, transparent 55%),
+                radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+                radial-gradient(rgba(0, 243, 255, 0.16) 1.5px, transparent 1.5px),
+                linear-gradient(180deg, #060b18 0%, #091226 48%, #070b17 100%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 110px 110px, 100% 100%;
+            background-position: 0 0, 0 0, 0 0, 0 0, 28px 34px, 0 0;
             background-attachment: fixed;
             color: var(--text-primary);
             font-family: var(--font-body);
@@ -72,47 +77,56 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
+        /* NAVBAR */
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.75rem 1.5rem;
-            background: rgba(6, 8, 14, 0.88);
-            backdrop-filter: blur(16px);
-            border-bottom: var(--border-glass);
+            padding: 0.72rem 1.5rem;
+            background: rgba(6, 10, 22, 0.86);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.16);
+            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
             position: sticky;
             top: 0;
             z-index: 100;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.6rem;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.65rem;
             font-family: var(--font-heading);
             font-weight: 900;
-            font-size: 1.2rem;
+            font-size: 1.22rem;
+            letter-spacing: 0.5px;
             cursor: pointer;
             user-select: none;
         }
 
         .nav-logo-icon {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-            border-radius: 6px;
+            width: 34px;
+            height: 34px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 243, 255, 0.45);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
         }
 
-        .highlight { color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 243, 255, 0.6); }
+        .highlight {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 14px rgba(0, 243, 255, 0.65);
+        }
 
-        .hub-actions { 
-            display: flex; 
-            gap: 0.45rem; 
-            align-items: center; 
+        .hub-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
             flex-wrap: wrap;
         }
 
@@ -127,7 +141,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
+            gap: 0.42rem;
             position: relative;
         }
 
@@ -142,42 +156,49 @@
         }
 
         .hub-btn {
-            background: rgba(18, 24, 38, 0.88);
+            background: rgba(14, 22, 42, 0.88);
             color: var(--text-primary);
-            border: 1px solid rgba(0, 243, 255, 0.22);
-            padding: 0.48rem 0.85rem;
+            border: 1px solid rgba(0, 243, 255, 0.24);
+            padding: 0.48rem 0.88rem;
             border-radius: 8px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
+            letter-spacing: 0.4px;
         }
 
         .hub-btn:hover {
             border-color: var(--neon-cyan);
             color: var(--neon-cyan);
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.28);
+            transform: translateY(-1px);
         }
 
         .btn-wheel {
-            background: linear-gradient(135deg, #ffb700, #ff8800);
-            color: #000;
-            border: none;
-            box-shadow: 0 0 10px rgba(255, 183, 0, 0.35);
+            background: linear-gradient(135deg, #ffc400, #ff8800);
+            color: #090d16;
+            border: 1px solid rgba(255, 225, 115, 0.55);
+            box-shadow: 0 0 14px rgba(255, 183, 0, 0.35);
         }
         .btn-wheel:hover {
-            color: #000;
-            box-shadow: 0 0 15px rgba(255, 183, 0, 0.65);
+            color: #050811;
+            box-shadow: 0 0 20px rgba(255, 183, 0, 0.65);
             transform: translateY(-1px);
         }
 
         .btn-install {
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
-            color: #fff;
-            border: none;
-            box-shadow: 0 0 10px rgba(168, 17, 255, 0.35);
+            background: linear-gradient(135deg, #9d2bff, #00d9ff);
+            color: #ffffff;
+            border: 1px solid rgba(130, 245, 255, 0.4);
+            box-shadow: 0 0 14px rgba(0, 217, 255, 0.3);
         }
         .btn-install:hover {
-            color: #fff;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.65);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
             transform: translateY(-1px);
+        }
+
+        .btn-shop-accent {
+            border-color: rgba(255, 42, 166, 0.45);
+            box-shadow: inset 0 0 12px rgba(255, 42, 166, 0.14);
         }
 
         .hub-timer-badge {
@@ -188,10 +209,10 @@
             background: rgba(255, 183, 0, 0.15);
             border: 1px solid var(--neon-yellow);
             color: var(--neon-yellow);
-            padding: 0.35rem 0.7rem;
+            padding: 0.38rem 0.72rem;
             border-radius: 8px;
             font-family: var(--font-heading);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: bold;
             line-height: 1;
             animation: pulse-yellow 2s infinite;
@@ -237,108 +258,198 @@
         .btn-claim:disabled { background: rgba(255,255,255,0.1); color: var(--text-dim); box-shadow: none; cursor: not-allowed; }
 
         .btn-play {
-            background: linear-gradient(135deg, var(--neon-cyan), #0066ff);
+            background: linear-gradient(135deg, #1ea7ff, #0066ff);
             color: #fff;
-            padding: 0.5rem 1.1rem;
+            padding: 0.48rem 1.05rem;
             border-radius: 6px;
-            font-size: 0.8rem;
-            box-shadow: 0 4px 15px rgba(0, 243, 255, 0.28);
+            font-size: 0.76rem;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(138, 224, 255, 0.35);
+            box-shadow: 0 4px 16px rgba(0, 145, 255, 0.32);
         }
-        .btn-play:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 243, 255, 0.6); }
+        .btn-play:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.65);
+        }
 
-        .hero-section { text-align: center; padding: 2.2rem 1.5rem 1rem; }
+        /* HERO & SCI-FI HUD */
+        .hero-section {
+            text-align: center;
+            padding: 2.1rem 1.5rem 0.8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
         .hero-title {
             font-family: var(--font-heading);
-            font-size: 2.4rem;
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
             font-weight: 900;
             color: var(--text-primary);
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 2.5px;
+            text-shadow: 0 0 24px rgba(0, 217, 255, 0.32);
+            margin-bottom: 0.35rem;
         }
+
         .hero-title .highlight {
             color: var(--neon-cyan);
-            text-shadow: 0 0 12px rgba(0, 243, 255, 0.6);
+            text-shadow: 0 0 18px rgba(0, 243, 255, 0.72);
         }
-        .hero-subtitle { color: var(--text-secondary); font-size: 1rem; margin-bottom: 1.1rem; }
 
-        .hero-xp-pill {
-            display: inline-flex;
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .hud-panels-row {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 1.15rem;
+            flex-wrap: wrap;
+            max-width: 960px;
+            margin: 0 auto 1.35rem;
+        }
+
+        /* Pannello Sinistro: Livello & XP */
+        .hud-xp-frame {
+            flex: 1.15;
+            min-width: 310px;
+            max-width: 470px;
+            display: flex;
             align-items: center;
-            gap: 10px;
-            background: rgba(18, 24, 38, 0.85);
-            border: 1px solid rgba(0, 243, 255, 0.28);
-            border-radius: 20px;
-            padding: 0.35rem 0.95rem;
-            margin-bottom: 1rem;
-            font-family: var(--font-heading);
-            font-size: 0.78rem;
+            justify-content: space-between;
+            gap: 0.9rem;
+            padding: 0.78rem 1.25rem;
+            background: linear-gradient(135deg, rgba(10, 24, 48, 0.92), rgba(14, 38, 72, 0.76));
+            border: 1px solid rgba(0, 243, 255, 0.45);
+            border-radius: 12px;
+            clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+            box-shadow: 0 0 22px rgba(0, 217, 255, 0.18), inset 0 0 18px rgba(0, 243, 255, 0.1);
             cursor: pointer;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
-        .hero-xp-pill:hover {
+
+        .hud-xp-frame:hover {
+            transform: translateY(-2px);
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
+            box-shadow: 0 0 28px rgba(0, 243, 255, 0.34), inset 0 0 20px rgba(0, 243, 255, 0.14);
         }
-        .hero-mini-bar {
-            width: 80px;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
+
+        .hud-level-badge {
+            font-family: var(--font-heading);
+            font-size: 0.96rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.55);
+            white-space: nowrap;
+        }
+
+        .hud-xp-track-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 90px;
+        }
+
+        .hud-xp-bar {
+            width: 100%;
+            height: 9px;
+            background: rgba(4, 10, 22, 0.85);
+            border: 1px solid rgba(0, 243, 255, 0.35);
+            border-radius: 99px;
             overflow: hidden;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.75);
         }
-        .hero-mini-fill {
+
+        .hud-xp-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+            background: linear-gradient(90deg, #0095ff, #00f3ff, #a811ff);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.7);
             transition: width 0.4s ease;
         }
 
-        .tournament-banner-wrap {
-            max-width: 720px;
-            margin: 0 auto 1.2rem;
-            text-align: center;
+        .hud-xp-amount {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
         }
+
+        /* Pannello Destro: Torneo Settimanale */
+        .tournament-banner-wrap {
+            flex: 1.2;
+            min-width: 310px;
+            max-width: 490px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .tournament-pill {
-            display: inline-flex;
+            width: 100%;
+            display: flex;
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 8px;
-            background: rgba(0, 243, 255, 0.1);
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            padding: 0.45rem 1rem;
-            border-radius: 20px;
-            font-size: 0.92rem;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+            gap: 7px;
+            background: linear-gradient(135deg, rgba(24, 18, 42, 0.92), rgba(44, 28, 12, 0.84));
+            border: 1px solid rgba(255, 183, 0, 0.5);
+            padding: 0.78rem 1.2rem;
+            border-radius: 12px;
+            clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+            font-size: 0.88rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 22px rgba(255, 183, 0, 0.16), inset 0 0 16px rgba(255, 183, 0, 0.08);
         }
+
         .tournament-pill-label {
             font-family: var(--font-heading);
             color: var(--neon-yellow);
-            font-weight: bold;
+            font-weight: 800;
+            font-size: 0.8rem;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
+
         .tournament-pill-game {
             color: #fff;
             font-family: var(--font-heading);
-            font-weight: bold;
+            font-weight: 800;
+            font-size: 0.84rem;
         }
+
         .tournament-pill-sep {
-            color: rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.25);
         }
+
         .tournament-pill-prize {
             color: var(--neon-cyan);
-            font-weight: bold;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 700;
         }
+
         .tournament-pill-time {
             color: var(--text-secondary);
+            font-size: 0.82rem;
         }
+
         .tournament-pill-time strong {
-            color: var(--neon-cyan);
+            color: var(--neon-yellow);
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
         }
+
         .tournament-status-tag {
             font-family: var(--font-heading);
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             padding: 2px 7px;
             border-radius: 10px;
             background: rgba(0, 255, 102, 0.15);
@@ -347,51 +458,94 @@
             display: none;
         }
 
-        .search-container { max-width: 500px; margin: 0 auto 1.2rem; }
+        /* SEARCH BAR */
+        .search-container {
+            max-width: 560px;
+            margin: 0 auto 1.15rem;
+            position: relative;
+        }
+
         .search-box {
             width: 100%;
-            padding: 0.8rem 1.2rem;
-            background: var(--bg-card);
-            border: var(--border-glass);
+            padding: 0.78rem 2.8rem 0.78rem 1.25rem;
+            background: rgba(11, 18, 36, 0.86);
+            border: 1px solid rgba(110, 215, 255, 0.24);
             border-radius: 12px;
             color: var(--text-primary);
             font-family: var(--font-body);
             font-size: 1rem;
             outline: none;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+            transition: all 0.25s ease;
         }
-        .search-box:focus { border-color: var(--neon-cyan); box-shadow: var(--shadow-neon); }
 
-        .category-tabs { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .search-box:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.24);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            font-size: 1rem;
+        }
+
+        /* CATEGORY TABS */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
 
         .tab-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: var(--border-glass);
+            background: rgba(12, 20, 40, 0.72);
+            border: 1px solid rgba(110, 215, 255, 0.2);
             color: var(--text-secondary);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
+            padding: 0.44rem 1.05rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            letter-spacing: 0.6px;
         }
 
-        .tab-btn:hover, .tab-btn.active {
-            background: rgba(0, 243, 255, 0.15);
+        .tab-btn:hover {
+            border-color: rgba(0, 243, 255, 0.55);
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.28), rgba(0, 120, 255, 0.22));
             border-color: var(--neon-cyan);
-            color: var(--neon-cyan);
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(0, 243, 255, 0.35);
+        }
+
+        /* SECTIONS & GRID */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5.5rem;
+            flex: 1;
+            width: 100%;
         }
 
         .section-title {
             font-family: var(--font-heading);
-            font-size: 1.2rem;
-            margin: 1rem auto 1.2rem;
-            max-width: 1200px;
-            padding: 0 1.5rem;
-            color: var(--neon-cyan);
+            font-size: 1.15rem;
+            letter-spacing: 0.6px;
+            margin: 0.6rem auto 1.25rem;
+            padding-left: 0.75rem;
+            color: #ffffff;
             border-left: 4px solid var(--neon-cyan);
+            box-shadow: -4px 0 12px rgba(0, 243, 255, 0.22);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.55rem;
         }
 
         .empty-filter-msg {
@@ -407,6 +561,167 @@
             font-size: 0.95rem;
         }
 
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.45rem;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border: var(--border-glass);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 243, 255, 0.65);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 243, 255, 0.2);
+            background: var(--bg-card-hover);
+        }
+
+        .game-card.tournament-active {
+            border: 1px solid var(--neon-yellow);
+            box-shadow: 0 0 24px rgba(255, 183, 0, 0.24);
+        }
+
+        .game-card.tournament-active::after {
+            content: "⚔️ TORNEO +10K XP";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, var(--neon-yellow), #ff6a00);
+            color: #000;
+            font-family: var(--font-heading);
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 6px;
+            z-index: 5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .played-badge {
+            display: none;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(6, 10, 22, 0.86);
+            border: 1px solid rgba(0, 255, 102, 0.55);
+            color: var(--neon-green);
+            font-family: var(--font-heading);
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 6px;
+            z-index: 5;
+            backdrop-filter: blur(6px);
+        }
+
+        .game-card.played .played-badge {
+            display: inline-block;
+        }
+
+        .card-media {
+            aspect-ratio: 600 / 320;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: #091124;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .game-card:hover .card-media img {
+            transform: scale(1.04);
+        }
+
+        .card-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(5, 8, 17, 0.08) 0%, rgba(13, 20, 38, 0.72) 100%);
+            pointer-events: none;
+        }
+
+        .card-content {
+            padding: 1.15rem 1.25rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.12rem;
+            color: #ffffff;
+            margin-bottom: 0.35rem;
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            margin-bottom: 0.85rem;
+            flex: 1;
+            min-height: 2.65rem;
+            line-height: 1.35;
+        }
+
+        .star-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 0.85rem;
+            cursor: pointer;
+        }
+
+        .star {
+            font-size: 1.08rem;
+            color: rgba(148, 163, 184, 0.35);
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .star:hover { transform: scale(1.2); }
+        .star.active {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 8px rgba(255, 183, 0, 0.55);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            font-family: var(--font-heading);
+        }
+
+        /* MODALS */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -420,7 +735,7 @@
         }
 
         .modal-card {
-            background: rgba(16, 22, 36, 0.96);
+            background: rgba(14, 21, 38, 0.97);
             border: var(--border-glass);
             padding: 1.8rem;
             border-radius: 16px;
@@ -652,134 +967,27 @@
         }
         .btn-buy:hover { transform: scale(1.05); box-shadow: 0 0 12px rgba(255, 183, 0, 0.6); }
 
-        .main-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 2.5rem; flex: 1; width: 100%; }
-        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
-
-        .game-card {
-            background: var(--bg-card);
-            border: var(--border-glass);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            backdrop-filter: blur(12px);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        /* CHATBOT */
+        .chatbot-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+        .chatbot-toggle {
+            background: linear-gradient(135deg, #2758ff, #00e5ff);
+            color: #fff;
+            border: 1px solid rgba(170, 245, 255, 0.5);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            font-size: 1.35rem;
             cursor: pointer;
-            position: relative;
-        }
-
-        .game-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 10px 26px rgba(0, 243, 255, 0.22);
-            background: var(--bg-card-hover);
-        }
-
-        .game-card.tournament-active {
-            border: 1px solid var(--neon-yellow);
-            box-shadow: 0 0 22px rgba(255, 183, 0, 0.25);
-        }
-        .game-card.tournament-active::after {
-            content: "⚔️ TORNEO +10K XP";
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: linear-gradient(135deg, var(--neon-yellow), #ff6a00);
-            color: #000;
-            font-family: var(--font-heading);
-            font-size: 0.65rem;
-            font-weight: 900;
-            padding: 4px 8px;
-            border-radius: 6px;
-            z-index: 5;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        }
-
-        .played-badge {
-            display: none;
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(6, 8, 14, 0.82);
-            border: 1px solid rgba(0, 255, 102, 0.45);
-            color: var(--neon-green);
-            font-family: var(--font-heading);
-            font-size: 0.62rem;
-            padding: 3px 7px;
-            border-radius: 6px;
-            z-index: 5;
-        }
-        .game-card.played .played-badge {
-            display: inline-block;
-        }
-
-        .card-media {
-            height: 110px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 243, 255, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        .card-media::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(6, 8, 14, 0.12), rgba(6, 8, 14, 0.45));
-            pointer-events: none;
-        }
-        .game-card:hover .card-media {
-            transform: scale(1.04);
-        }
-        
-        .uno-bg { background: linear-gradient(135deg, #ff0055, #7a00ff); }
-        .kittens-bg { background: linear-gradient(135deg, #ff9900, #ff0055); }
-        .wordle-bg { background: linear-gradient(135deg, #00f3ff, #0051ff); }
-        .murder-bg { background: linear-gradient(135deg, #2a0845, #ff0055); }
-        .verbum-bg { background: linear-gradient(135deg, #d97706, #92400e); }
-        .sudoku-bg { background: linear-gradient(135deg, #ffb700, #b45309); }
-        .key-bg { background: linear-gradient(135deg, #0d3200, #00ff66); }
-        .block-bg { background: linear-gradient(135deg, #a811ff, #3b82f6); }
-        .tris-bg { background: linear-gradient(135deg, #00ff66, #00a2ff); }
-        .password-bg { background: linear-gradient(135deg, #485563, #29323c); }
-        .chess-bg { background: linear-gradient(135deg, #334155, #64748b); }
-        .blackjack-bg { background: linear-gradient(135deg, #11998e, #15803d); }
-        .nonfidarti-bg { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
-        .glitch-bg { background: linear-gradient(135deg, #050515, #1f005c, #00f3ff); border-bottom: 2px solid var(--neon-cyan); }
-
-        .card-content { padding: 1.2rem; display: flex; flex-direction: column; flex: 1; }
-        .card-content h3 { font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 0.25rem; }
-        .card-content p {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
-            flex: 1;
-            min-height: 2.6rem;
-            line-height: 1.3;
-        }
-
-        .star-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 0.8rem; cursor: pointer; }
-        .star { font-size: 1.1rem; color: var(--text-dim); transition: transform 0.15s ease, color 0.15s ease; }
-        .star:hover { transform: scale(1.2); }
-        .star.active { color: var(--neon-yellow); text-shadow: 0 0 8px rgba(255, 183, 0, 0.5); }
-
-        .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
-        .tag { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-family: var(--font-heading); }
-
-        .chatbot-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
-        .chatbot-toggle {
-            background: linear-gradient(135deg, #7a00ff, #00f3ff);
-            color: #fff; border: none; width: 58px; height: 58px; border-radius: 50%;
-            font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .chatbot-toggle:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 0 35px rgba(0, 243, 255, 0.8); }
+        .chatbot-toggle:hover { transform: scale(1.08); box-shadow: 0 0 30px rgba(0, 243, 255, 0.75); }
         .chatbot-window {
             display: none; position: absolute; bottom: 72px; right: 0; width: 370px; height: 500px;
-            background: rgba(8, 12, 22, 0.96); border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 20px;
+            background: rgba(8, 12, 22, 0.97); border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 20px;
             flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 30px rgba(0, 243, 255, 0.2);
             backdrop-filter: blur(25px); animation: chatPop 0.3s ease;
         }
@@ -814,7 +1022,14 @@
             width: 100%; padding: 0.5rem; background: rgba(0,0,0,0.6); border: var(--border-glass); border-radius: 6px; color: #fff; font-size: 0.8rem; outline: none;
         }
 
-        .footer { text-align: center; padding: 2rem 1.5rem 4.5rem; border-top: var(--border-glass); color: var(--text-dim); font-size: 0.85rem; margin-top: auto; }
+        .footer {
+            text-align: center;
+            padding: 2rem 1.5rem 5rem;
+            border-top: var(--border-glass);
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
 
         .ios-install-guide { text-align: center; padding: 1rem 0; }
         .ios-step {
@@ -827,16 +1042,22 @@
         }
 
         @media (max-width: 768px) {
-            .navbar { padding: 0.5rem 0.8rem; }
-            .logo-container { font-size: 0.95rem; }
-            .hub-actions { gap: 0.3rem; }
-            .hub-btn { padding: 0.38rem 0.62rem; font-size: 0.82rem; }
+            .navbar { padding: 0.55rem 0.85rem; }
+            .logo-container { font-size: 0.98rem; }
+            .hub-actions { gap: 0.35rem; }
+            .hub-btn { padding: 0.42rem 0.62rem; font-size: 0.82rem; }
             .btn-text { display: none; }
-            .hero-title { font-size: 1.85rem; }
+            .hud-xp-frame, .tournament-pill {
+                clip-path: none;
+                border-radius: 12px;
+                padding: 0.72rem 0.95rem;
+            }
+            .hud-panels-row { gap: 0.75rem; }
         }
 
         @media (max-width: 480px) {
             .chatbot-container { bottom: 14px; right: 14px; }
+            .chatbot-toggle { width: 50px; height: 50px; font-size: 1.15rem; }
             .chatbot-window {
                 width: calc(100vw - 28px);
                 height: 68vh;
@@ -959,7 +1180,7 @@
 
     <header class="navbar">
         <div class="logo-container" onclick="handleLogoClick()">
-            <img src="Image/OriginalArcade.jpeg" class="nav-logo-icon" alt="Logo">
+            <img src="Image/OriginalArcade.jpeg" class="nav-logo-icon" alt="Logo MasterSabba">
             <span>MASTER<span class="highlight">SABBA</span></span>
         </div>
         <div class="hub-actions">
@@ -972,11 +1193,11 @@
             <button class="hub-btn btn-install" title="Scarica App" aria-label="Scarica App" onclick="triggerAppInstall()">
                 <span>📲</span> <span class="btn-text">SCARICA APP</span>
             </button>
-            <button class="hub-btn" title="Cyber Shop" aria-label="Cyber Shop" onclick="openModal('shopModal')">
+            <button class="hub-btn btn-shop-accent" title="Cyber Shop" aria-label="Cyber Shop" onclick="openModal('shopModal')">
                 <span>🛍️</span> <span class="btn-text">Shop</span>
             </button>
             <button class="hub-btn" title="Profilo Utente" aria-label="Profilo Utente" onclick="openModal('profileModal')">
-                <span id="navAvatar">⚡</span> <span id="navUsername" class="btn-text">Profilo</span>
+                <span id="navAvatar">👑</span> <span id="navUsername" class="btn-text">Profilo</span>
             </button>
             <button class="hub-btn" title="Classifica Generale" aria-label="Classifica Generale" onclick="openLeaderboard()">
                 <span>🏆</span> <span class="btn-text">Classifica</span>
@@ -992,31 +1213,34 @@
         <h1 class="hero-title">MASTER<span class="highlight">SABBA</span> ARCADE</h1>
         <p class="hero-subtitle">Seleziona un titolo, accumula XP e scala la classifica globale.</p>
 
-        <div>
-            <div class="hero-xp-pill" onclick="openModal('profileModal')" title="Apri il tuo profilo">
-                <span style="color: var(--neon-cyan);">LV. <strong id="heroLevelVal">1</strong></span>
-                <div class="hero-mini-bar">
-                    <div class="hero-mini-fill" id="heroXpFill"></div>
+        <div class="hud-panels-row">
+            <div class="hud-xp-frame" onclick="openModal('profileModal')" title="Apri il tuo profilo">
+                <span class="hud-level-badge">LV. <strong id="heroLevelVal">1</strong></span>
+                <div class="hud-xp-track-wrap">
+                    <div class="hud-xp-bar">
+                        <div class="hud-xp-fill" id="heroXpFill"></div>
+                    </div>
                 </div>
-                <span style="color: var(--text-primary);"><strong id="heroXpVal">0</strong> XP</span>
+                <span class="hud-xp-amount"><strong id="heroXpVal">0</strong> XP</span>
             </div>
-        </div>
-        
-        <div class="tournament-banner-wrap">
-            <div class="tournament-pill">
-                <span id="weeklyIcon">⚔️</span>
-                <span class="tournament-pill-label">Torneo:</span>
-                <strong id="weeklyTournamentGame" class="tournament-pill-game">--</strong>
-                <span class="tournament-pill-sep">|</span>
-                <span class="tournament-pill-prize">🏆 +10k XP</span>
-                <span class="tournament-pill-sep">|</span>
-                <span class="tournament-pill-time">🕒 <strong id="weeklyTournamentTimer">--:--:--</strong></span>
-                <span id="tournamentClaimedBadge" class="tournament-status-tag">✓ Riscattato</span>
+
+            <div class="tournament-banner-wrap">
+                <div class="tournament-pill">
+                    <span id="weeklyIcon">⚔️</span>
+                    <span class="tournament-pill-label">Torneo:</span>
+                    <strong id="weeklyTournamentGame" class="tournament-pill-game">--</strong>
+                    <span class="tournament-pill-sep">|</span>
+                    <span class="tournament-pill-prize">🏆 +10k XP</span>
+                    <span class="tournament-pill-sep">|</span>
+                    <span class="tournament-pill-time">🕒 <strong id="weeklyTournamentTimer">--:--:--</strong></span>
+                    <span id="tournamentClaimedBadge" class="tournament-status-tag">✓ Riscattato</span>
+                </div>
             </div>
         </div>
 
         <div class="search-container">
             <input type="text" id="gameSearch" class="search-box" autocomplete="off" placeholder="Cerca un titolo..." oninput="filterGames()">
+            <span class="search-icon" aria-hidden="true">🔍</span>
         </div>
 
         <div class="category-tabs">
@@ -1036,8 +1260,10 @@
         <div id="emptyFilterMsg" class="empty-filter-msg">🔍 Nessun gioco trovato con questi filtri.</div>
         <div class="games-grid" id="gameList">
             <article class="game-card" data-id="fanta-classe" data-title="FantaClasse" data-category="fuori classifica" data-name="fanta classe fantaclasse scuola studenti" onclick="openGamePreview('fanta-classe')">
-                
-                <div class="card-media" style="background: linear-gradient(135deg, #059669, #065f46);">🎓</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/fanta-classe.png" alt="FantaClasse banner">
+                </div>
                 <div class="card-content">
                     <h3>FantaClasse</h3>
                     <p>La piattaforma dove ogni impresa folle vale punti e solo il più fuori di testa conquista il podio.</p>
@@ -1050,9 +1276,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="non-fidarti" data-title="Non Fidarti" data-category="investigazione" data-name="non fidarti mastersabba investigazione thriller mistero" onclick="openGamePreview('non-fidarti')">
-                
-                <div class="card-media nonfidarti-bg">🕵️‍♂️</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/non-fidarti.png" alt="Non Fidarti banner">
+                </div>
                 <div class="card-content">
                     <h3>Non Fidarti</h3>
                     <p>Un'avvincente avventura investigativa e di suspense dove ogni indizio può ribaltare la verità.</p>
@@ -1065,9 +1294,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="color-clash" data-title="Unos" data-category="carte" data-multiplayer="true" data-name="Unos Due masteruno uno carte multiplayer" onclick="openGamePreview('color-clash')">
-              
-                <div class="card-media uno-bg">🎴</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/unos.png" alt="Unos banner">
+                </div>
                 <div class="card-content">
                     <h3>Unos</h3>
                     <p>Sfidalo a colpi di combinazioni cromatiche e riflessi fulminei in questo card game.</p>
@@ -1080,9 +1312,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="last-spark" data-title="Exploding Bomb" data-category="puzzle" data-multiplayer="false" data-name="Exploding Bomb last spark masterkittens exploding kittens" onclick="openGamePreview('last-spark')">
-              
-                <div class="card-media kittens-bg">💥</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/exploding-bomb.png" alt="Exploding Bomb banner">
+                </div>
                 <div class="card-content">
                     <h3>Exploding Bomb</h3>
                     <p>Un party game a turni ad alta tensione in cui ogni mossa può scatenare l'esplosione finale.</p>
@@ -1095,9 +1330,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="WORD-RUSH" data-title="Word Rush" data-category="puzzle" data-name="word rush WordRush wordle parole wordrush" onclick="openGamePreview('WORD-RUSH')">
-                
-                <div class="card-media wordle-bg">🔤</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/word-rush.png" alt="Word Rush banner">
+                </div>
                 <div class="card-content">
                     <h3>Word Rush</h3>
                     <p>Metti alla prova il tuo vocabolario decifrando la parola nascosta in soli sei tentativi.</p>
@@ -1110,9 +1348,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-murder" data-title="Impostore" data-category="investigazione" data-multiplayer="true" data-name="Impostore mastermurder murder caso investigazione case zero" onclick="openGamePreview('master-murder')">
-                
-                <div class="card-media murder-bg">🔍</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/impostore.png" alt="Impostore banner">
+                </div>
                 <div class="card-content">
                     <h3>Impostore</h3>
                     <p>Vesti i panni del detective cibernetico analizzando indizi digitali e interrogando i sospettati.</p>
@@ -1125,9 +1366,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-verbum" data-title="Word Duel" data-category="puzzle" data-multiplayer="true" data-name="word duel masterverbum verbum dizionario parole velocità multiplayer" onclick="openGamePreview('master-verbum')">
-                
-                <div class="card-media verbum-bg">📚</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/word-duel.png" alt="Word Duel banner">
+                </div>
                 <div class="card-content">
                     <h3>Word Duel</h3>
                     <p>Scontro verbale testa a testa per testare velocità di digitazione e dizionario.</p>
@@ -1140,9 +1384,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-sudoku" data-title="Sudoku" data-category="puzzle" data-name="Sudoku mastersudoku sudoku numeri precisione rush" onclick="openGamePreview('master-sudoku')">
-                
-                <div class="card-media sudoku-bg">🔢</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/sudoku.png" alt="Sudoku banner">
+                </div>
                 <div class="card-content">
                     <h3>Sudoku</h3>
                     <p>Rompicapo numerico basato su deduzione logica e schemi di calcolo.</p>
@@ -1155,9 +1402,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-key" data-title="Free the Key" data-category="riflessi" data-name="Free the Key masterkey key logica codici segreti cyberkey" onclick="openGamePreview('master-key')">
-                
-                <div class="card-media key-bg">⌨️</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/free-the-key.png" alt="Free the Key banner">
+                </div>
                 <div class="card-content">
                     <h3>Free the Key</h3>
                     <p>Test di digitazione e riflessi estremi per hackerare i nodi critici della rete.</p>
@@ -1170,9 +1420,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-block" data-title="Tetra Block" data-category="puzzle" data-name="tetra block masterblock block blocchi matrix tetris" onclick="openGamePreview('master-block')">
-                
-                <div class="card-media block-bg">🧩</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/tetra-block.png" alt="Tetra Block banner">
+                </div>
                 <div class="card-content">
                     <h3>Tetra Block</h3>
                     <p>Incastra forme geometriche in caduta libera per svuotare la griglia.</p>
@@ -1185,9 +1438,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-tris" data-title="Tris Battle" data-category="puzzle" data-multiplayer="true" data-name="tris battle mastertris tris strategia 1vs1 gridfall multiplayer" onclick="openGamePreview('master-tris')">
-                
-                <div class="card-media tris-bg">📐</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/tris-battle.png" alt="Tris Battle banner">
+                </div>
                 <div class="card-content">
                     <h3>Tris Battle</h3>
                     <p>Scontri tattici rapidi e dinamici sul classico schema del tris.</p>
@@ -1200,9 +1456,12 @@
                     </div>
                 </div>
             </article>
-            <article class="game-card" data-id="master-password" data-title="Code Breaker" data-category="investigazione" data-name="code breaker masterpassword password segurança crittografia codebreaker" onclick="openGamePreview('master-password')">
-                
-                <div class="card-media password-bg">🔐</div>
+
+            <article class="game-card" data-id="master-password" data-title="Code Breaker" data-category="investigazione" data-name="code breaker masterpassword password sicurezza crittografia codebreaker" onclick="openGamePreview('master-password')">
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/code-breaker.png" alt="Code Breaker banner">
+                </div>
                 <div class="card-content">
                     <h3>Code Breaker</h3>
                     <p>Rompi i sistemi di sicurezza violando codici criptati attraverso deduzioni logiche.</p>
@@ -1215,9 +1474,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-chess" data-title="Royal Chess" data-category="puzzle" data-multiplayer="true" data-name="royal chess masterchess chess scacchi strategia multiplayer" onclick="openGamePreview('master-chess')">
-                
-                <div class="card-media chess-bg">♟️</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/royal-chess.png" alt="Royal Chess banner">
+                </div>
                 <div class="card-content">
                     <h3>Royal Chess</h3>
                     <p>Duelli intellettuali sulla scacchiera virtuale contro un'intelligenza artificiale o sfidanti.</p>
@@ -1230,9 +1492,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="master-blackjack" data-title="BlackJack" data-category="carte" data-name="blackjack carte casino dealer 21 ventuno" onclick="openGamePreview('master-blackjack')">
-                
-                <div class="card-media blackjack-bg">♠️</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/blackjack.png" alt="BlackJack banner">
+                </div>
                 <div class="card-content">
                     <h3>BlackJack</h3>
                     <p>Sfida il dealer al tavolo verde virtuale e gestisci le tue fiches in un'esperienza da casinò.</p>
@@ -1245,9 +1510,12 @@
                     </div>
                 </div>
             </article>
+
             <article class="game-card" data-id="snake" data-title="Snake" data-category="riflessi" data-name="snake snake serpente arcade retro mastersnake" onclick="openGamePreview('snake')">
-                
-                <div class="card-media" style="background: linear-gradient(135deg, #15803d, #032010);">🐍</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/snake.png" alt="Snake banner">
+                </div>
                 <div class="card-content">
                     <h3>Snake</h3>
                     <p>Guida il serpente, raccogli le mele e sblocca skin e temi di legno nello Shop!</p>
@@ -1262,11 +1530,13 @@
             </article>
         </div>
 
-        <h2 class="section-title" style="margin-top: 2rem;">🚧 MasterLab (Sperimentale)</h2>
+        <h2 class="section-title" style="margin-top: 2.2rem;">🚧 MasterLab (Sperimentale)</h2>
         <div class="games-grid" id="labGameList">
             <article class="game-card" data-id="neural-glitch" data-title="Neural Glitch" data-category="lab" data-name="neural glitch lab sperimentale" onclick="openGamePreview('neural-glitch')">
-                
-                <div class="card-media glitch-bg">⚡🔮</div>
+                <span class="played-badge">✓ GIOCATO</span>
+                <div class="card-media">
+                    <img src="Image/neural-glitch.png" alt="Neural Glitch banner">
+                </div>
                 <div class="card-content">
                     <h3>Neural Glitch</h3>
                     <p>Un esperimento cibernetico instabile: hackera il flusso di dati prima del sovraccarico.</p>
