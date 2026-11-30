@@ -60,14 +60,14 @@
         }
 
         body {
-            background-color: var(--bg-dark);
+            background-color: #02040a;
             background-image:
-                radial-gradient(circle at 18% 12%, rgba(24, 118, 255, 0.24) 0%, transparent 45%),
-                radial-gradient(circle at 82% 20%, rgba(155, 38, 255, 0.22) 0%, transparent 48%),
-                radial-gradient(circle at 50% 65%, rgba(0, 243, 255, 0.11) 0%, transparent 55%),
-                radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
-                radial-gradient(rgba(0, 243, 255, 0.16) 1.5px, transparent 1.5px),
-                linear-gradient(180deg, #060b18 0%, #091226 48%, #070b17 100%);
+                radial-gradient(circle at 18% 12%, rgba(16, 78, 175, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 82% 20%, rgba(105, 22, 185, 0.14) 0%, transparent 48%),
+                radial-gradient(circle at 50% 65%, rgba(0, 180, 215, 0.06) 0%, transparent 55%),
+                radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+                radial-gradient(rgba(0, 243, 255, 0.10) 1.5px, transparent 1.5px),
+                linear-gradient(180deg, #02040a 0%, #040814 52%, #020308 100%);
             background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 110px 110px, 100% 100%;
             background-position: 0 0, 0 0, 0 0, 0 0, 28px 34px, 0 0;
             background-attachment: fixed;
@@ -2010,9 +2010,19 @@
             </div>
 
             <form id="bugReportForm" class="bug-form-container" onsubmit="sendBugReport(event)">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--neon-cyan); font-family:var(--font-heading);">
+                    <span>⚠️ SEGNALAZIONE BUG / SUPPORTO</span>
+                    <button type="button" onclick="toggleBugForm()" style="background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:0.85rem;">Annulla</button>
+                </div>
+                <select name="category" id="bugCategory" style="width:100%; padding:0.45rem; background:rgba(0,0,0,0.65); border:var(--border-glass); border-radius:6px; color:#fff; font-size:0.8rem; outline:none;">
+                    <option value="Bug / Errore Gioco">Bug / Errore di gioco</option>
+                    <option value="Punti XP / Classifica">Problema XP / Classifica / Torneo</option>
+                    <option value="Account / Accesso">Problema Account / Profilo</option>
+                    <option value="Suggerimento">Suggerimento / Feedback</option>
+                </select>
                 <input type="email" name="email" id="bugEmail" required placeholder="La tua Email per la risposta...">
-                <textarea name="message" id="bugMessage" required rows="3" placeholder="Descrivi il bug o problema trovato..."></textarea>
-                <button type="submit" id="bugSubmitBtn" class="btn-play" style="width:100%; padding:0.45rem; font-size:0.8rem;">INVIA SEGNALAZIONE</button>
+                <textarea name="message" id="bugMessage" required rows="3" minlength="5" placeholder="Descrivi il problema, su quale gioco è successo e cosa è accaduto..."></textarea>
+                <button type="submit" id="bugSubmitBtn" class="btn-play" style="width:100%; padding:0.48rem; font-size:0.8rem;">INVIA SEGNALAZIONE</button>
             </form>
 
             <div class="chat-input-area" id="chatInputGroup">
@@ -2255,8 +2265,10 @@
         if (!userState.achievements) userState.achievements = { ...defaultState.achievements };
 
         function applyLevelMultiplier(basePoints) {
-            const lvlBonus = 1 + (((userState.levelUpgrade || 1) - 1) * 0.05);
-            return Math.round(basePoints * lvlBonus);
+            const safePts = Math.max(0, Number(basePoints) || 0);
+            const lvl = Math.max(1, Number(userState.levelUpgrade) || 1);
+            const lvlBonus = 1 + ((lvl - 1) * 0.05);
+            return Math.round(safePts * lvlBonus);
         }
 
         function getShopPrice(itemKey) {
@@ -2281,11 +2293,13 @@
         }
 
         function buyShopItem(itemKey) {
-            const cost = getShopPrice(itemKey);
-            if (userState.xp < cost) {
+            const cost = Math.max(0, Number(getShopPrice(itemKey)) || 0);
+            const currentXp = Math.max(0, Number(userState.xp) || 0);
+            if (currentXp < cost) {
                 showToast("❌ XP insufficienti! Gioca per guadagnarne altri.");
                 return;
             }
+            userState.xp = currentXp;
 
             if (itemKey === 'booster_2x') {
                 userState.xp -= cost;
@@ -2397,7 +2411,7 @@
                 isSpinning = false;
                 const finalReward = applyLevelMultiplier(winningSegment.xp);
                 userState.lastGachaClaim = Date.now();
-                userState.xp += finalReward;
+                userState.xp = (Number(userState.xp) || 0) + finalReward;
                 saveState();
                 showToast(`🎉 COMPLIMENTI! Hai vinto +${finalReward} XP dalla Ruota!`);
                 closeModal('gachaModal');
@@ -2497,9 +2511,14 @@
                 }
             });
 
-            const myId = (currentUser && currentUser.uid) || userState.username;
-            if (topScore > 0 && winners.includes(myId)) {
-                userState.xp = (userState.xp || 0) + 10000;
+            const myUid = currentUser && currentUser.uid;
+            const myName = userState.username;
+            const isWinner = topScore > 0 && (
+                (myUid && winners.includes(myUid)) ||
+                (myName && myName !== "Ospite" && winners.some(w => String(w).toLowerCase() === String(myName).toLowerCase()))
+            );
+            if (isWinner) {
+                userState.xp = (Number(userState.xp) || 0) + 10000;
                 userState.claimedTournaments[weekKey] = true;
                 saveState();
                 showToast("👑 Sei stato il campione del torneo settimanale! +10.000 XP!");
@@ -2589,7 +2608,7 @@
             
             if (customCodes[code]) {
                 const reward = applyLevelMultiplier(customCodes[code]);
-                userState.xp += reward;
+                userState.xp = (Number(userState.xp) || 0) + reward;
                 delete customCodes[code];
                 localStorage.setItem('arcade_promo_codes', JSON.stringify(customCodes));
                 if (isFirebaseActive && db) {
@@ -2825,11 +2844,17 @@
                         });
 
                         if (foundKey && userData) {
-                            if (action === 'add') userData.xp = (userData.xp || 0) + amount;
-                            else if (action === 'remove') userData.xp = Math.max(0, (userData.xp || 0) - amount);
+                            const prevXp = Number(userData.xp) || 0;
+                            if (action === 'add') userData.xp = prevXp + amount;
+                            else if (action === 'remove') userData.xp = Math.max(0, prevXp - amount);
                             else if (action === 'reset') userData.xp = 0;
 
                             db.ref('users/' + foundKey).update({ xp: userData.xp });
+                            if ((currentUser && currentUser.uid === foundKey) || (userState.username && userState.username.toLowerCase() === targetUser.toLowerCase())) {
+                                userState.xp = userData.xp;
+                                localStorage.setItem('mastersabba_arcade_v2', JSON.stringify(userState));
+                                updateUI();
+                            }
                             showCyberPopup("Modifica XP", `XP dell'utente "${targetUser}" aggiornati a ${userData.xp}.`, "💎");
                         } else {
                             showCyberPopup("Errore", `Utente "${targetUser}" non trovato su Firebase.`, "❌");
@@ -3098,7 +3123,8 @@
         }
 
         function registerWin(gameKey, pointsAwarded = 50) {
-            const basePts = Number(pointsAwarded) || 50;
+            const basePts = Math.max(0, Number(pointsAwarded) || 0);
+            if (!gameKey || basePts <= 0) return;
 
             if (!userState.winsPerGame) userState.winsPerGame = {};
             userState.winsPerGame[gameKey] = (userState.winsPerGame[gameKey] || 0) + 1;
@@ -3109,17 +3135,21 @@
             }
 
             let totalWins = 0;
-            Object.values(userState.winsPerGame).forEach(w => totalWins += w);
+            Object.values(userState.winsPerGame).forEach(w => totalWins += (Number(w) || 0));
             if (totalWins >= 5) {
                 userState.achievements.winStreak = true;
             }
 
             let finalXp = applyLevelMultiplier(basePts);
             if (userState.boosterUntil && Date.now() < userState.boosterUntil) {
-                finalXp *= (userState.boosterMultiplier || 2);
+                const mult = Number(userState.boosterMultiplier) || 2;
+                finalXp = Math.round(finalXp * mult);
+            } else {
+                userState.boosterMultiplier = 1;
+                userState.boosterUntil = 0;
             }
 
-            userState.xp += finalXp;
+            userState.xp = (Number(userState.xp) || 0) + finalXp;
 
             const todayKey = new Date().toDateString();
             const dailyKey = getScopedKey('arcade_daily_activity');
@@ -3197,7 +3227,7 @@
             const quest = savedData.quests.find(q => q.id === questId);
             if (quest && !savedData.completedIds.includes(questId)) {
                 const reward = applyLevelMultiplier(quest.reward);
-                userState.xp += reward;
+                userState.xp = (Number(userState.xp) || 0) + reward;
                 savedData.completedIds.push(questId);
                 localStorage.setItem(scopedQuestKey, JSON.stringify(savedData));
                 
@@ -3667,9 +3697,9 @@
                     if (snapshot.exists()) {
                         snapshot.forEach(child => {
                             const u = child.val();
-                            if (u.username && u.username !== "Ospite") {
+                            if (u && u.banned !== true && u.username && u.username !== "Ospite") {
                                 allUsersList.push(u);
-                                fetched[u.username] = u.xp || 0;
+                                fetched[u.username] = Number(u.xp) || 0;
                                 fullUsers[u.username.toLowerCase()] = u;
                             }
                         });
@@ -3815,34 +3845,48 @@
 
         window.addEventListener('message', (event) => {
             if (!ALLOWED_ORIGINS.has(event.origin)) return;
+            if (!event.data || typeof event.data !== 'object') return;
 
-            const { gameKey, points, gameId, score } = event.data || {};
-            const finalPoints = Number(points || score || 50);
-            const targetKey = gameKey || gameId;
-            if (!targetKey || finalPoints <= 0) return;
+            const payload = event.data.payload && typeof event.data.payload === 'object' ? event.data.payload : event.data;
+            const targetKey = payload.gameKey || payload.gameId || payload.game;
+            const rawPts = payload.points ?? payload.xp ?? payload.score;
+            const finalPoints = rawPts !== undefined ? Number(rawPts) : 50;
+
+            if (!targetKey || !Number.isFinite(finalPoints) || finalPoints <= 0) return;
 
             const gameNameMap = {
-                'non-fidarti': 'Non Fidarti', 'color-clash': 'Unos', 'master-uno': 'Unos',
-                'last-spark': 'Exploding Bomb', 'WORD-RUSH': 'Word Rush', 'master-murder': 'Impostore',
-                'master-verbum': 'Word Duel', 'master-sudoku': 'Sudoku', 'master-key': 'Free the Key',
-                'master-block': 'Tetra Block', 'master-tris': 'Tris Battle', 'master-password': 'Code Breaker',
-                'master-chess': 'Royal Chess', 'master-blackjack': 'BlackJack', 'snake': 'Snake'
-            }; 
-            registerWin(gameNameMap[targetKey] || targetKey, finalPoints);
+                'non-fidarti': 'Non Fidarti', 'color-clash': 'Unos', 'master-uno': 'Unos', 'unos': 'Unos',
+                'last-spark': 'Exploding Bomb', 'master-kittens': 'Exploding Bomb',
+                'WORD-RUSH': 'Word Rush', 'word-rush': 'Word Rush', 'master-wordle': 'Word Rush',
+                'master-murder': 'Impostore', 'impostore': 'Impostore',
+                'master-verbum': 'Word Duel', 'word-duel': 'Word Duel',
+                'master-sudoku': 'Sudoku', 'sudoku': 'Sudoku',
+                'master-key': 'Free the Key', 'free-the-key': 'Free the Key',
+                'master-block': 'Tetra Block', 'tetra-block': 'Tetra Block',
+                'master-tris': 'Tris Battle', 'tris-battle': 'Tris Battle',
+                'master-password': 'Code Breaker', 'code-breaker': 'Code Breaker',
+                'master-chess': 'Royal Chess', 'royal-chess': 'Royal Chess',
+                'master-blackjack': 'BlackJack', 'blackjack': 'BlackJack',
+                'snake': 'Snake', 'fanta-classe': 'FantaClasse'
+            };
+            const mappedName = gameNameMap[targetKey] || gameNameMap[String(targetKey).toLowerCase()] || String(targetKey);
+            registerWin(mappedName, finalPoints);
         });
 
         function rateGame(event, gameId) {
             event.stopPropagation();
             if (event.target.classList.contains('star')) {
-                const val = parseInt(event.target.getAttribute('data-value'));
+                const val = parseInt(event.target.getAttribute('data-value'), 10);
+                if (!userState.ratings) userState.ratings = {};
                 if (!userState.ratings[gameId]) {
                     const voteBonus = applyLevelMultiplier(50);
-                    userState.xp += voteBonus;
+                    userState.xp = (Number(userState.xp) || 0) + voteBonus;
                     showToast(`⭐ Voto registrato! +${voteBonus} XP bonus.`);
                 } else {
                     showToast(`⭐ Valutazione aggiornata a ${val}/5!`);
                 }
                 userState.ratings[gameId] = val;
+                if (!userState.achievements) userState.achievements = { ...defaultState.achievements };
                 userState.achievements.firstVote = true;
                 saveState();
             }
@@ -3927,9 +3971,31 @@
             
             const form = document.getElementById('bugReportForm');
             const submitBtn = document.getElementById('bugSubmitBtn');
+            const emailVal = (document.getElementById('bugEmail')?.value || '').trim();
+            const msgVal = (document.getElementById('bugMessage')?.value || '').trim();
+            const catVal = document.getElementById('bugCategory')?.value || 'Bug / Errore Gioco';
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailVal)) {
+                showToast("⚠️ Inserisci un indirizzo email valido.");
+                return;
+            }
+            if (msgVal.length < 5) {
+                showToast("⚠️ Scrivi una descrizione di almeno 5 caratteri.");
+                return;
+            }
 
             const formData = new FormData(form);
+            formData.set("email", emailVal);
+            formData.set("message", msgVal);
             formData.append("access_key", "6e6208b4-87b9-4d2b-9786-686f4b0c32e7");
+            formData.append("subject", `[MasterSabba Arcade] ${catVal}`);
+            formData.append("player_username", userState.username || "Ospite");
+            formData.append("player_xp", String(Number(userState.xp) || 0));
+            formData.append("player_level", String(Math.floor((Number(userState.xp) || 0) / 300) + 1));
+            formData.append("active_tournament", getActiveTournamentGame());
+            formData.append("page_url", window.location.href);
+            formData.append("timestamp_iso", new Date().toISOString());
 
             const originalText = submitBtn.textContent;
             submitBtn.textContent = "Invio in corso...";
@@ -3943,7 +4009,18 @@
 
                 const data = await response.json();
 
-                if (response.ok) {
+                if (response.ok && data.success !== false) {
+                    if (isFirebaseActive && db) {
+                        db.ref('bugReports').push({
+                            category: catVal,
+                            email: emailVal,
+                            message: msgVal,
+                            username: userState.username || "Ospite",
+                            xp: Number(userState.xp) || 0,
+                            timestamp: Date.now()
+                        }).catch(() => {});
+                    }
+                    appendChatMessage(`Segnalazione (${catVal}) inviata allo sviluppatore. Grazie per l'aiuto!`, "bot");
                     showToast("✉️ Segnalazione inviata con successo!");
                     form.reset();
                     toggleBugForm();
@@ -3951,7 +4028,7 @@
                     showToast("❌ Errore: " + (data.message || "Invio fallito"));
                 }
             } catch (error) {
-                showToast("❌ Qualcosa è andato storto. Riprova più tardi.");
+                showToast("❌ Connessione assente o errore di rete. Riprova più tardi.");
             } finally {
                 submitBtn.textContent = originalText;
                 submitBtn.disabled = false;
