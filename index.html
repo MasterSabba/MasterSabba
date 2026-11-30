@@ -31,8 +31,8 @@
     <style>
         :root {
             --bg-dark: #050811;
-            --bg-card: rgba(13, 20, 38, 0.84);
-            --bg-card-hover: rgba(19, 30, 56, 0.96);
+            --bg-card: rgba(16, 26, 48, 0.88);
+            --bg-card-hover: rgba(24, 38, 68, 0.96);
             --neon-cyan: #00f3ff;
             --neon-blue: #258cff;
             --neon-purple: #a811ff;
@@ -40,11 +40,11 @@
             --neon-green: #00ff66;
             --neon-yellow: #ffb700;
             --text-primary: #f2f7ff;
-            --text-secondary: #9fb2cc;
-            --text-dim: #687b96;
+            --text-secondary: #b4c6df;
+            --text-dim: #7b90ad;
             --font-heading: 'Orbitron', sans-serif;
             --font-body: 'Rajdhani', sans-serif;
-            --border-glass: 1px solid rgba(110, 215, 255, 0.16);
+            --border-glass: 1px solid rgba(110, 215, 255, 0.22);
             --shadow-neon: 0 0 25px rgba(0, 243, 255, 0.22);
             --admin-red: #ff2a2a;
             --admin-dark-bg: rgba(20, 5, 8, 0.98);
@@ -575,16 +575,16 @@
             display: flex;
             flex-direction: column;
             backdrop-filter: blur(14px);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
             cursor: pointer;
             position: relative;
         }
 
         .game-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(0, 243, 255, 0.65);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 243, 255, 0.2);
+            border-color: rgba(0, 243, 255, 0.7);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 243, 255, 0.24);
             background: var(--bg-card-hover);
         }
 
@@ -606,7 +606,7 @@
             padding: 4px 8px;
             border-radius: 6px;
             z-index: 5;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
         }
 
         .played-badge {
@@ -614,8 +614,8 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            background: rgba(6, 10, 22, 0.86);
-            border: 1px solid rgba(0, 255, 102, 0.55);
+            background: rgba(6, 12, 28, 0.82);
+            border: 1px solid rgba(0, 255, 102, 0.6);
             color: var(--neon-green);
             font-family: var(--font-heading);
             font-size: 0.6rem;
@@ -638,7 +638,7 @@
             justify-content: center;
             position: relative;
             overflow: hidden;
-            background: #091124;
+            background: #0d1730;
         }
 
         .card-media img {
@@ -647,18 +647,20 @@
             object-fit: cover;
             object-position: center;
             display: block;
-            transition: transform 0.35s ease;
+            filter: brightness(1.06) contrast(1.03);
+            transition: transform 0.35s ease, filter 0.35s ease;
         }
 
         .game-card:hover .card-media img {
             transform: scale(1.04);
+            filter: brightness(1.12) contrast(1.04);
         }
 
         .card-media::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(5, 8, 17, 0.08) 0%, rgba(13, 20, 38, 0.72) 100%);
+            background: linear-gradient(to bottom, transparent 62%, rgba(16, 26, 48, 0.48) 100%);
             pointer-events: none;
         }
 
@@ -695,7 +697,7 @@
 
         .star {
             font-size: 1.08rem;
-            color: rgba(148, 163, 184, 0.35);
+            color: rgba(148, 163, 184, 0.42);
             transition: transform 0.15s ease, color 0.15s ease;
         }
 
@@ -1530,7 +1532,7 @@
             </article>
         </div>
 
-        <h2 class="section-title" style="margin-top: 2.2rem;">🚧 MasterLab (Sperimentale)</h2>
+        <h2 class="section-title" id="labSectionTitle" style="margin-top: 2.2rem;">🚧 MasterLab (Sperimentale)</h2>
         <div class="games-grid" id="labGameList">
             <article class="game-card" data-id="neural-glitch" data-title="Neural Glitch" data-category="lab" data-name="neural glitch lab sperimentale" onclick="openGamePreview('neural-glitch')">
                 
@@ -1721,7 +1723,7 @@
                         <div class="xp-bar-fill" id="xpBarFill"></div>
                     </div>
 
-                    <div style="background: rgba(0,0,0,0.4); border: var(--border-glass); border-radius: 10px; padding: 0.8rem; margin: 1rem 0;">
+                    <div style="background: rgba(0,0,0,0.35); border: var(--border-glass); border-radius: 10px; padding: 0.8rem; margin: 1rem 0;">
                         <h4 style="font-family: var(--font-heading); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 6px; text-align: center;">📊 Statistiche a Vita</h4>
                         <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#ccc; margin-bottom:4px;">
                             <span>Gioco Preferito:</span> <strong id="favoriteGameVal" style="color:var(--neon-yellow)">-</strong>
@@ -1908,7 +1910,7 @@
             <div class="overlord-box">
                 <div style="font-size: 0.75rem; color: var(--neon-yellow); letter-spacing: 1px; font-weight: bold;">👑 CAMPIONE ASSOLUTO</div>
                 <div id="globalOverlordName" style="font-size: 1.2rem; font-weight: bold; color: white; margin-top: 4px;">-</div>
-                <div id="globalOverlordScore" style="font-size: 0.8rem; color: #aaa;">0 XP Totali</div>
+                <div id="globalOverlordScore" style="font-size: 0.8rem; color: #ccc;">0 XP Totali</div>
             </div>
 
             <div class="lb-nav-tabs">
@@ -2105,6 +2107,7 @@
         let isRegistering = false;
         let currentLbView = 'global';
         let deferredPrompt = null;
+        let guestReminderShownInSession = false;
 
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
@@ -2121,10 +2124,11 @@
 
         async function requestAndSaveFCMToken(userId) {
             try {
+                if (!firebase.messaging || !firebase.messaging.isSupported()) return;
                 if (Notification.permission === 'granted') {
                     const messaging = firebase.messaging();
                     const token = await messaging.getToken({ vapidKey: 'BGMHpglDpMEF04QohnSyhLHXiDRGlyXcvafOjL2UePvQFfrCTELw4wGszUykipzMPFRKZEoZeMrYPRANKx2BF2k' });
-                    if (token && db) {
+                    if (token && db && userId) {
                         db.ref('users/' + userId).update({ fcmToken: token });
                     }
                     return;
@@ -2135,7 +2139,7 @@
                     if (permission === 'granted') {
                         const messaging = firebase.messaging();
                         const token = await messaging.getToken({ vapidKey: 'BGMHpglDpMEF04QohnSyhLHXiDRGlyXcvafOjL2UePvQFfrCTELw4wGszUykipzMPFRKZEoZeMrYPRANKx2BF2k' });
-                        if (token && db) {
+                        if (token && db && userId) {
                             db.ref('users/' + userId).update({ fcmToken: token });
                         }
                     }
@@ -2217,20 +2221,20 @@
         };
 
         window.globalRivals = {
-            "Non Fidarti": [{n: "Tommy;)", s: 12}, {n: "Ludo", s: 8}, {n: "Gio09", s: 4}],
-            "Impostore": [{n: "Tommy;)", s: 3}, {n: "Ludo", s: 2}, {n: "Gio09", s: 1}],
-            "Word Duel": [{n: "Auri", s: 3}, {n: "Tommy;)", s: 2}, {n: "Andres", s: 1}],
-            "Sudoku": [{n: "Fedex", s: 1}, {n: "Gio09", s: 2}, {n: "Ludo", s: 3}],
-            "Free the Key": [{n: "Enry", s: 14}, {n: "Fedex", s: 9}, {n: "Tommy;)", s: 3}],
-            "Word Rush": [{n: "Auri", s: 16}, {n: "Ludo", s: 10}, {n: "Enry", s: 5}],
-            "Exploding Bomb": [{n: "Edu", s: 3}, {n: "Andres", s: 2}, {n: "Fedex", s: 1}],
-            "Unos": [{n: "Giulyy", s: 4}, {n: "Tommy;)", s: 2}, {n: "Edu", s: 1}],
-            "Tetra Block": [{n: "Francis", s: 50}, {n: "Fedex", s: 30}, {n: "Gio09", s: 15}],
-            "Tris Battle": [{n: "Andres", s: 5}, {n: "Giulyy", s: 3}, {n: "Ludo", s: 1}],
-            "Code Breaker": [{n: "Enry", s: 3}, {n: "Tommy;)", s: 2}, {n: "Auri", s: 1}],
-            "Royal Chess": [{n: "Lucy", s: 3}, {n: "Gio09", s: 2}, {n: "Andres", s: 1}],
-            "BlackJack": [{n: "Marty", s: 25}, {n: "Simbi", s: 15}, {n: "Max", s: 10}],
-            "Snake": [{n: "Tommy;)", s: 2}, {n: "Ludo", s: 3}, {n: "Gio09", s: 4}]
+            "Non Fidarti": [{n: "Tommy;)", s: 120}, {n: "Ludo", s: 80}, {n: "Gio09", s: 40}],
+            "Impostore": [{n: "Tommy;)", s: 30}, {n: "Ludo", s: 20}, {n: "Gio09", s: 10}],
+            "Word Duel": [{n: "Auri", s: 30}, {n: "Tommy;)", s: 20}, {n: "Andres", s: 10}],
+            "Sudoku": [{n: "Fedex", s: 30}, {n: "Gio09", s: 20}, {n: "Ludo", s: 10}],
+            "Free the Key": [{n: "Enry", s: 140}, {n: "Fedex", s: 90}, {n: "Tommy;)", s: 30}],
+            "Word Rush": [{n: "Auri", s: 160}, {n: "Ludo", s: 100}, {n: "Enry", s: 50}],
+            "Exploding Bomb": [{n: "Edu", s: 30}, {n: "Andres", s: 20}, {n: "Fedex", s: 10}],
+            "Unos": [{n: "Giulyy", s: 40}, {n: "Tommy;)", s: 20}, {n: "Edu", s: 10}],
+            "Tetra Block": [{n: "Francis", s: 500}, {n: "Fedex", s: 300}, {n: "Gio09", s: 150}],
+            "Tris Battle": [{n: "Andres", s: 50}, {n: "Giulyy", s: 30}, {n: "Ludo", s: 10}],
+            "Code Breaker": [{n: "Enry", s: 30}, {n: "Tommy;)", s: 20}, {n: "Auri", s: 10}],
+            "Royal Chess": [{n: "Lucy", s: 30}, {n: "Gio09", s: 20}, {n: "Andres", s: 10}],
+            "BlackJack": [{n: "Marty", s: 250}, {n: "Simbi", s: 150}, {n: "Max", s: 100}],
+            "Snake": [{n: "Tommy;)", s: 120}, {n: "Ludo", s: 90}, {n: "Gio09", s: 60}]
         };
 
         window.hubCurrentUser = null;
@@ -2247,6 +2251,7 @@
             tournamentScores: {},
             winsPerGame: {},
             playsPerGame: {},
+            bestScoresPerGame: {},
             inventory: {},
             boosterMultiplier: 1,
             boosterUntil: 0,
@@ -2255,14 +2260,34 @@
             lastGachaClaim: 0
         };
 
-        let userState = JSON.parse(localStorage.getItem('mastersabba_arcade_v2')) || { ...defaultState };
-        if (!userState.purchaseCounts) userState.purchaseCounts = { booster_2x: 0, booster_3x: 0 };
-        if (!userState.levelUpgrade) userState.levelUpgrade = 1;
-        if (!userState.playsPerGame) userState.playsPerGame = {};
-        if (!userState.winsPerGame) userState.winsPerGame = {};
-        if (!userState.claimedTournaments) userState.claimedTournaments = {};
-        if (!userState.tournamentScores) userState.tournamentScores = {};
-        if (!userState.achievements) userState.achievements = { ...defaultState.achievements };
+        function normalizeState(raw) {
+            const base = JSON.parse(JSON.stringify(defaultState));
+            const src = (raw && typeof raw === 'object') ? raw : {};
+            return {
+                ...base,
+                ...src,
+                username: String(src.username || base.username).trim() || base.username,
+                avatar: src.avatar || base.avatar,
+                xp: Math.max(0, Number(src.xp) || 0),
+                gamesPlayed: Math.max(0, Number(src.gamesPlayed) || 0),
+                ratings: (src.ratings && typeof src.ratings === 'object') ? src.ratings : {},
+                achievements: { ...base.achievements, ...((src.achievements && typeof src.achievements === 'object') ? src.achievements : {}) },
+                claimedQuests: (src.claimedQuests && typeof src.claimedQuests === 'object') ? src.claimedQuests : {},
+                claimedTournaments: (src.claimedTournaments && typeof src.claimedTournaments === 'object') ? src.claimedTournaments : {},
+                tournamentScores: (src.tournamentScores && typeof src.tournamentScores === 'object') ? src.tournamentScores : {},
+                winsPerGame: (src.winsPerGame && typeof src.winsPerGame === 'object') ? src.winsPerGame : {},
+                playsPerGame: (src.playsPerGame && typeof src.playsPerGame === 'object') ? src.playsPerGame : {},
+                bestScoresPerGame: (src.bestScoresPerGame && typeof src.bestScoresPerGame === 'object') ? src.bestScoresPerGame : {},
+                inventory: (src.inventory && typeof src.inventory === 'object') ? src.inventory : {},
+                boosterMultiplier: Number(src.boosterMultiplier) || 1,
+                boosterUntil: Number(src.boosterUntil) || 0,
+                purchaseCounts: { booster_2x: 0, booster_3x: 0, ...((src.purchaseCounts && typeof src.purchaseCounts === 'object') ? src.purchaseCounts : {}) },
+                levelUpgrade: Math.max(1, Number(src.levelUpgrade) || 1),
+                lastGachaClaim: Number(src.lastGachaClaim) || 0
+            };
+        }
+
+        let userState = normalizeState(JSON.parse(localStorage.getItem('mastersabba_arcade_v2')));
 
         function applyLevelMultiplier(basePoints) {
             const safePts = Math.max(0, Number(basePoints) || 0);
@@ -2476,7 +2501,7 @@
             if (!activeGame || gameName.toLowerCase() !== activeGame.toLowerCase()) return;
 
             const weekKey = getWeekKey();
-            const pts = Number(points) || 0;
+            const pts = Math.max(0, Number(points) || 0);
             if (pts <= 0) return;
 
             if (!userState.tournamentScores) userState.tournamentScores = {};
@@ -2486,7 +2511,7 @@
                 db.ref(`tournaments/${weekKey}/${currentUser.uid}`).set({
                     username: userState.username,
                     score: userState.tournamentScores[weekKey]
-                });
+                }).catch(() => {});
             }
             saveState();
         }
@@ -2612,7 +2637,7 @@
                 delete customCodes[code];
                 localStorage.setItem('arcade_promo_codes', JSON.stringify(customCodes));
                 if (isFirebaseActive && db) {
-                    db.ref('promoCodes/' + code).remove();
+                    db.ref('promoCodes/' + code).remove().catch(() => {});
                 }
                 input.value = '';
                 saveState();
@@ -2723,7 +2748,7 @@
             if (adminFailedAttempts === 1) {
                 showCyberPopup("⚠️ Attenzione", "Tentativo di accesso non autorizzato registrato!", "⚠️");
                 if (isFirebaseActive && db) {
-                    db.ref('security_alerts').push({ timestamp: Date.now(), alert: "Tentativo fallito Admin" });
+                    db.ref('security_alerts').push({ timestamp: Date.now(), alert: "Tentativo fallito Admin" }).catch(() => {});
                 }
             } else if (adminFailedAttempts === 2) {
                 showCyberPopup("🚨 Attenzione Critica (2/3)", "Credenziali errate per la seconda volta.", "🚨");
@@ -2758,7 +2783,7 @@
             localStorage.setItem('arcade_promo_codes', JSON.stringify(codes));
 
             if (isFirebaseActive && db) {
-                db.ref('promoCodes/' + code).set(xpVal);
+                db.ref('promoCodes/' + code).set(xpVal).catch(() => {});
             }
 
             codeEl.value = '';
@@ -2813,12 +2838,12 @@
                         const usersObj = snapshot.val();
                         totalUsers = Object.keys(usersObj).length;
                         Object.values(usersObj).forEach(u => {
-                            totalGames += (u.gamesPlayed || 0);
+                            totalGames += (Number(u.gamesPlayed) || 0);
                         });
                     }
                     document.getElementById('adminTotalUsersCount').textContent = totalUsers;
                     document.getElementById('adminTotalGamesCount').textContent = totalGames;
-                });
+                }).catch(() => {});
             }
         }
 
@@ -2845,22 +2870,24 @@
 
                         if (foundKey && userData) {
                             const prevXp = Number(userData.xp) || 0;
-                            if (action === 'add') userData.xp = prevXp + amount;
-                            else if (action === 'remove') userData.xp = Math.max(0, prevXp - amount);
-                            else if (action === 'reset') userData.xp = 0;
+                            let nextXp = prevXp;
+                            if (action === 'add') nextXp = prevXp + amount;
+                            else if (action === 'remove') nextXp = Math.max(0, prevXp - amount);
+                            else if (action === 'reset') nextXp = 0;
 
-                            db.ref('users/' + foundKey).update({ xp: userData.xp });
+                            db.ref('users/' + foundKey).update({ xp: nextXp }).catch(() => {});
                             if ((currentUser && currentUser.uid === foundKey) || (userState.username && userState.username.toLowerCase() === targetUser.toLowerCase())) {
-                                userState.xp = userData.xp;
+                                userState.xp = nextXp;
                                 localStorage.setItem('mastersabba_arcade_v2', JSON.stringify(userState));
                                 updateUI();
+                                buildLeaderboards();
                             }
-                            showCyberPopup("Modifica XP", `XP dell'utente "${targetUser}" aggiornati a ${userData.xp}.`, "💎");
+                            showCyberPopup("Modifica XP", `XP dell'utente "${targetUser}" aggiornati a ${nextXp}.`, "💎");
                         } else {
                             showCyberPopup("Errore", `Utente "${targetUser}" non trovato su Firebase.`, "❌");
                         }
                     }
-                });
+                }).catch(() => {});
             }
         }
 
@@ -2886,13 +2913,21 @@
                                 const stato = shouldBan ? "bannato" : "sbannato";
                                 showCyberPopup("Moderazione Utenti", `Utente "${targetUser}" ${stato} con successo su Firebase!`, shouldBan ? "🚫" : "✅");
                                 document.getElementById('adminBanUser').value = "";
-                            });
+                            }).catch(() => {});
                         } else {
                             showCyberPopup("Errore", `Utente "${targetUser}" non trovato nel database Firebase.`, "❌");
                         }
                     }
-                });
+                }).catch(() => {});
             }
+        }
+
+        function saveBroadcastLocally(title, message, channel) {
+            const ts = Date.now();
+            const payload = { title, message, channel, timestamp: ts };
+            localStorage.setItem('last_broadcast_payload', JSON.stringify(payload));
+            sessionStorage.setItem('current_broadcast_timestamp', String(ts));
+            return payload;
         }
 
         function sendInAppOnly() {
@@ -2900,15 +2935,18 @@
             const msg = input.value.trim();
             if (!msg) { showCyberPopup("⚠️ Attenzione", "Scrivi un messaggio.", "⚠️"); return; }
 
+            const payload = saveBroadcastLocally("📢 Annuncio Hub", msg, "in-app");
             if (isFirebaseActive && db) {
-                db.ref('broadcast').set({ 
-                    title: "📢 Annuncio Hub",
-                    message: msg, 
-                    timestamp: Date.now() 
-                }).then(() => {
-                    showCyberPopup("Inviato", "Messaggio inviato solo agli utenti nell'Hub!", "💬");
+                db.ref('broadcast').set(payload).then(() => {
+                    showCyberPopup("Inviato", "Messaggio inviato agli utenti nell'Hub!", "💬");
+                    input.value = "";
+                }).catch(() => {
+                    showCyberPopup("Inviato in Locale", "Messaggio salvato in locale (Firebase non raggiungibile).", "💬");
                     input.value = "";
                 });
+            } else {
+                showCyberPopup("Inviato", "Messaggio Hub registrato.", "💬");
+                input.value = "";
             }
         }
 
@@ -2918,7 +2956,7 @@
             if (!msg) { showCyberPopup("⚠️ Attenzione", "Scrivi un messaggio.", "⚠️"); return; }
 
             await triggerPushNotification(msg);
-            showCyberPopup("Accodato", "Richiesta notifica Push salvata su Firebase per l'invio backend!", "🔔");
+            showCyberPopup("Accodato", "Richiesta notifica Push salvata per l'invio!", "🔔");
             input.value = "";
         }
 
@@ -2928,27 +2966,30 @@
             if (!msg) { showCyberPopup("⚠️ Attenzione", "Scrivi un messaggio.", "⚠️"); return; }
 
             await triggerPushNotification(msg);
+            const payload = saveBroadcastLocally("⚡ Annuncio Globale", msg, "both");
 
             if (isFirebaseActive && db) {
-                db.ref('broadcast').set({ 
-                    title: "⚡ Annuncio Globale",
-                    message: msg, 
-                    timestamp: Date.now() 
-                }).then(() => {
+                db.ref('broadcast').set(payload).then(() => {
                     showCyberPopup("Inviato", "Messaggio inviato in Hub e accodato per Push!", "⚡");
                     input.value = "";
+                }).catch(() => {
+                    showCyberPopup("Accodato", "Push accodata e annuncio salvato in locale.", "⚡");
+                    input.value = "";
                 });
+            } else {
+                showCyberPopup("Inviato", "Annuncio globale e Push accodati.", "⚡");
+                input.value = "";
             }
         }
 
         async function triggerPushNotification(messageText) {
+            const item = { title: "MasterSabba Arcade", body: messageText, timestamp: Date.now() };
+            const queue = JSON.parse(localStorage.getItem('arcade_push_queue') || '[]');
+            queue.push(item);
+            localStorage.setItem('arcade_push_queue', JSON.stringify(queue.slice(-30)));
             if (!isFirebaseActive || !db) return;
             try {
-                await db.ref('pushQueue').push({
-                    title: "MasterSabba Arcade",
-                    body: messageText,
-                    timestamp: Date.now()
-                });
+                await db.ref('pushQueue').push(item);
             } catch (e) {
                 console.error("Errore accodamento Push:", e);
             }
@@ -2979,6 +3020,8 @@
             if (isFirebaseActive && db) {
                 db.ref('settings/forcedTournament').set(selectedGame).then(() => {
                     showCyberPopup("Torneo Aggiornato", `Torneo impostato e salvato su Firebase: ${selectedGame}`, "⚔️");
+                }).catch(() => {
+                    showCyberPopup("Torneo Aggiornato", `Torneo impostato in locale su: ${selectedGame}`, "⚔️");
                 });
             } else {
                 showCyberPopup("Torneo Aggiornato", `Torneo impostato in locale su: ${selectedGame}`, "⚔️");
@@ -2991,16 +3034,22 @@
 
         function adminResetLeaderboard() {
             if (confirm("⚠️ SEI SICURO? Questo azzererà tutti i dati della classifica!")) {
-                if (typeof window.globalRivals !== 'undefined') window.globalRivals = {};
-                
+                if (typeof window.globalRivals !== 'undefined') {
+                    Object.keys(window.globalRivals).forEach(g => { window.globalRivals[g] = []; });
+                }
+                userState.xp = 0;
+                userState.winsPerGame = {};
+                userState.bestScoresPerGame = {};
+                saveState();
+
                 if (isFirebaseActive && db) {
                     db.ref('users').once('value').then(snapshot => {
                         if (snapshot.exists()) {
                             snapshot.forEach(child => {
-                                db.ref('users/' + child.key).update({ xp: 0, winsPerGame: {} });
+                                db.ref('users/' + child.key).update({ xp: 0, winsPerGame: {}, bestScoresPerGame: {} }).catch(() => {});
                             });
                         }
-                    });
+                    }).catch(() => {});
                 }
                 
                 showCyberPopup("Classifiche Resettate", "Tutte le classifiche sono state svuotate con successo!", "🗑️");
@@ -3035,6 +3084,7 @@
                 db.ref('broadcast').on('value', snapshot => {
                     if (snapshot.exists()) {
                         const data = snapshot.val();
+                        if (!data || !data.message || !data.timestamp) return;
                         const msgTimestamp = String(data.timestamp);
                         sessionStorage.setItem('current_broadcast_timestamp', msgTimestamp);
 
@@ -3043,7 +3093,7 @@
                                 if (!readSnap.exists()) {
                                     showCyberPopup(data.title || "📢 ANNUNCIO", data.message, "📢");
                                 }
-                            });
+                            }).catch(() => {});
                         } else {
                             const lastSeen = localStorage.getItem('last_seen_broadcast');
                             if (msgTimestamp !== lastSeen) {
@@ -3088,6 +3138,7 @@
 
                         loadUserData(user.uid);
                     } else {
+                        currentUser = null;
                         showAuthUI(false);
                         checkPreviousWeekTournament();
                         updateUI();
@@ -3122,13 +3173,22 @@
             ];
         }
 
-        function registerWin(gameKey, pointsAwarded = 50) {
+        function registerWin(gameKey, pointsAwarded = 50, gameScoreAwarded = null) {
             const basePts = Math.max(0, Number(pointsAwarded) || 0);
             if (!gameKey || basePts <= 0) return;
 
             if (!userState.winsPerGame) userState.winsPerGame = {};
-            userState.winsPerGame[gameKey] = (userState.winsPerGame[gameKey] || 0) + 1;
-            
+            if (!userState.bestScoresPerGame) userState.bestScoresPerGame = {};
+
+            userState.winsPerGame[gameKey] = (Number(userState.winsPerGame[gameKey]) || 0) + 1;
+
+            const rawGameScore = (gameScoreAwarded !== null && gameScoreAwarded !== undefined && Number.isFinite(Number(gameScoreAwarded)))
+                ? Math.max(0, Math.round(Number(gameScoreAwarded)))
+                : (userState.winsPerGame[gameKey] * 10);
+
+            const prevBest = Number(userState.bestScoresPerGame[gameKey]) || 0;
+            userState.bestScoresPerGame[gameKey] = Math.max(prevBest, rawGameScore);
+
             const currentHour = new Date().getHours();
             if (currentHour >= 0 && currentHour <= 5) {
                 userState.achievements.nightOwl = true;
@@ -3164,6 +3224,7 @@
             addTournamentScore(gameKey, basePts);
             saveState();
             buildLeaderboards();
+            showToast(`🏆 ${gameKey}: +${finalXp} XP (Record: ${userState.bestScoresPerGame[gameKey]} pts)`);
         }
 
         const STORAGE_KEY_QUESTS = 'mastersabba_quests_data';
@@ -3295,7 +3356,7 @@
                         userState.username = username;
                         window.hubCurrentUser = username;
                         localStorage.setItem('masterhub_logged_user', cred.user.uid);
-                        db.ref('users/' + cred.user.uid).set(userState);
+                        db.ref('users/' + cred.user.uid).set(normalizeState(userState)).catch(() => {});
                         showAuthUI(true);
                         checkPreviousWeekTournament();
                         updateUI();
@@ -3315,7 +3376,7 @@
                     if (localAccounts[email]) {
                         errorDiv.innerText = "Account già esistente.";
                     } else {
-                        localAccounts[email] = { password, username, xp: userState.xp, gamesPlayed: userState.gamesPlayed, winsPerGame: userState.winsPerGame };
+                        localAccounts[email] = { password, username, xp: userState.xp, gamesPlayed: userState.gamesPlayed, winsPerGame: userState.winsPerGame, bestScoresPerGame: userState.bestScoresPerGame };
                         localStorage.setItem('mockAccounts', JSON.stringify(localAccounts));
                         startLocalSession(email, localAccounts[email]);
                     }
@@ -3331,12 +3392,12 @@
         }
 
         function handleLogout() {
-            if (isFirebaseActive && auth) auth.signOut();
+            if (isFirebaseActive && auth) auth.signOut().catch(() => {});
             currentUser = null;
             window.hubCurrentUser = null;
             localStorage.removeItem('currentSession');
             localStorage.removeItem('masterhub_logged_user');
-            userState = JSON.parse(JSON.stringify(defaultState));
+            userState = normalizeState(defaultState);
             localStorage.removeItem('mastersabba_arcade_v2');
             showAuthUI(false);
             updateUI();
@@ -3350,28 +3411,25 @@
             db.ref('users/' + uid).once('value').then((snapshot) => {
                 if (snapshot.exists()) {
                     const remoteData = snapshot.val();
-                    const localGuestXp = (userState.username === "Ospite") ? (userState.xp || 0) : 0;
+                    const localGuestXp = (userState.username === "Ospite") ? (Number(userState.xp) || 0) : 0;
 
-                    userState = {
-                        ...defaultState,
+                    userState = normalizeState({
                         ...remoteData,
                         achievements: { ...defaultState.achievements, ...(remoteData.achievements || {}) },
-                        purchaseCounts: { booster_2x: 0, booster_3x: 0, ...(remoteData.purchaseCounts || {}) },
-                        levelUpgrade: remoteData.levelUpgrade || 1,
-                        playsPerGame: remoteData.playsPerGame || {},
-                        winsPerGame: remoteData.winsPerGame || {},
-                        claimedTournaments: remoteData.claimedTournaments || {},
-                        tournamentScores: remoteData.tournamentScores || {}
-                    };
+                        purchaseCounts: { booster_2x: 0, booster_3x: 0, ...(remoteData.purchaseCounts || {}) }
+                    });
 
                     if (localGuestXp > 0) {
-                        userState.xp = (userState.xp || 0) + localGuestXp;
-                        db.ref('users/' + uid).update({ xp: userState.xp });
+                        userState.xp = (Number(userState.xp) || 0) + localGuestXp;
+                        db.ref('users/' + uid).update({ xp: userState.xp }).catch(() => {});
                     }
                     window.hubCurrentUser = userState.username;
                 }
                 showAuthUI(true);
                 checkPreviousWeekTournament();
+                updateUI();
+            }).catch(() => {
+                showAuthUI(true);
                 updateUI();
             });
         }
@@ -3380,9 +3438,10 @@
             localStorage.setItem('currentSession', email);
             localStorage.setItem('masterhub_logged_user', email);
             userState.username = accountData.username || email.split('@')[0];
-            userState.xp = accountData.xp || 0;
-            userState.gamesPlayed = accountData.gamesPlayed || 0;
+            userState.xp = Number(accountData.xp) || 0;
+            userState.gamesPlayed = Number(accountData.gamesPlayed) || 0;
             userState.winsPerGame = accountData.winsPerGame || {};
+            userState.bestScoresPerGame = accountData.bestScoresPerGame || {};
             window.hubCurrentUser = userState.username;
             showAuthUI(true);
             saveState();
@@ -3399,10 +3458,28 @@
         }
 
         function saveState() {
-            userState.xp = Number(userState.xp) || 0;
+            userState = normalizeState(userState);
             localStorage.setItem('mastersabba_arcade_v2', JSON.stringify(userState));
+
+            const sessionEmail = localStorage.getItem('currentSession');
+            if (sessionEmail) {
+                const localAccounts = JSON.parse(localStorage.getItem('mockAccounts')) || {};
+                if (localAccounts[sessionEmail]) {
+                    localAccounts[sessionEmail] = {
+                        ...localAccounts[sessionEmail],
+                        username: userState.username,
+                        xp: userState.xp,
+                        gamesPlayed: userState.gamesPlayed,
+                        winsPerGame: userState.winsPerGame,
+                        bestScoresPerGame: userState.bestScoresPerGame,
+                        avatar: userState.avatar
+                    };
+                    localStorage.setItem('mockAccounts', JSON.stringify(localAccounts));
+                }
+            }
+
             if (isFirebaseActive && currentUser && db) {
-                db.ref('users/' + currentUser.uid).update(userState);
+                db.ref('users/' + currentUser.uid).update(userState).catch(() => {});
             }
             updateUI();
         }
@@ -3411,13 +3488,13 @@
             document.getElementById('navUsername').textContent = userState.username;
             document.getElementById('navAvatar').textContent = userState.avatar;
             document.getElementById('usernameInput').value = userState.username;
-            document.getElementById('shopXpDisplay').textContent = (userState.xp || 0) + " XP";
+            document.getElementById('shopXpDisplay').textContent = (userState.xp || 0).toLocaleString('it-IT') + " XP";
 
             document.querySelectorAll('.avatar-opt').forEach(opt => {
                 opt.classList.toggle('selected', opt.textContent === userState.avatar);
             });
 
-            const xp = userState.xp || 0;
+            const xp = Number(userState.xp) || 0;
             const level = Math.floor(xp / 300) + 1;
             const currentLevelXP = xp % 300;
             const fillPct = (currentLevelXP / 300) * 100;
@@ -3446,7 +3523,7 @@
             rankEl.textContent = rank;
             rankEl.style.color = rankColor;
 
-            document.getElementById('userXP').textContent = xp;
+            document.getElementById('userXP').textContent = xp.toLocaleString('it-IT');
             document.getElementById('gamesPlayedCount').textContent = userState.gamesPlayed || 0;
             document.getElementById('xpBarFill').style.width = fillPct + '%';
 
@@ -3459,8 +3536,8 @@
                 }
             });
             let totalWins = 0;
-            Object.values(userState.winsPerGame || {}).forEach(w => totalWins += w);
-            let winrate = userState.gamesPlayed > 0 ? Math.round((totalWins / userState.gamesPlayed) * 100) : 0;
+            Object.values(userState.winsPerGame || {}).forEach(w => totalWins += (Number(w) || 0));
+            let winrate = userState.gamesPlayed > 0 ? Math.min(100, Math.round((totalWins / userState.gamesPlayed) * 100)) : 0;
 
             document.getElementById('favoriteGameVal').textContent = favGame;
             document.getElementById('totalWinsVal').textContent = totalWins;
@@ -3490,11 +3567,13 @@
         }
 
         function checkGuestPopupTrigger(xp) {
+            if (guestReminderShownInSession) return;
             if (userState.username === "Ospite" && xp >= 100) {
-                const lastShown = localStorage.getItem('last_guest_reminder');
+                const lastShown = Number(localStorage.getItem('last_guest_reminder') || 0);
                 const now = Date.now();
                 if (!lastShown || (now - lastShown) > 1000 * 60 * 30) {
-                    localStorage.setItem('last_guest_reminder', now);
+                    guestReminderShownInSession = true;
+                    localStorage.setItem('last_guest_reminder', String(now));
                     setTimeout(() => openModal('registerReminderModal'), 1000);
                 }
             }
@@ -3520,9 +3599,9 @@
 
             const todayKey = new Date().toDateString();
             const dailyKey = getScopedKey('arcade_daily_activity');
-            let dailyActivity = JSON.parse(localStorage.getItem(dailyKey)) || { date: todayKey, playedGames: [], wins: 0, checkedLb: false, testedLab: false };
+            let dailyActivity = JSON.parse(localStorage.getItem(dailyKey)) || { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
             if (dailyActivity.date !== todayKey) {
-                dailyActivity = { date: todayKey, playedGames: [], wins: 0, checkedLb: false, testedLab: false };
+                dailyActivity = { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
                 localStorage.setItem(dailyKey, JSON.stringify(dailyActivity));
             }
 
@@ -3584,34 +3663,38 @@
                 if (!container) return;
                 container.innerHTML = "";
 
-                if (userState.username && userState.username !== "Ospite") {
-                    realPlayers[userState.username] = Math.max(realPlayers[userState.username] || 0, userState.xp || 0);
-                    allUsersList.push({ username: userState.username, ...userState });
-                    fullUsersData[userState.username.toLowerCase()] = { ...fullUsersData[userState.username.toLowerCase()], ...userState };
-                }
+                const activePlayerName = (userState.username && userState.username !== "Ospite")
+                    ? userState.username
+                    : "Tu (Ospite)";
+
+                realPlayers[activePlayerName] = Math.max(Number(realPlayers[activePlayerName]) || 0, Number(userState.xp) || 0);
+                allUsersList = allUsersList.filter(u => String(u.username || '').toLowerCase() !== activePlayerName.toLowerCase());
+                allUsersList.push({ username: activePlayerName, ...userState });
+                fullUsersData[activePlayerName.toLowerCase()] = { ...fullUsersData[activePlayerName.toLowerCase()], ...userState };
 
                 let finalPlayers = { ...realPlayers };
                 if (Object.keys(finalPlayers).length < 5) {
-                    const botList = [{n: "Tommy;)", s: 120}, {n: "Ludo", s: 95}, {n: "Gio09", s: 80}, {n: "Auri", s: 65}, {n: "Fedex", s: 50}];
+                    const botList = [{n: "Tommy;)", s: 1200}, {n: "Ludo", s: 950}, {n: "Gio09", s: 800}, {n: "Auri", s: 650}, {n: "Fedex", s: 500}];
                     for (const bot of botList) {
                         if (Object.keys(finalPlayers).length < 5 && !finalPlayers[bot.n]) {
-                            finalPlayers[bot.n] = bot.s * 10;
+                            finalPlayers[bot.n] = bot.s;
                         }
                     }
                 }
 
                 let absoluteWinner = "Nessuno", maxOverallScore = -1;
                 Object.keys(finalPlayers).forEach(name => {
-                    if (finalPlayers[name] > maxOverallScore) { maxOverallScore = finalPlayers[name]; absoluteWinner = name; }
+                    const val = Number(finalPlayers[name]) || 0;
+                    if (val > maxOverallScore) { maxOverallScore = val; absoluteWinner = name; }
                 });
                 
                 document.getElementById("globalOverlordName").textContent = absoluteWinner.toUpperCase();
-                document.getElementById("globalOverlordScore").textContent = `${maxOverallScore} XP Totali`;
+                document.getElementById("globalOverlordScore").textContent = `${Math.max(0, maxOverallScore).toLocaleString('it-IT')} XP Totali`;
 
                 if (currentLbView === 'global') {
-                    const sortedList = Object.keys(finalPlayers).map(name => ({ n: name, s: finalPlayers[name] })).sort((a, b) => b.s - a.s);
+                    const sortedList = Object.keys(finalPlayers).map(name => ({ n: name, s: Number(finalPlayers[name]) || 0 })).sort((a, b) => b.s - a.s);
                     sortedList.forEach((row, i) => {
-                        const isMe = userState.username && row.n.toLowerCase() === userState.username.toLowerCase();
+                        const isMe = row.n.toLowerCase() === activePlayerName.toLowerCase();
                         const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
                         const podiumClass = i === 0 ? "podium-1" : i === 1 ? "podium-2" : i === 2 ? "podium-3" : "";
                         const div = document.createElement("div");
@@ -3628,7 +3711,7 @@
 
                         const scoreEl = document.createElement("div");
                         scoreEl.className = "lb-score";
-                        scoreEl.textContent = `${row.s} XP`;
+                        scoreEl.textContent = `${row.s.toLocaleString('it-IT')} XP`;
 
                         div.append(rankEl, userEl, scoreEl);
                         div.onclick = () => showPlayerStatsModal(row.n, row.s, fullUsersData);
@@ -3638,22 +3721,28 @@
                     const currentTournamentGame = document.getElementById('weeklyTournamentGame')?.textContent?.trim() || "";
 
                     Object.keys(window.globalRivals).forEach(game => {
-                        let structure = JSON.parse(JSON.stringify(window.globalRivals[game]));
+                        let structure = JSON.parse(JSON.stringify(window.globalRivals[game] || []));
                         allUsersList.forEach(u => {
-                            if (!u.username || u.username === "Ospite") return;
-                            const wins = u.winsPerGame?.[game] || 0;
-                            const score = wins * 10;
+                            if (!u.username) return;
+                            const bestScore = Number(u.bestScoresPerGame?.[game]) || 0;
+                            const wins = Number(u.winsPerGame?.[game]) || 0;
+                            const score = Math.max(bestScore, wins * 10);
+                            if (score <= 0) return;
+
                             const idx = structure.findIndex(item => item.n.toLowerCase() === u.username.toLowerCase());
-                            if (idx !== -1) { if (score > structure[idx].s) structure[idx].s = score; }
-                            else if (score > 0) { structure.push({ n: u.username, s: score }); }
+                            if (idx !== -1) {
+                                structure[idx].s = Math.max(Number(structure[idx].s) || 0, score);
+                            } else {
+                                structure.push({ n: u.username, s: score });
+                            }
                         });
-                        structure.sort((a, b) => b.s - a.s);
+                        structure.sort((a, b) => (Number(b.s) || 0) - (Number(a.s) || 0));
 
                         const isTournamentGame = game.toLowerCase() === currentTournamentGame.toLowerCase();
                         const section = document.createElement("div");
                         section.style.cssText = isTournamentGame 
                             ? "margin-bottom: 15px; padding: 10px; border-radius: 10px; border: 1px solid var(--neon-yellow); background: rgba(255, 183, 0, 0.08);" 
-                            : "margin-bottom: 15px; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.3);";
+                            : "margin-bottom: 15px; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.22);";
 
                         const header = document.createElement("h4");
                         header.style.cssText = "font-size:0.85rem; color:var(--neon-cyan); margin:0 0 8px 0; text-transform:uppercase;";
@@ -3666,20 +3755,22 @@
                         }
                         section.appendChild(header);
                         
-                        structure.slice(0, 3).forEach((row, i) => {
-                            const isMe = userState.username && row.n.toLowerCase() === userState.username.toLowerCase();
-                            const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
+                        structure.slice(0, 5).forEach((row, i) => {
+                            const isMe = row.n.toLowerCase() === activePlayerName.toLowerCase();
+                            const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
                             const rowEl = document.createElement("div");
-                            rowEl.style.cssText = "display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; padding:6px 4px; cursor:pointer; border-radius:4px; transition: background 0.2s;";
-                            rowEl.onmouseover = () => rowEl.style.background = "rgba(255,255,255,0.05)";
-                            rowEl.onmouseout = () => rowEl.style.background = "transparent";
+                            rowEl.style.cssText = isMe
+                                ? "display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; padding:6px 6px; cursor:pointer; border-radius:6px; background:rgba(0,255,102,0.1); border:1px solid rgba(0,255,102,0.35); margin-bottom:3px;"
+                                : "display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; padding:6px 4px; cursor:pointer; border-radius:4px; transition: background 0.2s;";
+                            rowEl.onmouseover = () => { if (!isMe) rowEl.style.background = "rgba(255,255,255,0.06)"; };
+                            rowEl.onmouseout = () => { if (!isMe) rowEl.style.background = "transparent"; };
 
                             const leftSpan = document.createElement("span");
                             leftSpan.textContent = `${medal} ${row.n}${isMe ? ' (Tu)' : ''}`;
 
                             const rightSpan = document.createElement("span");
                             rightSpan.style.cssText = "color:var(--neon-cyan); font-family:var(--font-heading);";
-                            rightSpan.textContent = `${row.s} pts`;
+                            rightSpan.textContent = `${(Number(row.s) || 0).toLocaleString('it-IT')} pts`;
 
                             rowEl.append(leftSpan, rightSpan);
                             rowEl.onclick = () => showPlayerStatsModal(row.n, row.s, fullUsersData);
@@ -3713,7 +3804,7 @@
                 Object.values(mockAccounts).forEach(acc => {
                     if (acc.username && acc.username !== "Ospite") {
                         allUsersList.push(acc);
-                        fetched[acc.username] = acc.xp || 0;
+                        fetched[acc.username] = Number(acc.xp) || 0;
                         fullUsers[acc.username.toLowerCase()] = acc;
                     }
                 });
@@ -3725,7 +3816,7 @@
             const userData = fullUsersData[username.toLowerCase()] || { gamesPlayed: 0, winsPerGame: {}, avatar: '⚡' };
             let totalWins = 0;
             if (userData.winsPerGame) {
-                Object.values(userData.winsPerGame).forEach(w => totalWins += w);
+                Object.values(userData.winsPerGame).forEach(w => totalWins += (Number(w) || 0));
             }
             
             let modal = document.getElementById('playerStatsModal');
@@ -3754,12 +3845,13 @@
                 document.body.appendChild(modal);
             }
 
+            const safeXp = Number(xp) || 0;
             document.getElementById('dossierAvatar').textContent = userData.avatar || '⚡';
             document.getElementById('dossierUsername').textContent = username;
-            document.getElementById('dossierXp').textContent = xp;
+            document.getElementById('dossierXp').textContent = safeXp.toLocaleString('it-IT');
             document.getElementById('dossierGames').textContent = userData.gamesPlayed || 0;
             document.getElementById('dossierWins').textContent = totalWins;
-            document.getElementById('dossierLevel').textContent = Math.floor(xp / 300) + 1;
+            document.getElementById('dossierLevel').textContent = Math.floor(safeXp / 300) + 1;
             modal.style.display = 'flex';
         }
 
@@ -3844,15 +3936,17 @@
         }
 
         window.addEventListener('message', (event) => {
-            if (!ALLOWED_ORIGINS.has(event.origin)) return;
+            const isLocalhost = event.origin.startsWith('http://localhost') || event.origin.startsWith('http://127.0.0.1');
+            if (!ALLOWED_ORIGINS.has(event.origin) && !isLocalhost) return;
             if (!event.data || typeof event.data !== 'object') return;
 
             const payload = event.data.payload && typeof event.data.payload === 'object' ? event.data.payload : event.data;
             const targetKey = payload.gameKey || payload.gameId || payload.game;
-            const rawPts = payload.points ?? payload.xp ?? payload.score;
-            const finalPoints = rawPts !== undefined ? Number(rawPts) : 50;
+            const rawGameScore = payload.score !== undefined ? Number(payload.score) : null;
+            const rawXp = payload.xp !== undefined ? Number(payload.xp) : (payload.points !== undefined ? Number(payload.points) : 50);
+            const finalXp = Number.isFinite(rawXp) && rawXp > 0 ? rawXp : 50;
 
-            if (!targetKey || !Number.isFinite(finalPoints) || finalPoints <= 0) return;
+            if (!targetKey) return;
 
             const gameNameMap = {
                 'non-fidarti': 'Non Fidarti', 'color-clash': 'Unos', 'master-uno': 'Unos', 'unos': 'Unos',
@@ -3870,7 +3964,7 @@
                 'snake': 'Snake', 'fanta-classe': 'FantaClasse'
             };
             const mappedName = gameNameMap[targetKey] || gameNameMap[String(targetKey).toLowerCase()] || String(targetKey);
-            registerWin(mappedName, finalPoints);
+            registerWin(mappedName, finalXp, rawGameScore);
         });
 
         function rateGame(event, gameId) {
@@ -3901,7 +3995,7 @@
                 const activeTimestamp = sessionStorage.getItem('current_broadcast_timestamp');
                 if (activeTimestamp) {
                     if (currentUser && isFirebaseActive && db) {
-                        db.ref('users/' + currentUser.uid + '/readBroadcasts/' + activeTimestamp).set(true);
+                        db.ref('users/' + currentUser.uid + '/readBroadcasts/' + activeTimestamp).set(true).catch(() => {});
                     } else {
                         localStorage.setItem('last_seen_broadcast', activeTimestamp);
                     }
@@ -3913,10 +4007,12 @@
 
         function applyGameFilters() {
             const input = (document.getElementById("gameSearch")?.value || '').toLowerCase().trim();
-            const allCards = document.querySelectorAll("#gameList .game-card, #labGameList .game-card");
-            let visibleCount = 0;
+            const mainCards = document.querySelectorAll("#gameList .game-card");
+            const labCards = document.querySelectorAll("#labGameList .game-card");
+            let mainVisible = 0;
+            let labVisible = 0;
 
-            allCards.forEach(card => {
+            const matchesCard = (card) => {
                 const text = (card.getAttribute("data-name") || card.textContent).toLowerCase();
                 const matchesSearch = !input || text.includes(input);
 
@@ -3927,14 +4023,29 @@
                     matchesCategory = card.getAttribute("data-category") === currentCategory;
                 }
 
-                const show = matchesSearch && matchesCategory;
+                return matchesSearch && matchesCategory;
+            };
+
+            mainCards.forEach(card => {
+                const show = matchesCard(card);
                 card.style.display = show ? "flex" : "none";
-                if (show) visibleCount++;
+                if (show) mainVisible++;
             });
+
+            labCards.forEach(card => {
+                const show = matchesCard(card);
+                card.style.display = show ? "flex" : "none";
+                if (show) labVisible++;
+            });
+
+            const labTitle = document.getElementById("labSectionTitle");
+            if (labTitle) {
+                labTitle.style.display = labVisible > 0 ? "flex" : "none";
+            }
 
             const emptyMsg = document.getElementById("emptyFilterMsg");
             if (emptyMsg) {
-                emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+                emptyMsg.style.display = (mainVisible + labVisible) === 0 ? "block" : "none";
             }
         }
 
@@ -3973,7 +4084,7 @@
             const submitBtn = document.getElementById('bugSubmitBtn');
             const emailVal = (document.getElementById('bugEmail')?.value || '').trim();
             const msgVal = (document.getElementById('bugMessage')?.value || '').trim();
-            const catVal = document.getElementById('bugCategory')?.value || 'Bug / Errore Gioco';
+            const catVal = document.getElementById('bugCategory')?.value || 'Bug / Erro Gioco';
 
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(emailVal)) {
@@ -4077,7 +4188,7 @@
                 const lower = text.toLowerCase();
 
                 if (lower.includes('progressi') || lower.includes('livello') || lower.includes('statistiche')) {
-                    reply = `📊 Statistiche attuali: Livello ${Math.floor(userState.xp/300)+1} (${userState.xp} XP totali) e ${userState.gamesPlayed} partite giocate!`;
+                    reply = `📊 Statistiche attuali: Livello ${Math.floor((userState.xp||0)/300)+1} (${(userState.xp||0).toLocaleString('it-IT')} XP totali) e ${userState.gamesPlayed||0} partite giocate!`;
                 } else if (lower.includes('xp') || lower.includes('accumulo') || lower.includes('punti')) {
                     reply = "⭐ Guadagni XP vincendo partite nei vari giochi, votando con le stelle ⭐, completando le sfide, partecipando al Torneo (+10k XP) e acquistando booster dallo Shop!";
                 } else if (lower.includes('consiglio') || lower.includes('gioco')) {
@@ -4101,11 +4212,11 @@
                 const permission = await Notification.requestPermission();
                 if (permission === 'granted') {
                     showCyberPopup("Notifiche Attive", "Permesso accordato con successo!", "🔔");
-                    if (isFirebaseActive && currentUser && db) {
+                    if (isFirebaseActive && currentUser && db && firebase.messaging && firebase.messaging.isSupported()) {
                         const messaging = firebase.messaging();
                         const token = await messaging.getToken({ vapidKey: 'BGMHpglDpMEF04QohnSyhLHXiDRGlyXcvafOjL2UePvQFfrCTELw4wGszUykipzMPFRKZEoZeMrYPRANKx2BF2k' }).catch(() => null);
                         if (token) {
-                            db.ref('users/' + currentUser.uid).update({ fcmToken: token });
+                            db.ref('users/' + currentUser.uid).update({ fcmToken: token }).catch(() => {});
                         }
                     }
                 } else {
