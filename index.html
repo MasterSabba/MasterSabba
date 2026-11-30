@@ -3174,59 +3174,66 @@
         }
 
         function registerWin(gameKey, pointsAwarded = 50, gameScoreAwarded = null) {
-            const basePts = Math.max(0, Number(pointsAwarded) || 0);
-            if (!gameKey || basePts <= 0) return;
+    const basePts = Math.max(0, Number(pointsAwarded) || 0);
+    if (!gameKey || basePts <= 0) return;
 
-            if (!userState.winsPerGame) userState.winsPerGame = {};
-            if (!userState.bestScoresPerGame) userState.bestScoresPerGame = {};
+    if (!userState.winsPerGame) userState.winsPerGame = {};
+    if (!userState.bestScoresPerGame) userState.bestScoresPerGame = {};
 
-            userState.winsPerGame[gameKey] = (Number(userState.winsPerGame[gameKey]) || 0) + 1;
+    userState.winsPerGame[gameKey] = (Number(userState.winsPerGame[gameKey]) || 0) + 1;
 
-            const rawGameScore = (gameScoreAwarded !== null && gameScoreAwarded !== undefined && Number.isFinite(Number(gameScoreAwarded)))
-                ? Math.max(0, Math.round(Number(gameScoreAwarded)))
-                : (userState.winsPerGame[gameKey] * 10);
+    const prevBest = Number(userState.bestScoresPerGame[gameKey]) || 0;
+    const hasExplicitScore = (
+        gameScoreAwarded !== null &&
+        gameScoreAwarded !== undefined &&
+        gameScoreAwarded !== '' &&
+        Number.isFinite(Number(gameScoreAwarded)) &&
+        Number(gameScoreAwarded) > 0
+    );
 
-            const prevBest = Number(userState.bestScoresPerGame[gameKey]) || 0;
-            userState.bestScoresPerGame[gameKey] = Math.max(prevBest, rawGameScore);
+    const candidateScore = hasExplicitScore
+        ? Math.round(Number(gameScoreAwarded))
+        : Math.max(prevBest + basePts, userState.winsPerGame[gameKey] * 10);
 
-            const currentHour = new Date().getHours();
-            if (currentHour >= 0 && currentHour <= 5) {
-                userState.achievements.nightOwl = true;
-            }
+    userState.bestScoresPerGame[gameKey] = Math.max(prevBest, candidateScore);
 
-            let totalWins = 0;
-            Object.values(userState.winsPerGame).forEach(w => totalWins += (Number(w) || 0));
-            if (totalWins >= 5) {
-                userState.achievements.winStreak = true;
-            }
+    const currentHour = new Date().getHours();
+    if (currentHour >= 0 && currentHour <= 5) {
+        userState.achievements.nightOwl = true;
+    }
 
-            let finalXp = applyLevelMultiplier(basePts);
-            if (userState.boosterUntil && Date.now() < userState.boosterUntil) {
-                const mult = Number(userState.boosterMultiplier) || 2;
-                finalXp = Math.round(finalXp * mult);
-            } else {
-                userState.boosterMultiplier = 1;
-                userState.boosterUntil = 0;
-            }
+    let totalWins = 0;
+    Object.values(userState.winsPerGame).forEach(w => totalWins += (Number(w) || 0));
+    if (totalWins >= 5) {
+        userState.achievements.winStreak = true;
+    }
 
-            userState.xp = (Number(userState.xp) || 0) + finalXp;
+    let finalXp = applyLevelMultiplier(basePts);
+    if (userState.boosterUntil && Date.now() < userState.boosterUntil) {
+        const mult = Number(userState.boosterMultiplier) || 2;
+        finalXp = Math.round(finalXp * mult);
+    } else {
+        userState.boosterMultiplier = 1;
+        userState.boosterUntil = 0;
+    }
 
-            const todayKey = new Date().toDateString();
-            const dailyKey = getScopedKey('arcade_daily_activity');
-            let dailyActivity = JSON.parse(localStorage.getItem(dailyKey)) || { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
-            dailyActivity.wins = (dailyActivity.wins || 0) + 1;
-            
-            if (!dailyActivity.wonGames) dailyActivity.wonGames = [];
-            if (!dailyActivity.wonGames.includes(gameKey)) dailyActivity.wonGames.push(gameKey);
+    userState.xp = (Number(userState.xp) || 0) + finalXp;
 
-            localStorage.setItem(dailyKey, JSON.stringify(dailyActivity));
+    const todayKey = new Date().toDateString();
+    const dailyKey = getScopedKey('arcade_daily_activity');
+    let dailyActivity = JSON.parse(localStorage.getItem(dailyKey)) || { date: todayKey, playedGames: [], wonGames: [], wins: 0, checkedLb: false, testedLab: false };
+    dailyActivity.wins = (dailyActivity.wins || 0) + 1;
 
-            addTournamentScore(gameKey, basePts);
-            saveState();
-            buildLeaderboards();
-            showToast(`🏆 ${gameKey}: +${finalXp} XP (Record: ${userState.bestScoresPerGame[gameKey]} pts)`);
-        }
+    if (!dailyActivity.wonGames) dailyActivity.wonGames = [];
+    if (!dailyActivity.wonGames.includes(gameKey)) dailyActivity.wonGames.push(gameKey);
 
+    localStorage.setItem(dailyKey, JSON.stringify(dailyActivity));
+
+    addTournamentScore(gameKey, basePts);
+    saveState();
+    buildLeaderboards();
+    showToast(`🏆 ${gameKey}: +${finalXp} XP (Record: ${userState.bestScoresPerGame[gameKey]} pts)`);
+}
         const STORAGE_KEY_QUESTS = 'mastersabba_quests_data';
 
         function getOrUpdateDailyQuests(currentState) {
@@ -3755,7 +3762,7 @@
                         }
                         section.appendChild(header);
                         
-                        structure.slice(0, 5).forEach((row, i) => {
+                        structure.slice(0, 3).forEach((row, i) => {
                             const isMe = row.n.toLowerCase() === activePlayerName.toLowerCase();
                             const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
                             const rowEl = document.createElement("div");
@@ -3942,7 +3949,9 @@
 
             const payload = event.data.payload && typeof event.data.payload === 'object' ? event.data.payload : event.data;
             const targetKey = payload.gameKey || payload.gameId || payload.game;
-            const rawGameScore = payload.score !== undefined ? Number(payload.score) : null;
+           const rawGameScore = payload.score !== undefined
+    ? Number(payload.score)
+    : (payload.points !== undefined ? Number(payload.points) : null);
             const rawXp = payload.xp !== undefined ? Number(payload.xp) : (payload.points !== undefined ? Number(payload.points) : 50);
             const finalXp = Number.isFinite(rawXp) && rawXp > 0 ? rawXp : 50;
 
