@@ -3231,6 +3231,18 @@
 
     localStorage.setItem(dailyKey, JSON.stringify(dailyActivity));
 
+    // Allinea anche lo snapshot di sincronizzazione localStorage così non ci sono doppi accrediti
+    try {
+        const snapshotKey = getScopedKey('arcade_synced_game_totals');
+        const synced = JSON.parse(localStorage.getItem(snapshotKey) || '{}');
+        const prevSnap = synced[gameKey] || { wins: 0, points: 0 };
+        synced[gameKey] = {
+            wins: Math.max(Number(prevSnap.wins) || 0, Number(userState.winsPerGame[gameKey]) || 0),
+            points: Math.max(Number(prevSnap.points) || 0, Number(userState.bestScoresPerGame[gameKey]) || 0)
+        };
+        localStorage.setItem(snapshotKey, JSON.stringify(synced));
+    } catch (e) {}
+
     addTournamentScore(gameKey, basePts);
     saveState();
     buildLeaderboards();
@@ -4032,28 +4044,37 @@
 
                 const prev = synced[cfg.gameName] || { wins: 0, points: 0 };
 
+                const currentStateWins = Number(userState.winsPerGame?.[cfg.gameName]) || 0;
+                const currentStatePoints = Number(userState.bestScoresPerGame?.[cfg.gameName]) || 0;
+
                 // Prima inizializzazione: allinea senza regalare XP retroattivi doppi, ma aggiorna record e vittorie
                 if (!synced[cfg.gameName]) {
-                    synced[cfg.gameName] = { wins: detectedWins, points: detectedPoints };
-                    if (detectedWins > 0) {
-                        userState.winsPerGame[cfg.gameName] = Math.max(Number(userState.winsPerGame[cfg.gameName]) || 0, detectedWins);
+                    synced[cfg.gameName] = {
+                        wins: Math.max(detectedWins, currentStateWins),
+                        points: Math.max(detectedPoints, currentStatePoints)
+                    };
+                    if (detectedWins > currentStateWins) {
+                        userState.winsPerGame[cfg.gameName] = detectedWins;
                         changed = true;
                     }
-                    if (detectedPoints > 0) {
-                        userState.bestScoresPerGame[cfg.gameName] = Math.max(Number(userState.bestScoresPerGame[cfg.gameName]) || 0, detectedPoints);
+                    if (detectedPoints > currentStatePoints) {
+                        userState.bestScoresPerGame[cfg.gameName] = detectedPoints;
                         changed = true;
                     }
                     return;
                 }
 
-                const deltaWins = Math.max(0, detectedWins - (Number(prev.wins) || 0));
-                const deltaPoints = Math.max(0, detectedPoints - (Number(prev.points) || 0));
+                const prevWins = Math.max(Number(prev.wins) || 0, currentStateWins);
+                const prevPoints = Math.max(Number(prev.points) || 0, currentStatePoints);
+                const deltaWins = Math.max(0, detectedWins - prevWins);
+                const deltaPoints = Math.max(0, detectedPoints - prevPoints);
 
                 if (deltaWins > 0 || deltaPoints > 0) {
                     const baseReward = deltaPoints > 0 ? deltaPoints : (deltaWins * 50);
                     let earnedXp = applyLevelMultiplier(baseReward);
                     if (userState.boosterUntil && Date.now() < userState.boosterUntil) {
-                        earnedXp = Math.round(earnedXp * (Number(userState.boosterMultiplier) || 2));
+                        const mult = Number(userState.boosterMultiplier) || 2;
+                        earnedXp = Math.round(earnedXp * mult);
                     }
 
                     userState.xp = (Number(userState.xp) || 0) + earnedXp;
