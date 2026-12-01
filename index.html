@@ -969,6 +969,59 @@
         }
         .btn-buy:hover { transform: scale(1.05); box-shadow: 0 0 12px rgba(255, 183, 0, 0.6); }
 
+        /* TEMI ARCADE ACQUISTABILI */
+        body.theme-matrix {
+            --neon-cyan: #00ff66;
+            --neon-blue: #00cc44;
+            --neon-purple: #009933;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(0, 255, 102, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(0, 180, 70, 0.14) 0%, transparent 48%),
+                linear-gradient(180deg, #010803 0%, #031408 52%, #010602 100%);
+        }
+        body.theme-synthwave {
+            --neon-cyan: #ff2a85;
+            --neon-blue: #ff7b00;
+            --neon-purple: #b829ff;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(255, 42, 133, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(184, 41, 255, 0.2) 0%, transparent 48%),
+                linear-gradient(180deg, #0d0214 0%, #1a0626 52%, #09010f 100%);
+        }
+        body.theme-gold {
+            --neon-cyan: #ffd700;
+            --neon-blue: #ff9900;
+            --neon-purple: #ff6600;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(255, 215, 0, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(255, 140, 0, 0.14) 0%, transparent 48%),
+                linear-gradient(180deg, #0a0802 0%, #171204 52%, #080601 100%);
+        }
+        .shop-section-title {
+            font-family: var(--font-heading);
+            font-size: 0.82rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0.9rem 0 0.45rem;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.22);
+        }
+        .shop-section-title:first-child { margin-top: 0; }
+        .btn-buy:disabled {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-dim);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .shop-promo-footer {
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+            border-top: var(--border-glass);
+        }
+
+
         /* CHATBOT */
         .chatbot-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
         .chatbot-toggle {
@@ -1591,13 +1644,11 @@
             <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.8rem; text-align: center;">
                 Punti XP attuali: <strong id="shopXpDisplay" style="color:var(--neon-cyan)">0 XP</strong>
             </p>
-            
-            <div style="display: flex; gap: 0.4rem; margin-bottom: 1rem;">
-                <input type="text" id="promoCodeInput" placeholder="Inserisci Codice Promo..." style="flex:1; padding:0.5rem; background:rgba(0,0,0,0.4); border:var(--border-glass); border-radius:6px; color:#fff; font-family:var(--font-heading); font-size:0.8rem; outline:none;">
-                <button class="btn-buy" style="padding:0.5rem 0.8rem;" onclick="redeemPromoCode()">RISCATTA</button>
-            </div>
 
             <div class="shop-grid">
+                <!-- SEZIONE UTILITY -->
+                <div class="shop-section-title">⚙️ Utility & Potenziamenti</div>
+
                 <div class="shop-item">
                     <div class="shop-item-info">
                         <h4>⚡ Moltiplicatore 2x XP (10 Min)</h4>
@@ -1605,6 +1656,7 @@
                     </div>
                     <button class="btn-buy" id="btn_shop_2x" onclick="buyShopItem('booster_2x')">-- XP</button>
                 </div>
+
                 <div class="shop-item">
                     <div class="shop-item-info">
                         <h4>🔥 Super Booster 3x XP (10 Min)</h4>
@@ -1612,40 +1664,97 @@
                     </div>
                     <button class="btn-buy" id="btn_shop_3x" onclick="buyShopItem('booster_3x')">-- XP</button>
                 </div>
+
                 <div class="shop-item">
                     <div class="shop-item-info">
-                        <h4>⭐ Potenziatore Livello XP (Permanente)</h4>
-                        <p>Livello attuale: <strong id="levelUpgradeVal" style="color:var(--neon-green)">1</strong> (+5% XP permanentemente a livello).</p>
+                        <h4>⭐ Potenziatore Livello XP (Max 35)</h4>
+                        <p>Livello attuale: <strong id="levelUpgradeVal" style="color:var(--neon-green)">1</strong>/35 (+5% XP permanenti a livello).</p>
                     </div>
                     <button class="btn-buy" id="btn_shop_lvl" onclick="buyShopItem('level_upgrade')">-- XP</button>
                 </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-info">
+                        <h4>🎰 Gettone Spin Extra</h4>
+                        <p>Azzera subito il timer della Ruota della Fortuna.</p>
+                    </div>
+                    <button class="btn-buy" id="btn_shop_spin" onclick="buyShopItem('extra_spin')">4.000 XP</button>
+                </div>
+
                 <div class="shop-item">
                     <div class="shop-item-info">
                         <h4>🎯 Reroll Sfide Giornaliere</h4>
                         <p>Genera istantaneamente nuove sfide.</p>
                     </div>
-                    <button class="btn-buy" onclick="buyShopItem('reroll')">2.500 XP</button>
+                    <button class="btn-buy" id="btn_shop_reroll" onclick="buyShopItem('reroll')">2.500 XP</button>
                 </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-info">
+                        <h4>📦 Cassa Misteriosa</h4>
+                        <p>Premio casuale: da 1.500 a 6.000 XP o un booster 2x!</p>
+                    </div>
+                    <button class="btn-buy" id="btn_shop_box" onclick="buyShopItem('mystery_box')">2.500 XP</button>
+                </div>
+
+                <!-- SEZIONE ESTETICA -->
+                <div class="shop-section-title">🎨 Estetica, Temi & Profilo</div>
+
+                <div class="shop-item">
+                    <div class="shop-item-info">
+                        <h4>🟩 Tema Arcade: Matrix Emerald</h4>
+                        <p>Sfondo e neon verde hacker per tutto il portale.</p>
+                    </div>
+                    <button class="btn-buy" id="btn_theme_matrix" onclick="buyOrEquipTheme('matrix', 3500)">3.500 XP</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-info">
+                        <h4>🌆 Tema Arcade: Synthwave Sunset</h4>
+                        <p>Atmosfera retro viola e magenta anni '80.</p>
+                    </div>
+                    <button class="btn-buy" id="btn_theme_synthwave" onclick="buyOrEquipTheme('synthwave', 4500)">4.500 XP</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-info">
+                        <h4>✨ Tema Arcade: Solar Gold</h4>
+                        <p>Stile esclusivo oro e nero ad alto contrasto.</p>
+                    </div>
+                    <button class="btn-buy" id="btn_theme_gold" onclick="buyOrEquipTheme('gold', 6000)">6.000 XP</button>
+                </div>
+
                 <div class="shop-item">
                     <div class="shop-item-info">
                         <h4>🛡️ Titolo: Cyber Hacker</h4>
                         <p>Mostra il rango leggendario nel profilo.</p>
                     </div>
-                    <button class="btn-buy" onclick="buyShopItem('title_hacker')">3.000 XP</button>
+                    <button class="btn-buy" id="btn_shop_hacker" onclick="buyShopItem('title_hacker')">3.000 XP</button>
                 </div>
+
                 <div class="shop-item">
                     <div class="shop-item-info">
                         <h4>🦾 Avatar Mecha Robot</h4>
                         <p>Sblocca l'avatar esclusivo robotico da equipaggiare.</p>
                     </div>
-                    <button class="btn-buy" onclick="buyShopItem('avatar_robot')">2.500 XP</button>
+                    <button class="btn-buy" id="btn_shop_robot" onclick="buyShopItem('avatar_robot')">2.500 XP</button>
                 </div>
+
                 <div class="shop-item">
                     <div class="shop-item-info">
                         <h4>👑 Avatar Dragon Cyber</h4>
                         <p>Sblocca l'avatar drago supremo.</p>
                     </div>
-                    <button class="btn-buy" onclick="buyShopItem('avatar_dragon')">5.000 XP</button>
+                    <button class="btn-buy" id="btn_shop_dragon" onclick="buyShopItem('avatar_dragon')">5.000 XP</button>
+                </div>
+            </div>
+
+            <!-- CODICI PROMO IN FONDO -->
+            <div class="shop-promo-footer">
+                <div class="shop-section-title" style="border:none; margin-bottom:6px;">🎟️ Codice Promozionale</div>
+                <div style="display: flex; gap: 0.4rem;">
+                    <input type="text" id="promoCodeInput" placeholder="Inserisci Codice Promo..." style="flex:1; padding:0.5rem; background:rgba(0,0,0,0.4); border:var(--border-glass); border-radius:6px; color:#fff; font-family:var(--font-heading); font-size:0.8rem; outline:none;">
+                    <button class="btn-buy" id="btn_redeem_promo" style="padding:0.5rem 0.8rem;" onclick="redeemPromoCode()">RISCATTA</button>
                 </div>
             </div>
         </div>
@@ -2259,7 +2368,9 @@
             boosterUntil: 0,
             purchaseCounts: { booster_2x: 0, booster_3x: 0 },
             levelUpgrade: 1,
-            lastGachaClaim: 0
+            lastGachaClaim: 0,
+            activeTheme: 'default',
+            redeemedCodes: {}
         };
 
         function normalizeState(raw) {
@@ -2284,8 +2395,10 @@
                 boosterMultiplier: Number(src.boosterMultiplier) || 1,
                 boosterUntil: Number(src.boosterUntil) || 0,
                 purchaseCounts: { booster_2x: 0, booster_3x: 0, ...((src.purchaseCounts && typeof src.purchaseCounts === 'object') ? src.purchaseCounts : {}) },
-                levelUpgrade: Math.max(1, Number(src.levelUpgrade) || 1),
-                lastGachaClaim: Number(src.lastGachaClaim) || 0
+                levelUpgrade: Math.min(35, Math.max(1, Number(src.levelUpgrade) || 1)),
+                lastGachaClaim: Number(src.lastGachaClaim) || 0,
+                activeTheme: src.activeTheme || 'default',
+                redeemedCodes: (src.redeemedCodes && typeof src.redeemedCodes === 'object') ? src.redeemedCodes : {}
             };
         }
 
@@ -2298,11 +2411,22 @@
             return Math.round(safePts * lvlBonus);
         }
 
+        const MAX_LEVEL_UPGRADE = 35;
+
+        function applySavedTheme() {
+            document.body.classList.remove('theme-matrix', 'theme-synthwave', 'theme-gold');
+            if (userState.activeTheme && userState.activeTheme !== 'default') {
+                document.body.classList.add('theme-' + userState.activeTheme);
+            }
+        }
+
         function getShopPrice(itemKey) {
             if (itemKey === 'booster_2x') return 5000 + ((userState.purchaseCounts.booster_2x || 0) * 2500);
             if (itemKey === 'booster_3x') return 10000 + ((userState.purchaseCounts.booster_3x || 0) * 5000);
             if (itemKey === 'level_upgrade') return 3000 * (userState.levelUpgrade || 1);
+            if (itemKey === 'extra_spin') return 4000;
             if (itemKey === 'reroll') return 2500;
+            if (itemKey === 'mystery_box') return 2500;
             if (itemKey === 'title_hacker') return 3000;
             if (itemKey === 'avatar_robot') return 2500;
             if (itemKey === 'avatar_dragon') return 5000;
@@ -2310,13 +2434,86 @@
         }
 
         function updateShopButtons() {
-            document.getElementById('btn_shop_2x').textContent = getShopPrice('booster_2x') + " XP";
-            document.getElementById('btn_shop_3x').textContent = getShopPrice('booster_3x') + " XP";
-            document.getElementById('btn_shop_lvl').textContent = getShopPrice('level_upgrade') + " XP";
+            const inv = userState.inventory || {};
+            const currentLvlUpgrade = Math.min(MAX_LEVEL_UPGRADE, Math.max(1, Number(userState.levelUpgrade) || 1));
+            const isUpgradeMaxed = currentLvlUpgrade >= MAX_LEVEL_UPGRADE;
+
+            document.getElementById('btn_shop_2x').textContent = getShopPrice('booster_2x').toLocaleString('it-IT') + " XP";
+            document.getElementById('btn_shop_3x').textContent = getShopPrice('booster_3x').toLocaleString('it-IT') + " XP";
+
+            const btnLvl = document.getElementById('btn_shop_lvl');
+            if (btnLvl) {
+                btnLvl.disabled = isUpgradeMaxed;
+                btnLvl.textContent = isUpgradeMaxed ? "MAX (35/35)" : getShopPrice('level_upgrade').toLocaleString('it-IT') + " XP";
+            }
+
+            const btnHacker = document.getElementById('btn_shop_hacker');
+            if (btnHacker) {
+                btnHacker.disabled = !!inv.title_hacker;
+                btnHacker.textContent = inv.title_hacker ? "SBLOCCATO" : "3.000 XP";
+            }
+
+            const btnRobot = document.getElementById('btn_shop_robot');
+            if (btnRobot) {
+                btnRobot.disabled = !!inv.avatar_robot;
+                btnRobot.textContent = inv.avatar_robot ? "SBLOCCATO" : "2.500 XP";
+            }
+
+            const btnDragon = document.getElementById('btn_shop_dragon');
+            if (btnDragon) {
+                btnDragon.disabled = !!inv.avatar_dragon;
+                btnDragon.textContent = inv.avatar_dragon ? "SBLOCCATO" : "5.000 XP";
+            }
+
+            const themes = [
+                { key: 'matrix', id: 'btn_theme_matrix', price: '3.500 XP' },
+                { key: 'synthwave', id: 'btn_theme_synthwave', price: '4.500 XP' },
+                { key: 'gold', id: 'btn_theme_gold', price: '6.000 XP' }
+            ];
+            themes.forEach(t => {
+                const el = document.getElementById(t.id);
+                if (!el) return;
+                const owned = !!(inv['theme_' + t.key]);
+                if (owned) {
+                    el.textContent = userState.activeTheme === t.key ? "ATTIVO (DISATTIVA)" : "APPLICA";
+                } else {
+                    el.textContent = t.price;
+                }
+            });
 
             document.getElementById('count_2x').textContent = userState.purchaseCounts.booster_2x || 0;
             document.getElementById('count_3x').textContent = userState.purchaseCounts.booster_3x || 0;
-            document.getElementById('levelUpgradeVal').textContent = userState.levelUpgrade || 1;
+            document.getElementById('levelUpgradeVal').textContent = currentLvlUpgrade;
+        }
+
+        function buyOrEquipTheme(themeKey, cost) {
+            if (!userState.inventory) userState.inventory = {};
+            const invKey = 'theme_' + themeKey;
+
+            if (userState.inventory[invKey]) {
+                userState.activeTheme = (userState.activeTheme === themeKey) ? 'default' : themeKey;
+                applySavedTheme();
+                saveState();
+                applySavedTheme();
+            updateShopButtons();
+                showToast(userState.activeTheme === 'default' ? "🎨 Tema classico ripristinato!" : `🎨 Tema ${themeKey.toUpperCase()} attivato!`);
+                return;
+            }
+
+            const currentXp = Math.max(0, Number(userState.xp) || 0);
+            if (currentXp < cost) {
+                showToast("❌ XP insufficienti! Gioca per guadagnarne altri.");
+                return;
+            }
+
+            userState.xp = currentXp - cost;
+            userState.inventory[invKey] = true;
+            userState.activeTheme = themeKey;
+            applySavedTheme();
+            saveState();
+            applySavedTheme();
+            updateShopButtons();
+            showToast(`🎨 Tema ${themeKey.toUpperCase()} sbloccato e applicato!`);
         }
 
         function buyShopItem(itemKey) {
@@ -2341,9 +2538,30 @@
                 userState.boosterUntil = Date.now() + (10 * 60 * 1000);
                 showToast("🔥 Super Booster 3x XP Attivo per 10 Minuti!");
             } else if (itemKey === 'level_upgrade') {
+                const currentLvlUpgrade = Math.min(MAX_LEVEL_UPGRADE, Math.max(1, Number(userState.levelUpgrade) || 1));
+                if (currentLvlUpgrade >= MAX_LEVEL_UPGRADE) {
+                    showToast("⭐ Potenziatore già al livello massimo (35/35)!");
+                    return;
+                }
                 userState.xp -= cost;
-                userState.levelUpgrade = (userState.levelUpgrade || 1) + 1;
-                showToast(`⭐ Potenziatore passato al Livello ${userState.levelUpgrade}! Bonus XP aumentato.`);
+                userState.levelUpgrade = currentLvlUpgrade + 1;
+                showToast(`⭐ Potenziatore passato al Livello ${userState.levelUpgrade}/35! Bonus XP aumentato.`);
+            } else if (itemKey === 'extra_spin') {
+                userState.xp -= cost;
+                userState.lastGachaClaim = 0;
+                showToast("🎰 Timer Ruota azzerato! Puoi girare subito.");
+            } else if (itemKey === 'mystery_box') {
+                userState.xp -= cost;
+                const roll = Math.random();
+                if (roll < 0.6) {
+                    const prize = [1500, 3000, 4500, 6000][Math.floor(Math.random() * 4)];
+                    userState.xp += prize;
+                    showToast(`📦 Cassa Misteriosa: hai trovato +${prize.toLocaleString('it-IT')} XP!`);
+                } else {
+                    userState.boosterMultiplier = 2;
+                    userState.boosterUntil = Date.now() + (10 * 60 * 1000);
+                    showToast("📦 Cassa Misteriosa: hai trovato un Booster 2x XP (10 min)!");
+                }
             } else if (itemKey === 'reroll') {
                 userState.xp -= cost;
                 localStorage.removeItem(getScopedKey(STORAGE_KEY_QUESTS));
@@ -2385,8 +2603,8 @@
             }
 
             saveState();
+            applySavedTheme();
             updateShopButtons();
-            closeModal('shopModal');
         }
 
         let isSpinning = false;
@@ -2626,26 +2844,48 @@
             setInterval(updateTournament, 1000);
         }
 
-        function redeemPromoCode() {
+        async function redeemPromoCode() {
             const input = document.getElementById('promoCodeInput');
-            const code = input.value.trim().toUpperCase();
+            const code = (input?.value || '').trim().toUpperCase();
             if (!code) return;
 
-            let customCodes = JSON.parse(localStorage.getItem('arcade_promo_codes')) || { "SABBA2026": 2000, "CYBERBONUS": 5000 };
-            
-            if (customCodes[code]) {
-                const reward = applyLevelMultiplier(customCodes[code]);
-                userState.xp = (Number(userState.xp) || 0) + reward;
-                delete customCodes[code];
-                localStorage.setItem('arcade_promo_codes', JSON.stringify(customCodes));
-                if (isFirebaseActive && db) {
-                    db.ref('promoCodes/' + code).remove().catch(() => {});
+            if (!userState.redeemedCodes) userState.redeemedCodes = {};
+            if (userState.redeemedCodes[code]) {
+                showToast("❌ Hai già riscattato questo codice sul tuo account.");
+                return;
+            }
+
+            if (isFirebaseActive && db) {
+                try {
+                    const snap = await db.ref('promoCodes/' + code).once('value');
+                    if (!snap.exists()) {
+                        showToast("❌ Codice non valido o già esaurito.");
+                        return;
+                    }
+                    const data = snap.val();
+                    const baseXp = typeof data === 'object' ? Number(data.xp) : Number(data);
+                    const singleUse = typeof data === 'object' ? (data.singleUse !== false) : true;
+
+                    if (!baseXp || baseXp <= 0) {
+                        showToast("❌ Codice non valido.");
+                        return;
+                    }
+
+                    if (singleUse) {
+                        await db.ref('promoCodes/' + code).remove();
+                    }
+
+                    const reward = applyLevelMultiplier(baseXp);
+                    userState.xp = (Number(userState.xp) || 0) + reward;
+                    userState.redeemedCodes[code] = true;
+                    input.value = '';
+                    saveState();
+                    showToast(`🎉 Codice valido! Riscatto: +${reward.toLocaleString('it-IT')} XP!`);
+                } catch (e) {
+                    showToast("❌ Errore Firebase durante la verifica del codice.");
                 }
-                input.value = '';
-                saveState();
-                showToast(`🎉 Codice valido! Riscatto: +${reward} XP!`);
             } else {
-                showToast("❌ Codice non valido o già utilizzato.");
+                showToast("⚠️ Firebase non attivo: impossibile verificare il codice.");
             }
         }
 
@@ -2780,17 +3020,17 @@
                 return;
             }
 
-            const codes = JSON.parse(localStorage.getItem('arcade_promo_codes')) || {};
-            codes[code] = xpVal;
-            localStorage.setItem('arcade_promo_codes', JSON.stringify(codes));
-
             if (isFirebaseActive && db) {
-                db.ref('promoCodes/' + code).set(xpVal).catch(() => {});
+                db.ref('promoCodes/' + code).set({ xp: xpVal, singleUse: true, createdAt: Date.now() }).then(() => {
+                    codeEl.value = '';
+                    valEl.value = '';
+                    showCyberPopup("Codice Creato", `Codice ${code} (+${xpVal} XP) salvato su Firebase!`, "🔑");
+                }).catch(() => {
+                    showCyberPopup("Errore Firebase", "Permessi negati o errore di salvataggio su promoCodes.", "❌");
+                });
+            } else {
+                showCyberPopup("Errore", "Firebase non connesso.", "❌");
             }
-
-            codeEl.value = '';
-            valEl.value = '';
-            showCyberPopup("Codice Creato", `Codice ${code} (+${xpVal} XP) attivo!`, "🔑");
         }
 
         async function adminClearAppCache() {
@@ -3584,6 +3824,7 @@
                 card.classList.toggle('played', playedCount > 0);
             });
 
+            applySavedTheme();
             updateShopButtons();
             updateTournamentClaimedBadge();
             renderQuests();
