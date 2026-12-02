@@ -1,10 +1,10 @@
-🎮 MasterSabba Arcade
+#🎮 MasterSabba Arcade
 
 MasterSabba Arcade è una piattaforma gratuita di videogiochi online, accessibile direttamente dal browser, senza necessità di installare programmi.
 
 🌐 Sito ufficiale: https://mastersabba.github.io/MasterSabba/
 
-🕹️ Cos’è MasterSabba Arcade?
+#🕹️ Cos’è MasterSabba Arcade?
 
 MasterSabba Arcade è un progetto indipendente creato da MasterSabba, dedicato ai videogiochi online e all’intrattenimento digitale.
 
@@ -12,7 +12,7 @@ La piattaforma raccoglie diversi giochi direttamente accessibili dal web, con l�
 
 Puoi giocare direttamente dal tuo browser, senza download obbligatori.
 
-⭐ Funzionalità
+#⭐ Funzionalità
 
 La piattaforma include diverse funzionalità, tra cui:
 
@@ -24,7 +24,7 @@ La piattaforma include diverse funzionalità, tra cui:
 * 🧪 MasterLab, spazio dedicato alle sperimentazioni.
 * 🤖 MasterBot, assistente integrato nella piattaforma.
 
-🎯 Tipologie di giochi
+#🎯 Tipologie di giochi
 
 MasterSabba Arcade propone esperienze di gioco di diverse tipologie:
 
@@ -36,25 +36,25 @@ MasterSabba Arcade propone esperienze di gioco di diverse tipologie:
 
 Il catalogo può evolversi con l’aggiunta di nuovi giochi e funzionalità.
 
-🚀 Come giocare
+#🚀 Come giocare
 
 1. Visita https://mastersabba.github.io/MasterSabba/
 2. Scegli il gioco che preferisci.
 3. Avvialo direttamente dal browser.
 4. Divertiti!
 
-👨‍💻 Creatore del progetto
+#👨‍💻 Creatore del progetto
 
 MasterSabba Arcade è un progetto indipendente sviluppato da MasterSabba.
 
 Il progetto nasce dalla passione per i videogiochi, la programmazione e la creazione di esperienze interattive accessibili online.
 
-🔗 Link ufficiale
+#🔗 Link ufficiale
 
 * Sito web: https://mastersabba.github.io/MasterSabba/
 * Repository GitHub: https://github.com/MasterSabba/MasterSabba
 
-📌 Informazioni
+#📌 Informazioni
 
 MasterSabba Arcade è una piattaforma web indipendente dedicata ai giochi online gratuiti.
 
