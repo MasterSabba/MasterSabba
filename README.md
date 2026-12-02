@@ -1,4 +1,4 @@
-# 🎮 MasterSabba Arcade
+🎮 MasterSabba Arcade
 
 MasterSabba Arcade è una piattaforma gratuita di videogiochi online, accessibile direttamente dal browser, senza necessità di installare programmi.
 
