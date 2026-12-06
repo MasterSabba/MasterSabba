@@ -779,7 +779,7 @@ body.effect-lv-3 .modal-card {
         }
 
         .game-card.tournament-active::after {
-            content: "⚔️ TORNEO +10K XP";
+            content: "⚔️ TORNEO +20K XP";
             position: absolute;
             top: 10px;
             right: 10px;
@@ -1471,7 +1471,7 @@ body.effect-lv-3 .modal-card {
                     <span class="tournament-pill-label">Torneo:</span>
                     <strong id="weeklyTournamentGame" class="tournament-pill-game">--</strong>
                     <span class="tournament-pill-sep">|</span>
-                    <span class="tournament-pill-prize">🏆 +10k XP</span>
+                    <span class="tournament-pill-prize">🏆 +20k XP</span>
                     <span class="tournament-pill-sep">|</span>
                     <span class="tournament-pill-time">🕒 <strong id="weeklyTournamentTimer">--:--:--</strong></span>
                     <span id="tournamentClaimedBadge" class="tournament-status-tag">✓ Riscattato</span>
@@ -3077,10 +3077,10 @@ body.effect-lv-3 .modal-card {
                 (myName && myName !== "Ospite" && winners.some(w => String(w).toLowerCase() === String(myName).toLowerCase()))
             );
             if (isWinner) {
-                userState.xp = (Number(userState.xp) || 0) + 10000;
+                userState.xp = (Number(userState.xp) || 0) + 20000;
                 userState.claimedTournaments[weekKey] = true;
                 saveState();
-                showToast("👑 Sei stato il campione del torneo settimanale! +10.000 XP!");
+                showToast("👑 Sei stato il campione del torneo settimanale! +20.000 XP!");
             } else {
                 userState.claimedTournaments[weekKey] = true;
                 saveState();
@@ -4910,7 +4910,7 @@ body.effect-lv-3 .modal-card {
                 if (lower.includes('progressi') || lower.includes('livello') || lower.includes('statistiche')) {
                     reply = `📊 Statistiche attuali: Livello ${Math.floor((userState.xp || 0) / 300) + 1} (${(userState.xp || 0).toLocaleString('it-IT')} XP totali) e ${userState.gamesPlayed || 0} partite giocate!`;
                 } else if (lower.includes('xp') || lower.includes('accumulo') || lower.includes('punti')) {
-                    reply = "⭐ Guadagni XP vincendo partite nei vari giochi, votando con le stelle ⭐, completando le sfide, partecipando al Torneo (+10k XP) e acquistando booster dallo Shop!";
+                    reply = "⭐ Guadagni XP vincendo partite nei vari giochi, votando con le stelle ⭐, completando le sfide, partecipando al Torneo (+20k XP) e acquistando booster dallo Shop!";
                 } else if (lower.includes('consiglio') || lower.includes('gioco')) {
                     const games = ['Non Fidarti', 'Unos', 'Exploding Bomb', 'Word Rush', 'Impostore', 'Royal Chess', 'Sudoku', 'BlackJack', 'Free the Key'];
                     const picked = games[Math.floor(Math.random() * games.length)];
