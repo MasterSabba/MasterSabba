@@ -459,12 +459,20 @@
   .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
   .topbar {
-    position: sticky; top: 0; z-index: 800;
-    background: rgba(9, 6, 19, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 800;
+    background: rgba(9, 6, 19, 0.92);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-subtle);
-    padding: 12px 22px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    padding-bottom: 10px;
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
   .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .mobile-menu-btn {
@@ -934,7 +942,7 @@
   .star-btn.active { color: #fbbf24; }
   .game-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
 
-  /* ==================== LIVELLI & RANK (NUOVO LAYOUT PULITO) ==================== */
+  /* ==================== LIVELLI & RANK ==================== */
   .levels-hero-card {
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(33, 217, 245, 0.08)), var(--bg-card);
     border: 1px solid var(--border-strong);
@@ -1396,7 +1404,7 @@
   @media (max-width: 767px) {
     .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-105%); width: 260px !important; }
     .sidebar.mobile-open { transform: translateX(0); }
-    .topbar { padding: 12px 14px; gap: 10px; }
+    .topbar { gap: 10px; }
     .topbar-center-brand { display: none; }
     .topbar-right { gap: 8px; }
     .view-section { padding: 16px 14px 86px; }
@@ -1414,26 +1422,13 @@
     .shop-section-tabs, .lb-horizontal-switch-row { grid-template-columns: 1fr; }
   }
 
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 80;
-    background: rgba(10, 10, 17, 0.92);
-    backdrop-filter: blur(12px);
-    padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
-    padding-bottom: 0.5rem;
-}
-
-@media all and (display-mode: standalone) {
-    .app-shell {
-        padding-top: env(safe-area-inset-top, 0px);
-    }
+  @media all and (display-mode: standalone) {
     .topbar {
-        display: flex !important;
-        visibility: visible !important;
-        opacity: 1 !important;
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
-}
+  }
 </style>
 </head>
 <body>
@@ -4567,6 +4562,6 @@ TOURNAMENT</div>
   };
 })();
 </script>
-
 </body>
 </html>
+
