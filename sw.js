@@ -18,6 +18,6 @@ messaging.onBackgroundMessage((payload) => {
   const body = payload.notification?.body || payload.data?.body || "Nuovo messaggio!";
   self.registration.showNotification(title, {
     body,
-    icon: "Image/OriginalArcade.jpeg"
+    icon: "Image/LogoArcade.png"
   });
 });
