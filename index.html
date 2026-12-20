@@ -2779,9 +2779,11 @@ TOURNAMENT</div>
   const STORAGE_KEY_PREFS = "mastersabba_hub_v3_prefs";
   const ADMIN_EMAILS = ["sabba@gmail.com"];
   const FIRST_REBIRTH_XP = 1000000;
+  const TOURNAMENT_WINNER_XP = 20000;
+  const TOURNAMENT_PLAY_BONUS_XP = 75;
   const ALLOWED_ORIGINS = new Set(["https://mastersabba.github.io", window.location.origin]);
 
-const GAMES_CATALOG = [
+  const GAMES_CATALOG = [
     { id: "atlantea", title: "Atlantea", genre: "Avventura / Puzzle", cat: "puzzle", img: "Image/atlantea.png", desc: "Esplora i misteri di Atlantea, risolvi enigmi e affronta nuove sfide direttamente dal browser.", url: "https://mastersabba.github.io/Atlantea/", tourney: true },
     { id: "battaglia-navale", title: "Battaglia Navale", genre: "Strategia / 1vs1", cat: "puzzle", multiplayer: true, img: "Image/battaglia-navale.png", desc: "Posiziona la tua flotta sulla griglia e affonda le navi avversarie a colpi di radar.", url: "https://mastersabba.github.io/Battaglia-Navale/", tourney: true },
     { id: "master-blackjack", title: "BlackJack", genre: "Carte Casinò", cat: "carte", img: "Image/blackjack.png", desc: "Sfida il dealer al tavolo verde virtuale e gestisci le tue fiches.", url: "https://mastersabba.github.io/MasterBlackJack/", tourney: true },
@@ -2845,11 +2847,12 @@ const GAMES_CATALOG = [
 
   function resolveCanonicalGameName(rawKey) {
     const clean = String(rawKey || "").trim().toLowerCase();
+    if (!clean) return null;
     if (GAME_KEY_ALIASES[clean]) return GAME_KEY_ALIASES[clean];
     const found = GAMES_CATALOG.find(
       g => g.id.toLowerCase() === clean || g.title.toLowerCase() === clean
     );
-    return found ? found.title : String(rawKey || "");
+    return found ? found.title : null;
   }
 
   const GLOBAL_RIVALS = {
@@ -2930,6 +2933,7 @@ const GAMES_CATALOG = [
     bestScoresPerGame: {},
     tournamentScores: {},
     claimedTournaments: {},
+    claimedTournamentWinners: {},
     inventory: {},
     purchaseCounts: { booster_2x: 0, booster_3x: 0 },
     dailyShopPurchases: {},
@@ -3026,6 +3030,7 @@ const GAMES_CATALOG = [
       bestScoresPerGame: src.bestScoresPerGame || {},
       tournamentScores: src.tournamentScores || {},
       claimedTournaments: src.claimedTournaments || {},
+      claimedTournamentWinners: src.claimedTournamentWinners || {},
       inventory: src.inventory || {},
       purchaseCounts: { booster_2x: 0, booster_3x: 0, ...(src.purchaseCounts || {}) },
       dailyShopPurchases: src.dailyShopPurchases || {},
@@ -3044,11 +3049,13 @@ const GAMES_CATALOG = [
         : [];
     }
 
-    if (merged.dailyMissions.date !== todayStr()) {
-      merged.dailyMissions = { date: todayStr(), tier: 1, plays: 0, wins: 0, uniqueGames: [], votes: 0, claimed: {}, variants: {} };
+    const today = todayStr();
+    if (merged.dailyMissions.date !== today) {
+      merged.dailyMissions = { date: today, tier: 1, plays: 0, wins: 0, uniqueGames: [], votes: 0, claimed: {}, variants: {} };
     }
-    if (merged.lastWheelDate !== todayStr()) {
+    if (merged.lastWheelDate !== today) {
       merged.wheelSpinsToday = 0;
+      merged.lastWheelDate = today;
     }
     return merged;
   }
@@ -3116,8 +3123,9 @@ const GAMES_CATALOG = [
     return mult * lvlBonus * rebirthBonus;
   }
 
-  function addXp(baseAmount, reason = "", skipLevelBonus = false) {
-    const earned = Math.round(Math.max(0, Number(baseAmount) || 0) * getActiveXpMultiplier());
+  function addXp(baseAmount, reason = "", skipLevelBonus = false, skipMultiplier = false) {
+    const mult = skipMultiplier ? 1 : getActiveXpMultiplier();
+    const earned = Math.round(Math.max(0, Number(baseAmount) || 0) * mult);
     if (earned <= 0) return 0;
 
     const oldLvl = currentUser ? getLevelInfo(userState.xp, true).level : 0;
@@ -3155,7 +3163,7 @@ const GAMES_CATALOG = [
     if (!a.winStreak && totalWins >= 15) { a.winStreak = true; userState.xp += 1500; showToast("🏆 Achievement Sbloccato: LEGGENDA 15 (+1.500 XP)"); }
   }
 
-  /* ==================== 4. TORNEO SETTIMANALE & TIMER ==================== */
+  /* ==================== 4. TORNEO SETTIMANALE, PREMIO +20.000 XP & TIMER ==================== */
   function getWeekNumber(d = new Date()) {
     const dt = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
     dt.setUTCDate(dt.getUTCDate() + 4 - (dt.getUTCDay() || 7));
@@ -3167,13 +3175,63 @@ const GAMES_CATALOG = [
     return `week_${d.getUTCFullYear()}_${getWeekNumber(d)}`;
   }
 
+  function getPreviousWeekKey(d = new Date()) {
+    const prev = new Date(d.getTime() - 7 * 86400000);
+    return getWeekKey(prev);
+  }
+
   function getActiveTournamentGameObj() {
     if (forcedTournamentGame) {
-      const found = GAMES_CATALOG.find(g => g.title.toLowerCase() === forcedTournamentGame.toLowerCase());
+      const target = String(forcedTournamentGame).trim().toLowerCase();
+      const found = GAMES_CATALOG.find(
+        g => g.title.toLowerCase() === target || g.id.toLowerCase() === target
+      );
       if (found) return found;
     }
     const eligible = GAMES_CATALOG.filter(g => g.tourney);
     return eligible[getWeekNumber() % eligible.length] || GAMES_CATALOG[0];
+  }
+
+  function addTournamentPoints(pts) {
+    const safePts = Math.max(0, Number(pts) || 0);
+    if (safePts <= 0) return;
+    const wk = getWeekKey();
+    userState.tournamentScores[wk] = (Number(userState.tournamentScores[wk]) || 0) + safePts;
+    if (isFirebaseActive && db && currentUser) {
+      db.ref(`tournaments/${wk}/${currentUser.uid}`).set({
+        username: userState.username,
+        score: userState.tournamentScores[wk],
+        updatedAt: Date.now()
+      }).catch(() => {});
+    }
+  }
+
+  function checkPreviousWeekTournamentWinner() {
+    if (!isFirebaseActive || !db || !currentUser) return;
+    const prevWk = getPreviousWeekKey();
+    if (userState.claimedTournamentWinners && userState.claimedTournamentWinners[prevWk]) return;
+
+    db.ref(`tournaments/${prevWk}`).once("value").then(snap => {
+      if (!snap.exists()) return;
+      let winnerUid = null;
+      let bestScore = 0;
+
+      snap.forEach(ch => {
+        const val = ch.val();
+        const sc = Number(val?.score) || 0;
+        if (sc > bestScore) {
+          bestScore = sc;
+          winnerUid = ch.key;
+        }
+      });
+
+      if (winnerUid && winnerUid === currentUser.uid && bestScore > 0) {
+        if (!userState.claimedTournamentWinners) userState.claimedTournamentWinners = {};
+        userState.claimedTournamentWinners[prevWk] = true;
+        addXp(TOURNAMENT_WINNER_XP, `🏆 1° Posto Torneo Settimanale (${prevWk})!`, false, true);
+        showToast(`🏆 HAI VINTO IL TORNEO DELLA SCORSA SETTIMANA! +${TOURNAMENT_WINNER_XP.toLocaleString("it-IT")} XP accreditati!`);
+      }
+    }).catch(() => {});
   }
 
   window.claimWeeklyTournamentReward = function () {
@@ -3446,10 +3504,13 @@ const GAMES_CATALOG = [
     if (!userState.dailyMissions.uniqueGames.includes(game.id)) {
       userState.dailyMissions.uniqueGames.push(game.id);
     }
+
     if (game.id === tourneyGame.id) {
       userState.tourneyPlays++;
+      addXp(TOURNAMENT_PLAY_BONUS_XP, `Bonus Partita Torneo (${game.title})`);
+    } else {
+      saveState();
     }
-    saveState();
 
     const targetUrl = buildLaunchUrl(game.url);
     const opened = window.open(targetUrl, "_blank");
@@ -3473,23 +3534,20 @@ const GAMES_CATALOG = [
   };
 
   function registerGameWin(gameName, pts, xpReward) {
+    const canonicalName = resolveCanonicalGameName(gameName);
+    if (!canonicalName) return;
+
     const safePts = Math.max(10, Number(pts) || 50);
-    userState.winsPerGame[gameName] = (userState.winsPerGame[gameName] || 0) + 1;
-    userState.bestScoresPerGame[gameName] = (Number(userState.bestScoresPerGame[gameName]) || 0) + safePts;
+    userState.winsPerGame[canonicalName] = (userState.winsPerGame[canonicalName] || 0) + 1;
+    userState.bestScoresPerGame[canonicalName] = (Number(userState.bestScoresPerGame[canonicalName]) || 0) + safePts;
     userState.dailyMissions.wins++;
 
     const activeT = getActiveTournamentGameObj();
-    if (gameName.toLowerCase() === activeT.title.toLowerCase()) {
-      const wk = getWeekKey();
-      userState.tournamentScores[wk] = (userState.tournamentScores[wk] || 0) + safePts;
-      if (isFirebaseActive && db && currentUser) {
-        db.ref(`tournaments/${wk}/${currentUser.uid}`).set({
-          username: userState.username,
-          score: userState.tournamentScores[wk]
-        }).catch(() => {});
-      }
+    if (canonicalName.toLowerCase() === activeT.title.toLowerCase()) {
+      addTournamentPoints(safePts);
     }
-    addXp(xpReward, `Vittoria su ${gameName}`);
+
+    addXp(xpReward, `Vittoria su ${canonicalName}`);
     renderGameSpecificLeaderboard();
   }
 
@@ -3497,13 +3555,21 @@ const GAMES_CATALOG = [
     const isLocal = event.origin.startsWith("http://localhost") || event.origin.startsWith("http://127.0.0.1");
     if (!ALLOWED_ORIGINS.has(event.origin) && !isLocal) return;
     if (!event.data || typeof event.data !== "object") return;
-    const p = event.data.payload || event.data;
-    const key = p.gameKey || p.gameId || p.game;
-    if (!key) return;
 
+    const p = event.data.payload || event.data;
+    if (p.win === false || p.isWin === false) return;
+
+    const key = p.gameKey || p.gameId || p.game;
     const gameName = resolveCanonicalGameName(key);
-    const pts = Number(p.score ?? p.points ?? 50) || 50;
-    const xpVal = Number(p.xp ?? p.points ?? 100) || 100;
+    if (!gameName) return;
+
+    const rawPts = Number(p.score ?? p.points);
+    const rawXp = Number(p.xp ?? p.points);
+    const isValidWin = p.win === true || p.isWin === true || (Number.isFinite(rawPts) && rawPts > 0);
+    if (!isValidWin) return;
+
+    const pts = (Number.isFinite(rawPts) && rawPts > 0) ? rawPts : 50;
+    const xpVal = (Number.isFinite(rawXp) && rawXp > 0) ? rawXp : 100;
     registerGameWin(gameName, pts, xpVal);
   });
 
@@ -3513,6 +3579,7 @@ const GAMES_CATALOG = [
     let synced = safeJsonParse(localStorage.getItem(snapshotKey)) || {};
     let changed = false;
     let totalXpGained = 0;
+    const activeTourney = getActiveTournamentGameObj();
 
     GAME_STORAGE_KEYS_MAP.forEach(cfg => {
       let detectedWins = 0;
@@ -3550,6 +3617,12 @@ const GAMES_CATALOG = [
           userState.dailyMissions.wins += deltaWins;
         }
         userState.bestScoresPerGame[cfg.gameName] = Math.max(currBest, detectedPoints || (currBest + baseReward));
+
+        if (cfg.gameName.toLowerCase() === activeTourney.title.toLowerCase()) {
+          const tourneyPts = deltaPoints > 0 ? deltaPoints : (deltaWins * 50);
+          addTournamentPoints(tourneyPts);
+        }
+
         synced[cfg.gameName] = { wins: detectedWins, points: detectedPoints };
         totalXpGained += baseReward;
         changed = true;
@@ -3780,8 +3853,15 @@ const GAMES_CATALOG = [
   };
 
   function markAllAnnouncementsRead() {
-    cachedAnnouncements.forEach(a => { userState.readAnnouncements[a.id] = true; });
-    saveState();
+    if (!cachedAnnouncements.length) return;
+    let updated = false;
+    cachedAnnouncements.forEach(a => {
+      if (!userState.readAnnouncements[a.id]) {
+        userState.readAnnouncements[a.id] = true;
+        updated = true;
+      }
+    });
+    if (updated) saveState();
   }
 
   window.renderAnnouncementsView = function () {
@@ -3955,7 +4035,7 @@ const GAMES_CATALOG = [
 
     const wk = getWeekKey();
     const activeT = getActiveTournamentGameObj();
-    if (badgeEl) badgeEl.textContent = `${activeT.title} · ${wk.replace("week_", "Settimana ")}`;
+    if (badgeEl) badgeEl.textContent = `${activeT.title} · Premio 1°: +20.000 XP`;
 
     const showRows = (rows) => {
       rows.sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
@@ -3973,7 +4053,7 @@ const GAMES_CATALOG = [
               <div class="lb-pos-badge">${medal}</div>
               <div class="lb-avatar-mini">${(r.username || "G").charAt(0).toUpperCase()}</div>
               <div>
-                <div class="lb-player-name">${r.username || "Giocatore"} ${isMe ? "(Tu)" : ""}</div>
+                <div class="lb-player-name">${r.username || "Giocatore"} ${isMe ? "(Tu)" : ""} ${i === 0 ? `<span class="rb-seal-badge">+20K XP</span>` : ""}</div>
                 <div class="lb-player-sub">Torneo: ${activeT.title}</div>
               </div>
             </div>
@@ -4295,8 +4375,9 @@ const GAMES_CATALOG = [
     const p = pendingWheelPrize;
     pendingWheelPrize = null;
     wheelSpinning = false;
-    if (userState.lastWheelDate !== todayStr()) {
-      userState.lastWheelDate = todayStr();
+    const today = todayStr();
+    if (userState.lastWheelDate !== today) {
+      userState.lastWheelDate = today;
       userState.wheelSpinsToday = 1;
     } else {
       userState.wheelSpinsToday = (Number(userState.wheelSpinsToday) || 0) + 1;
@@ -4536,7 +4617,7 @@ const GAMES_CATALOG = [
     let reply = "Puoi accumulare XP giocando, completando le missioni giornaliere o girando la Ruota della Fortuna!";
     if (low.includes("livell") || low.includes("rank")) reply = "I livelli sono progressivi fino al Livello 100 (1.000.000 XP) e ogni volta che sali di livello ottieni un bonus XP!";
     else if (low.includes("shop") || low.includes("rebirth")) reply = "Facendo Rebirth a 1.000.000 XP ottieni +25% XP permanenti, riparti da 0 XP (Livello 1), mantieni Shop, Classifica per Gioco e codice invito, e sblocchi nuovi limiti del Potenziatore +5%!";
-    else if (low.includes("torneo") || low.includes("mission")) reply = `Il torneo attivo questa settimana è ${getActiveTournamentGameObj().title}: ogni partita dà +75 XP bonus!`;
+    else if (low.includes("torneo") || low.includes("mission")) reply = `Il torneo attivo questa settimana è ${getActiveTournamentGameObj().title}: ogni partita dà +${TOURNAMENT_PLAY_BONUS_XP} XP bonus e il 1° classificato vince +${TOURNAMENT_WINNER_XP.toLocaleString("it-IT")} XP a fine settimana!`;
     setTimeout(() => appendBotMsg(reply, "bot"), 250);
   };
 
@@ -4596,6 +4677,10 @@ const GAMES_CATALOG = [
     renderAvatarInto(document.getElementById("sidebarAvatarBox"), userState.avatar, userState.username);
     renderAvatarInto(document.getElementById("topbarAvatarBtn"), userState.avatar, userState.username);
     renderAvatarInto(document.getElementById("dashAvatarWrap"), userState.avatar, userState.username);
+
+    document.querySelectorAll(".verify-badge").forEach(b => {
+      b.style.display = isLogged ? "grid" : "none";
+    });
 
     ["topbarStatusDot", "profileStatusDot"].forEach(id => {
       const dot = document.getElementById(id);
@@ -4787,6 +4872,7 @@ const GAMES_CATALOG = [
             if (snap.exists()) userState = normalizeState(snap.val());
             else db.ref("users/" + user.uid).set(userState).catch(() => {});
             syncFromGamesLocalStorage();
+            checkPreviousWeekTournamentWinner();
             updateAllUI();
             refreshLeaderboardData(false);
           });
@@ -4848,6 +4934,7 @@ const GAMES_CATALOG = [
       bestScoresPerGame: { ...(userState.bestScoresPerGame || {}) },
       redeemedCodes: { ...(userState.redeemedCodes || {}) },
       readAnnouncements: { ...(userState.readAnnouncements || {}) },
+      claimedTournamentWinners: { ...(userState.claimedTournamentWinners || {}) },
       isAdmin: userState.isAdmin
     };
 
