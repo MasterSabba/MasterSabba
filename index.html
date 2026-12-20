@@ -746,6 +746,20 @@
   }
   #view-dashboard .hero-genre { margin-top: 7px; font-size: 0.84rem; font-weight: 700; color: #d8b4fe; }
   #view-dashboard .hero-desc { margin-top: 5px; font-size: 0.79rem; line-height: 1.45; color: #cbd5e1; max-width: 490px; }
+
+  .hero-prize-note {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 9px;
+    padding: 6px 10px;
+    line-height: 1.4;
+    max-width: 490px;
+  }
+
   #view-dashboard .hero-cta-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 
   #view-dashboard .launch-btn {
@@ -775,7 +789,50 @@
   #view-dashboard .mission-ring::before { content: ""; width: 58px; height: 58px; border-radius: 50%; background: #0b1022; position: absolute; }
   #view-dashboard .mission-ring span { position: relative; font-size: 1.05rem; font-weight: 800; color: #fff; }
   #view-dashboard .mission-ratio-label { font-size: 0.66rem; font-weight: 700; color: #c792ff; margin-bottom: 4px; }
-  #view-dashboard .mission-meta-list { width: 100%; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(146, 150, 170, 0.16); padding-top: 8px; }
+
+  .tourney-benefit-box {
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: #fde68a;
+    line-height: 1.3;
+  }
+  .tourney-claim-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transition: all 0.18s ease;
+  }
+  .tourney-claim-btn:not(:disabled),
+  .tourney-claim-btn.ready {
+    background: linear-gradient(90deg, #f59e0b 0%, #ec4899 100%);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+  }
+  .tourney-claim-btn.is-claimed {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.5);
+    color: #6ee7b7;
+    cursor: default;
+  }
+
+  #view-dashboard .mission-meta-list { width: 100%; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(146, 150, 170, 0.16); padding-top: 8px; margin-top: 8px; }
   #view-dashboard .mission-meta-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.7rem; white-space: nowrap; }
   #view-dashboard .mission-meta-label { display: flex; align-items: center; gap: 4px; color: var(--text-muted); flex-shrink: 0; }
   #view-dashboard .mission-meta-label svg { width: 13px; height: 13px; stroke: var(--cyan); fill: none; stroke-width: 2; }
@@ -1114,13 +1171,20 @@
   .champion-name-bold { font-size: 1.2rem; font-weight: 900; margin: 3px 0; }
   .champion-xp-sub { font-size: 0.8rem; color: #e9d5ff; font-weight: 700; }
 
-  .lb-horizontal-switch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lb-horizontal-switch-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .lb-horizontal-btn {
     padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border-subtle);
     background: var(--bg-card-soft); color: var(--text-muted); font-size: 0.82rem; font-weight: 800; transition: all 0.18s ease;
   }
   .lb-horizontal-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
-  .lb-pergame-section { display: none; }
+  .lb-horizontal-btn.is-tourney-tab.active {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+  }
+  .lb-pergame-section,
+  .lb-tourney-section { display: none; }
   .lb-general-list { display: flex; flex-direction: column; gap: 9px; }
   .lb-row {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -1480,28 +1544,28 @@
   }
 
   .profile-guest-banner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-.profile-guest-sub {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-.profile-username-input {
-  width: 100%;
-  max-width: 230px;
-  flex: 1;
-  min-width: 150px;
-}
-.profile-display-name {
-  word-break: break-word;
-}
-.charts-stack {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-}
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .profile-guest-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .profile-username-input {
+    width: 100%;
+    max-width: 230px;
+    flex: 1;
+    min-width: 150px;
+  }
+  .profile-display-name {
+    word-break: break-word;
+  }
+  .charts-stack {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
 </style>
 </head>
 <body>
@@ -1698,18 +1762,24 @@
               <h1 class="hero-title" id="heroTitle">NON FIDARTI</h1>
               <div class="hero-genre" id="heroGenre">Thriller Investigativo</div>
               <p class="hero-desc" id="heroDesc">Leggi le chat, scopri gli indizi nascosti e fai le scelte giuste per svelare la verità.</p>
+              <div class="hero-prize-note" id="heroPrizeNote">
+                🏆 Premio Torneo: <strong>+20.000 XP</strong> al 1° classificato<strong>
+              </div>
             </div>
             <div class="hero-cta-row">
               <button class="launch-btn" id="launchHeroBtn" onclick="launchHeroGame()" type="button">
                 <svg fill="currentColor" height="13" viewBox="0 0 24 24" width="13"><polygon points="6,4 20,12 6,20"></polygon></svg>
                 <span data-i18n="launch_game">AVVIA GIOCO</span>
               </button>
+              <button class="btn-ghost" onclick="switchView('leaderboard'); switchLeaderboardTab('tourney');" type="button">
+                🏆 CLASSIFICA TORNEO
+              </button>
             </div>
           </div>
 
-          <aside aria-label="Progresso missione" class="mission-card">
+          <aside aria-label="Distanza dalla vetta" class="mission-card">
             <div>
-              <div class="mission-kicker" data-i18n="mission_progress">PROGRESSO MISSIONE</div>
+              <div class="mission-kicker" data-i18n="mission_progress">DISTANZA DALLA VETTA</div>
               <div class="mission-chapter" id="missionChapter">NON FIDARTI
 TOURNAMENT</div>
             </div>
@@ -1718,6 +1788,13 @@ TOURNAMENT</div>
               <span id="missionPct">0%</span>
             </div>
             <div class="mission-ratio-label" id="missionObjRatio">0 / 500 Punti</div>
+
+            <div class="tourney-benefit-box" id="tourneyBenefitBox">
+              ⚡ Raggiungi il 100% per riscattare il <strong>Booster 2x XP (15m)</strong>
+            </div>
+            <button class="tourney-claim-btn" disabled id="tourneyClaimBtn" onclick="claimWeeklyTournamentReward()" type="button">
+              🔒 Raggiungi 100%
+            </button>
 
             <div class="mission-meta-list">
               <div class="mission-meta-item">
@@ -1928,7 +2005,7 @@ TOURNAMENT</div>
         <div class="panel-header games-panel-head">
           <div>
             <h2 class="panel-title games-panel-title" data-i18n="all_games_title">TUTTI I GIOCHI</h2>
-            <p class="panel-subtitle" data-i18n="games_catalog_sub">Scegli un titolo, vota da 1 a 5 stelle o entra nel Torneo Settimanale.</p>
+            <p class="panel-subtitle" data-i18n="games_catalog_sub">Scegli un titolo, vota da 1 a 5 stelle o scala la classifica del Torneo Settimanale per vincere +20.000 XP.</p>
           </div>
           <span class="games-tourney-hint" id="gamesTourneyHint">⚔️ Torneo Attivo: Non Fidarti</span>
         </div>
@@ -2000,7 +2077,7 @@ TOURNAMENT</div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: LIVELLI & RANK (PULITA E ORDINATA) ==================== -->
+    <!-- ==================== VIEW 3: LIVELLI & RANK ==================== -->
     <section class="view-section" id="view-levels">
       <div class="levels-hero-card">
         <div class="levels-hero-top">
@@ -2028,7 +2105,6 @@ TOURNAMENT</div>
         </div>
       </div>
 
-      <!-- PANORAMICA FASCE RANK -->
       <div class="rank-tiers-overview" id="rankTiersOverview">
         <div class="rank-tier-chip-card" data-tier="Iniziativa"><strong>🛡️ Iniziativa</strong><span>Livelli 1 – 19</span></div>
         <div class="rank-tier-chip-card" data-tier="Maestria"><strong>⚔️ Maestria</strong><span>Livelli 20 – 39</span></div>
@@ -2038,7 +2114,6 @@ TOURNAMENT</div>
         <div class="rank-tier-chip-card" data-tier="Omniverso"><strong>🌌 Rebirth / Omniverso</strong><span>Livelli 101+</span></div>
       </div>
 
-      <!-- TAPPE LIVELLO -->
       <section class="rank-ladder-panel">
         <div class="section-head">
           <h3 class="section-title">PROSSIME TAPPE DI LIVELLO</h3>
@@ -2054,7 +2129,7 @@ TOURNAMENT</div>
         <div class="panel-header">
           <div>
             <h2 class="panel-title lb-title-pink" data-i18n="nav_leaderboard">CLASSIFICA</h2>
-            <p class="panel-subtitle" data-i18n="lb_subtitle">Classifica sincronizzata su Firebase Realtime Database (Generale e Top 3 Per Gioco).</p>
+            <p class="panel-subtitle" data-i18n="lb_subtitle">Classifica sincronizzata su Firebase Realtime Database (Generale, Top 3 Per Gioco e Torneo Settimanale).</p>
           </div>
           <div class="lb-toolbar-actions">
             <span class="rank-pill" id="lbActiveUserPill">Giocatore: Guest</span>
@@ -2071,6 +2146,7 @@ TOURNAMENT</div>
         <div aria-label="Modalità classifica" class="lb-horizontal-switch-row" role="tablist">
           <button class="lb-horizontal-btn active" data-i18n="lb_tab_general" id="btnLbModeGeneral" onclick="switchLeaderboardTab('general')" type="button">🌐 CLASSIFICA GENERALE</button>
           <button class="lb-horizontal-btn" data-i18n="lb_tab_per_game" id="btnLbModePerGame" onclick="switchLeaderboardTab('per_game')" type="button">🕹️ CLASSIFICA PER GIOCO</button>
+          <button class="lb-horizontal-btn is-tourney-tab" data-i18n="lb_tab_tourney" id="btnLbModeTourney" onclick="switchLeaderboardTab('tourney')" type="button">🏆 TORNEO SETTIMANALE</button>
         </div>
       </div>
 
@@ -2085,7 +2161,7 @@ TOURNAMENT</div>
       <div class="panel-card lb-pergame-section" id="lbPerGameSection">
         <div class="panel-header lb-section-head">
           <h3 class="panel-title lb-pergame-title" data-i18n="lb_per_game_heading">🕹️ TOP 3 PER GIOCO</h3>
-          <span class="rank-pill" id="lbSelectedGameBadge">15 giochi</span>
+          <span class="rank-pill" id="lbSelectedGameBadge">17 giochi</span>
         </div>
         <div class="lb-game-selector-bar">
           <div class="lb-filter-inputs">
@@ -2097,6 +2173,16 @@ TOURNAMENT</div>
           <button class="btn-ghost" data-i18n="show_all_btn" onclick="resetGameLeaderboardFilter()" type="button">Mostra Tutti</button>
         </div>
         <div class="lb-per-game-grid" id="gameSpecificLeaderboardList"></div>
+      </div>
+
+      <div class="panel-card lb-tourney-section" id="lbTourneySection">
+        <div class="panel-header lb-section-head">
+          <h3 class="panel-title" style="color:#fde68a;" data-i18n="lb_tourney_heading">🏆 CLASSIFICA TORNEO SETTIMANALE</h3>
+          <span class="rank-pill" id="lbTourneyWeekBadge">Settimana attiva</span>
+        </div>
+        <div class="lb-general-list" id="tourneyLeaderboardList">
+          <div class="panel-subtitle">Caricamento classifica torneo...</div>
+        </div>
       </div>
     </section>
 
@@ -2140,7 +2226,7 @@ TOURNAMENT</div>
 
         <div class="cyber-shop-grid" id="cyberShopGridContainer"></div>
 
-      <div class="rebirth-panel-wrap" id="shopRebirthContainer">
+        <div class="rebirth-panel-wrap" id="shopRebirthContainer">
           <div class="rebirth-hero-box">
             <div class="rebirth-cosmic-header">
               <div class="rebirth-orbital-emblem" id="rebirthOrbitalRing" style="--rb-pct: 0%;">
@@ -2240,12 +2326,11 @@ TOURNAMENT</div>
                 <div class="ms-benefit-desc" data-i18n="rb_perk_4">Sblocca istantaneamente il tema esclusivo Omniverso nelle Impostazioni.</div>
               </div>
             </div>
-          </div> <!-- chiude .rebirth-hero-box -->
-        </div>   <!-- chiude #shopRebirthContainer -->
-      </div>     <!-- chiude .cyber-shop-shell -->
-    </section>   <!-- chiude #view-shop -->
-    
-        
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== VIEW 6: PROFILO ==================== -->
     <section class="view-section" id="view-profile">
       <div class="profile-centered-shell">
@@ -2399,7 +2484,7 @@ TOURNAMENT</div>
         <div class="privacy-articles">
           <div class="privacy-article-card">
             <h4 data-i18n="priv_1_h">1. Titolare del Trattamento e Finalità</h4>
-            <p data-i18n="priv_1_p">MasterSabba Arcade Hub raccoglie e tratta i dati esclusivamente per consentire l'autenticazione dell'account giocatore, salvare i progressi di gioco (XP, livelli, rank, Rebirth, record e inventario), gestire il sistema di invito amici e pubblicare le classifiche generali e per singolo gioco.</p>
+            <p data-i18n="priv_1_p">MasterSabba Arcade Hub raccoglie e tratta i dati esclusivamente per consentire l'autenticazione dell'account giocatore, salvare i progressi di gioco (XP, livelli, rank, Rebirth, record e inventario), gestire il sistema di invito amici e pubblicare le classifiche generali, per singolo gioco e del torneo settimanale.</p>
           </div>
           <div class="privacy-article-card">
             <h4 data-i18n="priv_2_h">2. Tipologia di Dati Raccolti</h4>
@@ -2660,7 +2745,6 @@ TOURNAMENT</div>
     </div>
   </div>
 </div>
-
 <script>
 (() => {
   /* ==================== 1. CONFIGURAZIONE FIREBASE ==================== */
@@ -2694,26 +2778,27 @@ TOURNAMENT</div>
   const STORAGE_KEY_STATE = "mastersabba_hub_v3_state";
   const STORAGE_KEY_PREFS = "mastersabba_hub_v3_prefs";
   const ADMIN_EMAILS = ["sabba@gmail.com"];
-  const REBIRTH_XP_REQ = 1000000;
-  const REBIRTH_HEADSTART_LEVEL = 10;
+  const FIRST_REBIRTH_XP = 1000000;
   const ALLOWED_ORIGINS = new Set(["https://mastersabba.github.io", window.location.origin]);
 
-  const GAMES_CATALOG = [
-    { id: "non-fidarti", title: "Non Fidarti", genre: "Thriller Investigativo", cat: "investigazione", img: "Image/non-fidarti.png", desc: "Leggi le chat, scopri gli indizi nascosti e fai le scelte giuste per svelare la verità.", url: "https://mastersabba.github.io/Non-Fidarti/", tourney: true },
+const GAMES_CATALOG = [
+    { id: "atlantea", title: "Atlantea", genre: "Avventura / Puzzle", cat: "puzzle", img: "Image/atlantea.png", desc: "Esplora i misteri di Atlantea, risolvi enigmi e affronta nuove sfide direttamente dal browser.", url: "https://mastersabba.github.io/Atlantea/", tourney: true },
+    { id: "battaglia-navale", title: "Battaglia Navale", genre: "Strategia / 1vs1", cat: "puzzle", multiplayer: true, img: "Image/battaglia-navale.png", desc: "Posiziona la tua flotta sulla griglia e affonda le navi avversarie a colpi di radar.", url: "https://mastersabba.github.io/Battaglia-Navale/", tourney: true },
+    { id: "master-blackjack", title: "BlackJack", genre: "Carte Casinò", cat: "carte", img: "Image/blackjack.png", desc: "Sfida il dealer al tavolo verde virtuale e gestisci le tue fiches.", url: "https://mastersabba.github.io/MasterBlackJack/", tourney: true },
+    { id: "master-verbum", title: "Word Duel", genre: "Parole / 1vs1", cat: "puzzle", multiplayer: true, img: "Image/word-duel.png", desc: "Scontro verbale testa a testa per testare velocità di digitazione e dizionario.", url: "https://mastersabba.github.io/MasterVerbum/", tourney: true },
     { id: "color-clash", title: "Unos", genre: "Carte / 1vs1", cat: "carte", multiplayer: true, img: "Image/unos.png", desc: "Sfidalo a colpi di combinazioni cromatiche e riflessi fulminei in questo card game.", url: "https://mastersabba.github.io/MasterUno/", tourney: true },
-    { id: "last-spark", title: "Exploding Bomb", genre: "Party / Puzzle", cat: "puzzle", img: "Image/exploding-bomb.png", desc: "Un party game a turni ad alta tensione in cui ogni mossa può scatenare l'esplosione finale.", url: "https://mastersabba.github.io/MasterKittens/", tourney: true },
+    { id: "master-key", title: "Free the Key", genre: "Riflessi Cyber", cat: "riflessi", img: "Image/free-the-key.png", desc: "Test di digitazione e riflessi estremi per hackerare i nodi critici della rete.", url: "https://mastersabba.github.io/MasterKey/", tourney: true },
+    { id: "non-fidarti", title: "Non Fidarti", genre: "Thriller Investigativo", cat: "investigazione", img: "Image/non-fidarti.png", desc: "Leggi le chat, scopri gli indizi nascosti e fai le scelte giuste per svelare la verità.", url: "https://mastersabba.github.io/Non-Fidarti/", tourney: true },
+    { id: "master-chess", title: "Royal Chess", genre: "Scacchi / 1vs1", cat: "puzzle", multiplayer: true, img: "Image/royal-chess.png", desc: "Duelli intellettuali sulla scacchiera virtuale contro AI o sfidanti.", url: "https://mastersabba.github.io/MasterChess/", tourney: true },
+    { id: "master-sudoku", title: "Sudoku", genre: "Logica / Puzzle", cat: "puzzle", img: "Image/sudoku.png", desc: "Rompicapo numerico basato su deduzione logica e schemi di calcolo.", url: "https://mastersabba.github.io/MasterSudoku/", tourney: true },
+    { id: "snake", title: "Snake", genre: "Riflessi Arcade", cat: "riflessi", img: "Image/snake.png", desc: "Guida il serpente, raccogli le mele e sblocca skin e temi nello Shop!", url: "https://mastersabba.github.io/MasterSnake/", tourney: true },
+    { id: "master-block", title: "Tetra Block", genre: "Puzzle Blocchi", cat: "puzzle", img: "Image/tetra-block.png", desc: "Incastra forme geometriche in caduta libera per svuotare la griglia.", url: "https://mastersabba.github.io/MasterBlock/", tourney: true },
     { id: "WORD-RUSH", title: "Word Rush", genre: "Parole / Puzzle", cat: "puzzle", img: "Image/word-rush.png", desc: "Metti alla prova il tuo vocabolario decifrando la parola nascosta in soli sei tentativi.", url: "https://mastersabba.github.io/MasterWordle/", tourney: true },
     { id: "master-murder", title: "Impostore", genre: "Investigazione ∞vs∞", cat: "investigazione", multiplayer: true, img: "Image/impostore.png", desc: "Vesti i panni del detective cibernetico analizzando indizi digitali e interrogando i sospettati.", url: "https://mastersabba.github.io/MasterMurder/", tourney: false },
-    { id: "master-verbum", title: "Word Duel", genre: "Parole / 1vs1", cat: "puzzle", multiplayer: true, img: "Image/word-duel.png", desc: "Scontro verbale testa a testa per testare velocità di digitazione e dizionario.", url: "https://mastersabba.github.io/MasterVerbum/", tourney: true },
-    { id: "master-sudoku", title: "Sudoku", genre: "Logica / Puzzle", cat: "puzzle", img: "Image/sudoku.png", desc: "Rompicapo numerico basato su deduzione logica e schemi di calcolo.", url: "https://mastersabba.github.io/MasterSudoku/", tourney: true },
-    { id: "master-key", title: "Free the Key", genre: "Riflessi Cyber", cat: "riflessi", img: "Image/free-the-key.png", desc: "Test di digitazione e riflessi estremi per hackerare i nodi critici della rete.", url: "https://mastersabba.github.io/MasterKey/", tourney: true },
-    { id: "master-block", title: "Tetra Block", genre: "Puzzle Blocchi", cat: "puzzle", img: "Image/tetra-block.png", desc: "Incastra forme geometriche in caduta libera per svuotare la griglia.", url: "https://mastersabba.github.io/MasterBlock/", tourney: true },
     { id: "master-tris", title: "Tris Battle", genre: "Strategia / 1vs1", cat: "puzzle", multiplayer: true, img: "Image/tris-battle.png", desc: "Scontri tattici rapidi e dinamici sul classico schema del tris.", url: "https://mastersabba.github.io/MasterTris/", tourney: true },
     { id: "master-password", title: "Code Breaker", genre: "Cyber Investigazione", cat: "investigazione", img: "Image/code-breaker.png", desc: "Rompi i sistemi di sicurezza violando codici criptati attraverso deduzioni logiche.", url: "https://mastersabba.github.io/MasterPassword/", tourney: true },
-    { id: "master-chess", title: "Royal Chess", genre: "Scacchi / 1vs1", cat: "puzzle", multiplayer: true, img: "Image/royal-chess.png", desc: "Duelli intellettuali sulla scacchiera virtuale contro AI o sfidanti.", url: "https://mastersabba.github.io/MasterChess/", tourney: true },
-    { id: "master-blackjack", title: "BlackJack", genre: "Carte Casinò", cat: "carte", img: "Image/blackjack.png", desc: "Sfida il dealer al tavolo verde virtuale e gestisci le tue fiches.", url: "https://mastersabba.github.io/MasterBlackJack/", tourney: true },
-    { id: "snake", title: "Snake", genre: "Riflessi Arcade", cat: "riflessi", img: "Image/snake.png", desc: "Guida il serpente, raccogli le mele e sblocca skin e temi nello Shop!", url: "https://mastersabba.github.io/MasterSnake/", tourney: true },
-    { id: "fanta-classe", title: "FantaClasse", genre: "Portale Classe", cat: "portali", img: "Image/fanta-classe.png", desc: "La piattaforma dove ogni impresa folle vale punti e solo il più fuori di testa conquista il podio.", url: "https://mastersabba.github.io/FantaClasse/", tourney: false }
+    { id: "fanta-classe", title: "FantaClasse", genre: "Portale Classe", cat: "portali", img: "Image/fanta-classe.png", desc: "La piattaforma dove ogni impresa folle vale punti e solo il più fuori di testa conquista il podio.", url: "https://mastersabba.github.io/FantaClasse/", tourney: false },
+    { id: "last-spark", title: "Exploding Bomb", genre: "Party / Puzzle", cat: "puzzle", img: "Image/exploding-bomb.png", desc: "Un party game a turni ad alta tensione in cui ogni mossa può scatenare l'esplosione finale.", url: "https://mastersabba.github.io/MasterKittens/", tourney: true }
   ];
 
   const GAME_STORAGE_KEYS_MAP = [
@@ -2730,7 +2815,9 @@ TOURNAMENT</div>
     { gameName: "Code Breaker", winKeys: ["wins_Code Breaker", "wins_MasterPassword"], pointKeys: ["points_Code Breaker", "points_MasterPassword"], statsKeys: ["MasterPasswordStats"] },
     { gameName: "Royal Chess", winKeys: ["wins_Royal Chess", "wins_MasterChess"], pointKeys: ["points_Royal Chess", "points_MasterChess"], statsKeys: ["MasterChessStats"] },
     { gameName: "BlackJack", winKeys: ["wins_BlackJack", "wins_MasterBlackJack"], pointKeys: ["points_BlackJack", "points_MasterBlackJack"], statsKeys: ["MasterBlackJackStats"] },
-    { gameName: "Snake", winKeys: ["wins_Snake", "wins_MasterSnake"], pointKeys: ["points_Snake", "points_MasterSnake", "snake_best_score"], statsKeys: ["MasterSnakeStats"] }
+    { gameName: "Snake", winKeys: ["wins_Snake", "wins_MasterSnake"], pointKeys: ["points_Snake", "points_MasterSnake", "snake_best_score"], statsKeys: ["MasterSnakeStats"] },
+    { gameName: "Atlantea", winKeys: ["wins_Atlantea", "wins_atlantea"], pointKeys: ["points_Atlantea", "points_atlantea"], statsKeys: ["AtlanteaStats"] },
+    { gameName: "Battaglia Navale", winKeys: ["wins_Battaglia Navale", "wins_Battaglia-Navale", "wins_battaglia-navale"], pointKeys: ["points_Battaglia Navale", "points_Battaglia-Navale", "points_battaglia-navale"], statsKeys: ["BattagliaNavaleStats", "Battaglia-NavaleStats"] }
   ];
 
   const GAME_KEY_ALIASES = {
@@ -2751,7 +2838,9 @@ TOURNAMENT</div>
     "master-chess": "Royal Chess",
     "master-blackjack": "BlackJack",
     "master-snake": "Snake",
-    "non-fidarti": "Non Fidarti"
+    "non-fidarti": "Non Fidarti",
+    "atlantea": "Atlantea",
+    "battaglia-navale": "Battaglia Navale"
   };
 
   function resolveCanonicalGameName(rawKey) {
@@ -2777,12 +2866,14 @@ TOURNAMENT</div>
     "Code Breaker": [{ n: "Enry", s: 30 }, { n: "Tommy;)", s: 20 }, { n: "Auri", s: 10 }],
     "Royal Chess": [{ n: "Lucy", s: 30 }, { n: "Gio09", s: 20 }, { n: "Andres", s: 10 }],
     "BlackJack": [{ n: "Marty", s: 250 }, { n: "Simbi", s: 150 }, { n: "Max", s: 100 }],
-    "Snake": [{ n: "Tommy;)", s: 120 }, { n: "Ludo", s: 90 }, { n: "Gio09", s: 60 }]
+    "Snake": [{ n: "Tommy;)", s: 120 }, { n: "Ludo", s: 90 }, { n: "Gio09", s: 60 }],
+    "Atlantea": [{ n: "Tommy;)", s: 100 }, { n: "Ludo", s: 70 }, { n: "Gio09", s: 40 }],
+    "Battaglia Navale": [{ n: "Enry", s: 120 }, { n: "Fedex", s: 80 }, { n: "Andres", s: 50 }]
   };
 
   const VOTE_CANDIDATES = [
     { id: "briscola", title: "Briscola", tag: "Carte · 1vs1", desc: "Il grande classico delle carte italiane con sfide veloci contro AI o amici." },
-    { id: "battaglia_navale", title: "Battaglia Navale", tag: "Strategia · 1vs1", desc: "Posiziona la tua flotta sulla griglia e affonda le navi avversarie a colpi di radar." },
+    { id: "biliardo", title: "Biliardo", tag: "Precisione · 1vs1", desc: "Calcola gli angoli, regola la forza del tiro e manda in buca le tue biglie prima dell'avversario." },
     { id: "forza_4", title: "Forza 4", tag: "Logica · 1vs1", desc: "Allinea quattro gettoni in verticale, orizzontale o diagonale prima del tuo sfidante." }
   ];
 
@@ -3084,6 +3175,24 @@ TOURNAMENT</div>
     const eligible = GAMES_CATALOG.filter(g => g.tourney);
     return eligible[getWeekNumber() % eligible.length] || GAMES_CATALOG[0];
   }
+
+  window.claimWeeklyTournamentReward = function () {
+    const wk = getWeekKey();
+    const wkScore = userState.tournamentScores[wk] || 0;
+    if (wkScore < 500) {
+      showToast("🎯 Raggiungi 500 punti nel torneo per riscattare il Booster 2x XP (15m)!");
+      return;
+    }
+    if (userState.claimedTournaments[wk]) {
+      showToast("✅ Hai già riscattato la ricompensa di questa settimana.");
+      return;
+    }
+    userState.claimedTournaments[wk] = true;
+    userState.boosterMultiplier = Math.max(Number(userState.boosterMultiplier) || 1, 2);
+    userState.boosterUntil = Math.max(Date.now(), Number(userState.boosterUntil) || 0) + 15 * 60 * 1000;
+    saveState();
+    showToast("⚡ Ricompensa torneo riscattata: Booster 2x XP (15m) attivo!");
+  };
 
   function startTimers() {
     setInterval(() => {
@@ -3756,11 +3865,19 @@ TOURNAMENT</div>
   /* ==================== 12. CLASSIFICA LIVE (FIREBASE) ==================== */
   window.switchLeaderboardTab = function (mode) {
     currentLbMode = mode;
-    document.getElementById("btnLbModeGeneral").classList.toggle("active", mode === "general");
-    document.getElementById("btnLbModePerGame").classList.toggle("active", mode === "per_game");
-    document.getElementById("lbGeneralSection").style.display = mode === "general" ? "block" : "none";
-    document.getElementById("lbPerGameSection").style.display = mode === "per_game" ? "block" : "none";
+    document.getElementById("btnLbModeGeneral")?.classList.toggle("active", mode === "general");
+    document.getElementById("btnLbModePerGame")?.classList.toggle("active", mode === "per_game");
+    document.getElementById("btnLbModeTourney")?.classList.toggle("active", mode === "tourney");
+
+    const genSec = document.getElementById("lbGeneralSection");
+    const perGameSec = document.getElementById("lbPerGameSection");
+    const tourneySec = document.getElementById("lbTourneySection");
+    if (genSec) genSec.style.display = mode === "general" ? "block" : "none";
+    if (perGameSec) perGameSec.style.display = mode === "per_game" ? "block" : "none";
+    if (tourneySec) tourneySec.style.display = mode === "tourney" ? "block" : "none";
+
     if (mode === "per_game") renderGameSpecificLeaderboard();
+    if (mode === "tourney") renderTournamentLeaderboard();
   };
 
   window.refreshLeaderboardData = function (showFeedback) {
@@ -3778,10 +3895,12 @@ TOURNAMENT</div>
         cachedFirebaseUsers = arr;
         renderGeneralLeaderboard();
         renderGameSpecificLeaderboard();
+        renderTournamentLeaderboard();
         if (showFeedback) showToast("🔄 Classifica aggiornata da Firebase!");
       }).catch(() => renderGeneralLeaderboard());
     } else {
       renderGeneralLeaderboard();
+      renderTournamentLeaderboard();
     }
   };
 
@@ -3797,7 +3916,6 @@ TOURNAMENT</div>
     if (idx >= 0) rows[idx] = { ...rows[idx], ...userState, username: myName };
     else rows.push({ ...userState, username: myName, uid: currentUser ? currentUser.uid : "guest" });
 
-    // Ordinamento prioritario per Rebirth (RB) e poi per XP
     rows.sort((a, b) => {
       const rbDiff = (Number(b.rebirthCount) || 0) - (Number(a.rebirthCount) || 0);
       if (rbDiff !== 0) return rbDiff;
@@ -3828,6 +3946,61 @@ TOURNAMENT</div>
           <div class="lb-score-val">${(Number(u.xp) || 0).toLocaleString("it-IT")} XP</div>
         </div>`;
     }).join("");
+  }
+
+  function renderTournamentLeaderboard() {
+    const listEl = document.getElementById("tourneyLeaderboardList");
+    const badgeEl = document.getElementById("lbTourneyWeekBadge");
+    if (!listEl) return;
+
+    const wk = getWeekKey();
+    const activeT = getActiveTournamentGameObj();
+    if (badgeEl) badgeEl.textContent = `${activeT.title} · ${wk.replace("week_", "Settimana ")}`;
+
+    const showRows = (rows) => {
+      rows.sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="panel-subtitle">Nessun punteggio registrato per il torneo di questa settimana.</div>`;
+        return;
+      }
+      const myName = (userState.username || "").toLowerCase();
+      listEl.innerHTML = rows.slice(0, 30).map((r, i) => {
+        const isMe = (currentUser && r.uid === currentUser.uid) || (r.username || "").toLowerCase() === myName;
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+        return `
+          <div class="lb-row ${isMe ? "is-me" : ""}">
+            <div class="lb-row-left">
+              <div class="lb-pos-badge">${medal}</div>
+              <div class="lb-avatar-mini">${(r.username || "G").charAt(0).toUpperCase()}</div>
+              <div>
+                <div class="lb-player-name">${r.username || "Giocatore"} ${isMe ? "(Tu)" : ""}</div>
+                <div class="lb-player-sub">Torneo: ${activeT.title}</div>
+              </div>
+            </div>
+            <div class="lb-score-val">${(Number(r.score) || 0).toLocaleString("it-IT")} pts</div>
+          </div>`;
+      }).join("");
+    };
+
+    if (isFirebaseActive && db) {
+      db.ref(`tournaments/${wk}`).once("value").then(snap => {
+        const rows = [];
+        if (snap.exists()) {
+          snap.forEach(ch => {
+            const val = ch.val();
+            if (val && (Number(val.score) || 0) > 0) {
+              rows.push({ uid: ch.key, username: val.username || "Giocatore", score: Number(val.score) || 0 });
+            }
+          });
+        }
+        showRows(rows);
+      }).catch(() => {
+        listEl.innerHTML = `<div class="panel-subtitle">Impossibile caricare la classifica torneo da Firebase.</div>`;
+      });
+    } else {
+      const myScore = Number(userState.tournamentScores[wk]) || 0;
+      showRows(myScore > 0 ? [{ uid: "guest", username: userState.username, score: myScore }] : []);
+    }
   }
 
   function getGameLeaderboardScore(u, g) {
@@ -3940,12 +4113,23 @@ TOURNAMENT</div>
 
     const reqXp = getRebirthRequiredXp();
     const rbPct = Math.min(100, Math.round((userState.xp / reqXp) * 100));
+    const rbMult = 1 + (userState.rebirthCount * 0.25);
+    const shopMult = 1 + ((userState.levelUpgrade - 1) * 0.05);
+    const totalPermMult = rbMult * shopMult;
+    const totalPermBonusPct = Math.round((totalPermMult - 1) * 100);
+
     document.getElementById("rebirthStageRoman").textContent = `RB ${userState.rebirthCount}`;
     document.getElementById("rebirthPctLabel").textContent = `${rbPct}%`;
-    document.getElementById("rebirthActiveMultBadge").textContent = `🌌 BONUS ATTIVO: +${userState.rebirthCount * 25}% XP PERMANENTE · PARACADUTE LV.${REBIRTH_HEADSTART_LEVEL}`;
+    document.getElementById("rebirthActiveMultBadge").textContent = `🌌 BONUS REBIRTH: +${userState.rebirthCount * 25}% XP PERMANENTE`;
     document.getElementById("rebirthReqBadge").textContent = `SOGLIA: ${reqXp.toLocaleString("it-IT")} XP`;
     document.getElementById("rebirthXpProgressText").textContent = `${userState.xp.toLocaleString("it-IT")} / ${reqXp.toLocaleString("it-IT")} XP`;
     document.getElementById("rebirthXpProgressFill").style.width = `${rbPct}%`;
+
+    const breakdownEl = document.getElementById("rebirthMultBreakdown");
+    if (breakdownEl) {
+      breakdownEl.innerHTML = `Bonus XP attuale: <strong>${totalPermMult.toFixed(2)}x (+${totalPermBonusPct}%)</strong> — Rebirth (${rbMult.toFixed(2)}x) e Potenziatore +5% (${shopMult.toFixed(2)}x) si moltiplicano tra loro.`;
+    }
+
     const btnRebirth = document.getElementById("btnRebirth");
     if (btnRebirth) btnRebirth.disabled = userState.xp < reqXp;
 
@@ -4081,22 +4265,6 @@ TOURNAMENT</div>
     }
   };
 
-  window.performRebirth = function () {
-    if (userState.xp < REBIRTH_XP_REQ) return;
-    userState.rebirthCount++;
-    userState.xp = getXpForLevel(REBIRTH_HEADSTART_LEVEL);
-    userState.inventory.theme_omniverso = true;
-    saveState();
-
-    const ov = document.getElementById("rebirthCosmicOverlay");
-    document.getElementById("cosmicRebirthTitle").textContent = `REBIRTH #${userState.rebirthCount} COMPLETATO!`;
-    document.getElementById("cosmicRebirthSub").textContent = `Riparti dal Livello ${REBIRTH_HEADSTART_LEVEL} con +${userState.rebirthCount * 25}% XP permanente e nuovi sblocchi nello Shop!`;
-    ov.classList.add("active");
-    setTimeout(() => ov.classList.remove("active"), 3400);
-    renderShopView();
-    refreshLeaderboardData(false);
-  };
-
   /* ==================== 14. RUOTA DELLA FORTUNA ==================== */
   const WHEEL_PRIZES = [
     { label: "+500 XP", type: "xp", val: 500 },
@@ -4173,8 +4341,13 @@ TOURNAMENT</div>
 
   /* ==================== 15. PROFILO, AVATAR, GRAFICI & IMPOSTAZIONI ==================== */
   window.copyReferralCode = function () {
-    navigator.clipboard?.writeText(userState.referralCode).catch(() => {});
-    showToast(`📋 Codice invito copiato: ${userState.referralCode}`);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(userState.referralCode)
+        .then(() => showToast(`📋 Codice invito copiato: ${userState.referralCode}`))
+        .catch(() => showToast(`⚠️ Copia manuale: ${userState.referralCode}`));
+    } else {
+      showToast(`⚠️ Copia manuale: ${userState.referralCode}`);
+    }
   };
 
   window.saveProfileUsername = function () {
@@ -4362,7 +4535,7 @@ TOURNAMENT</div>
     const low = txt.toLowerCase();
     let reply = "Puoi accumulare XP giocando, completando le missioni giornaliere o girando la Ruota della Fortuna!";
     if (low.includes("livell") || low.includes("rank")) reply = "I livelli sono progressivi fino al Livello 100 (1.000.000 XP) e ogni volta che sali di livello ottieni un bonus XP!";
-    else if (low.includes("shop") || low.includes("rebirth")) reply = "Facendo Rebirth a 1.000.000 XP ottieni +25% XP permanenti, riparti dal Livello 10, mantieni il podio in classifica e sblocchi nuovi livelli del Potenziatore +5% e articoli esclusivi nello Shop!";
+    else if (low.includes("shop") || low.includes("rebirth")) reply = "Facendo Rebirth a 1.000.000 XP ottieni +25% XP permanenti, riparti da 0 XP (Livello 1), mantieni Shop, Classifica per Gioco e codice invito, e sblocchi nuovi limiti del Potenziatore +5%!";
     else if (low.includes("torneo") || low.includes("mission")) reply = `Il torneo attivo questa settimana è ${getActiveTournamentGameObj().title}: ogni partita dà +75 XP bonus!`;
     setTimeout(() => appendBotMsg(reply, "bot"), 250);
   };
@@ -4457,13 +4630,25 @@ TOURNAMENT</div>
     document.getElementById("gamesTourneyHint").textContent = `⚔️ Torneo Attivo: ${tGame.title}`;
     document.getElementById("notifTourneySub").textContent = tGame.title;
 
-    const wkScore = userState.tournamentScores[getWeekKey()] || 0;
+    const wk = getWeekKey();
+    const wkScore = userState.tournamentScores[wk] || 0;
     const tPct = Math.min(100, Math.round((wkScore / 500) * 100));
     const gameLbScore = getGameLeaderboardScore(userState, tGame);
     document.getElementById("missionRing").style.setProperty("--pct", tPct);
     document.getElementById("missionPct").textContent = `${tPct}%`;
     document.getElementById("missionObjRatio").textContent = `${wkScore} / 500 Punti`;
     document.getElementById("missionBestScore").textContent = `${gameLbScore.toLocaleString("it-IT")} pts`;
+
+    const tClaimBtn = document.getElementById("tourneyClaimBtn");
+    if (tClaimBtn) {
+      const claimed = !!userState.claimedTournaments[wk];
+      tClaimBtn.classList.toggle("is-claimed", claimed);
+      tClaimBtn.classList.toggle("ready", !claimed && wkScore >= 500);
+      tClaimBtn.disabled = claimed || wkScore < 500;
+      tClaimBtn.textContent = claimed
+        ? "✅ Booster 2x Riscattato"
+        : (wkScore >= 500 ? "⚡ Riscatta 2x XP (15m)" : "🔒 Raggiungi 100%");
+    }
 
     document.getElementById("cardUsername").textContent = userState.username;
     document.getElementById("cardRank").textContent = `${info.rank} · Livello ${info.level}`;
@@ -4613,9 +4798,7 @@ TOURNAMENT</div>
     }
   });
 
-  /* ==================== 19. REBIRTH (RESET COMPLETO DA ZERO) ==================== */
-  const FIRST_REBIRTH_XP = 1000000;
-
+  /* ==================== 19. REBIRTH (COERENTE CON LE CARD) ==================== */
   function getRebirthRequiredXp() {
     const count = Math.max(0, Number(userState.rebirthCount) || 0);
     return FIRST_REBIRTH_XP * Math.pow(2, count);
@@ -4648,18 +4831,30 @@ TOURNAMENT</div>
     }
 
     const nextRebirthCount = (Number(userState.rebirthCount) || 0) + 1;
-    const savedUsername = userState.username;
-    const savedAvatar = userState.avatar;
+
+    const kept = {
+      username: userState.username,
+      avatar: userState.avatar,
+      rebirthCount: nextRebirthCount,
+      referralCode: userState.referralCode,
+      referredBy: userState.referredBy,
+      referralsQualified: userState.referralsQualified,
+      inventory: { ...(userState.inventory || {}), theme_omniverso: true },
+      levelUpgrade: userState.levelUpgrade,
+      boosterMultiplier: userState.boosterMultiplier,
+      boosterUntil: userState.boosterUntil,
+      wheelMultiplier: userState.wheelMultiplier,
+      wheelMultiplierUntil: userState.wheelMultiplierUntil,
+      bestScoresPerGame: { ...(userState.bestScoresPerGame || {}) },
+      redeemedCodes: { ...(userState.redeemedCodes || {}) },
+      readAnnouncements: { ...(userState.readAnnouncements || {}) },
+      isAdmin: userState.isAdmin
+    };
 
     userState = normalizeState({
       ...DEFAULT_STATE,
-      username: savedUsername,
-      avatar: savedAvatar,
-      rebirthCount: nextRebirthCount
+      ...kept
     });
-
-    userPrefs.theme = "default";
-    savePrefs();
 
     const uid = (currentUser && currentUser.uid) || "guest";
     localStorage.removeItem(`arcade_synced_game_totals_${uid}`);
@@ -4669,19 +4864,16 @@ TOURNAMENT</div>
     const ov = document.getElementById("rebirthCosmicOverlay");
     if (ov) {
       document.getElementById("cosmicRebirthTitle").textContent = `REBIRTH #${nextRebirthCount} COMPLETATO!`;
-      document.getElementById("cosmicRebirthSub").textContent = "Progressi azzerati: si riparte da zero!";
+      document.getElementById("cosmicRebirthSub").textContent = `Bonus permanente +${nextRebirthCount * 25}% XP attivo! Shop e Classifica per Gioco mantenuti.`;
       ov.classList.add("active");
       setTimeout(() => ov.classList.remove("active"), 3400);
     }
 
     renderShopView();
     refreshLeaderboardData(false);
-    showToast(`Rebirth #${nextRebirthCount} completato! Progressi azzerati.`);
+    showToast(`🌌 Rebirth #${nextRebirthCount} completato! Bonus +${nextRebirthCount * 25}% XP attivo.`);
   };
 })();
 </script>
 </body>
 </html>
-
-
-
