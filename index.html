@@ -3643,7 +3643,8 @@ TOURNAMENT</div>
     if (document.visibilityState === "visible") syncFromGamesLocalStorage();
   });
 
-  /* ==================== 8. MISSIONI GIORNALIERE DINAMICHE ==================== */
+  
+
   /* ==================== 8. MISSIONI GIORNALIERE DINAMICHE ==================== */
   const MISSION_POOL = {
     marathon: [
@@ -3782,7 +3783,7 @@ TOURNAMENT</div>
   function updateMissionsUI() {
     const dm = userState.dailyMissions;
     const stats = getMissionStatsSnapshot();
-    if (!dm.offsets) dm.offsets = {};
+    if (!dm.claimed) dm.claimed = {};
 
     const hasSkip = !!userState.inventory.mission_skipper;
     const bonusCard = document.getElementById("m-card-bonus");
@@ -3791,15 +3792,18 @@ TOURNAMENT</div>
     const badge = document.getElementById("dailyTierBadge");
     if (badge) {
       const lvl = currentUser ? getLevelInfo(userState.xp, true).level : 0;
-      badge.textContent = `Lv.${lvl} · ${dm.completedCount || 0} completate oggi`;
+      const slots = userState.inventory.vip_discount ? 5 : 4;
+      const doneCount = ["marathon", "dominator", "explorer", "critic", "bonus"]
+        .filter(k => (k !== "bonus" || userState.inventory.vip_discount) && dm.claimed[k]).length;
+      badge.textContent = `Lv.${lvl} · ${doneCount}/${slots} completate oggi`;
     }
 
     ["marathon", "dominator", "explorer", "critic", "bonus"].forEach(k => {
       const m = getActiveMission(k);
-      const offset = Number(dm.offsets[k]) || 0;
-      const currentVal = Math.max(0, (stats[m.stat] || 0) - offset);
+      const currentVal = stats[m.stat] || 0;
       const val = Math.min(currentVal, m.target);
-      const done = val >= m.target;
+      const claimed = !!dm.claimed[k];
+      const ready = !claimed && val >= m.target;
 
       const titleEl = document.getElementById("m-title-" + k);
       const descEl = document.getElementById("m-desc-" + k);
@@ -3813,39 +3817,41 @@ TOURNAMENT</div>
       if (progEl) progEl.textContent = `${val} / ${m.target}`;
       if (barEl) barEl.style.width = `${Math.round((val / m.target) * 100)}%`;
       if (btnEl) {
-        btnEl.classList.toggle("is-claimed", false);
-        btnEl.classList.toggle("ready", done);
-        btnEl.disabled = !done;
-        btnEl.textContent = done
-          ? `RISCATTA +${m.reward.toLocaleString("it-IT")} XP`
-          : `IN CORSO · +${m.reward.toLocaleString("it-IT")} XP`;
+        btnEl.classList.toggle("is-claimed", claimed);
+        btnEl.classList.toggle("ready", ready);
+        btnEl.disabled = claimed || !ready;
+        btnEl.textContent = claimed
+          ? "COMPLETATA ✓"
+          : (ready
+              ? `RISCATTA +${m.reward.toLocaleString("it-IT")} XP`
+              : `IN CORSO · +${m.reward.toLocaleString("it-IT")} XP`);
       }
       if (skipEl) {
         const poolLen = getActivePoolForSlot(k).length;
-        skipEl.style.display = (hasSkip && !done && poolLen > 1) ? "block" : "none";
+        skipEl.style.display = (hasSkip && !claimed && !ready && poolLen > 1) ? "block" : "none";
       }
     });
   }
 
   window.claimDashboardMission = function (key) {
+    const dm = userState.dailyMissions;
+    if (dm.claimed[key]) return;
     const m = getActiveMission(key);
     const stats = getMissionStatsSnapshot();
-    const offset = Number(userState.dailyMissions.offsets?.[key]) || 0;
-    const progress = Math.max(0, (stats[m.stat] || 0) - offset);
-    if (progress < m.target) return;
+    if ((stats[m.stat] || 0) < m.target) return;
 
-    userState.dailyMissions.completedCount = (userState.dailyMissions.completedCount || 0) + 1;
-    rotateMissionSlot(key);
-    addXp(m.reward, `Missione "${m.title}" completata! Nuova sfida pronta.`);
+    dm.claimed[key] = true;
+    dm.completedCount = (dm.completedCount || 0) + 1;
+    addXp(m.reward, `Missione "${m.title}" completata! Torna domani per una nuova sfida.`);
   };
 
   window.skipDashboardMission = function (key) {
-    if (!userState.inventory.mission_skipper) return;
+    const dm = userState.dailyMissions;
+    if (!userState.inventory.mission_skipper || dm.claimed[key]) return;
     rotateMissionSlot(key);
     saveState();
     showToast("🔄 Missione sostituita con una nuova sfida!");
   };
-
   /* ==================== 9. CATALOGO GIOCHI ==================== */
   window.setGameCategory = function (cat, btn) {
     currentGameCategory = cat;
