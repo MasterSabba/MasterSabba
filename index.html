@@ -3643,53 +3643,164 @@ TOURNAMENT</div>
     if (document.visibilityState === "visible") syncFromGamesLocalStorage();
   });
 
-  /* ==================== 8. MISSIONI GIORNALIERE ==================== */
+  /* ==================== 8. MISSIONI GIORNALIERE DINAMICHE ==================== */
+  /* ==================== 8. MISSIONI GIORNALIERE DINAMICHE ==================== */
   const MISSION_POOL = {
     marathon: [
-      { title: "MARATONA", desc: "Gioca 5 partite oggi", stat: "plays", target: 5, reward: 250 },
-      { title: "SCALDATA RAPIDA", desc: "Gioca 3 partite oggi", stat: "plays", target: 3, reward: 180 }
+      { title: "SCALDATA SERIA", desc: "Gioca 5 partite", stat: "plays", target: 5, baseReward: 1200 },
+      { title: "MARATONA", desc: "Gioca 8 partite", stat: "plays", target: 8, baseReward: 1750 },
+      { title: "GIOCATORE ACCANITO", desc: "Gioca 12 partite", stat: "plays", target: 12, baseReward: 2400 },
+      { title: "INSTANCABILE", desc: "Gioca 15 partite", stat: "plays", target: 15, baseReward: 3000 },
+      { title: "SENZA SOSTA", desc: "Gioca 20 partite", stat: "plays", target: 20, baseReward: 3900 },
+      { title: "SFIDA TORNEO", desc: "Gioca 3 partite al Torneo", stat: "tourney", target: 3, baseReward: 1850 },
+      { title: "GRIND TORNEO", desc: "Gioca 6 partite al Torneo", stat: "tourney", target: 6, baseReward: 2700 },
+      { title: "VETERANO ARENA", desc: "Gioca 10 partite al Torneo", stat: "tourney", target: 10, baseReward: 3800 }
     ],
     dominator: [
-      { title: "DOMINATORE", desc: "Vinci 4 partite", stat: "wins", target: 4, reward: 350 },
-      { title: "DOPPIETTA", desc: "Vinci 2 partite", stat: "wins", target: 2, reward: 220 }
+      { title: "DOPPIETTA", desc: "Vinci 3 partite", stat: "wins", target: 3, baseReward: 1500 },
+      { title: "DOMINATORE", desc: "Vinci 5 partite", stat: "wins", target: 5, baseReward: 2200 },
+      { title: "SERIE D'ORO", desc: "Vinci 7 partite", stat: "wins", target: 7, baseReward: 2900 },
+      { title: "IMPERATORE", desc: "Vinci 10 partite", stat: "wins", target: 10, baseReward: 3800 },
+      { title: "INVINCIBILE", desc: "Vinci 12 partite", stat: "wins", target: 12, baseReward: 4400 },
+      { title: "LEGGENDA VIVENTE", desc: "Vinci 15 partite", stat: "wins", target: 15, baseReward: 5500 }
     ],
     explorer: [
-      { title: "ESPLORATORE", desc: "Prova 4 giochi diversi", stat: "unique", target: 4, reward: 300 },
-      { title: "CURIOSO", desc: "Prova 2 giochi diversi", stat: "unique", target: 2, reward: 180 }
+      { title: "ESPLORATORE", desc: "Gioca 4 giochi diversi", stat: "unique", target: 4, baseReward: 1550 },
+      { title: "AVVENTURIERO", desc: "Gioca 5 giochi diversi", stat: "unique", target: 5, baseReward: 2000 },
+      { title: "GIRAMONDO ARCADE", desc: "Gioca 6 giochi diversi", stat: "unique", target: 6, baseReward: 2500 },
+      { title: "COLLEZIONISTA", desc: "Gioca 8 giochi diversi", stat: "unique", target: 8, baseReward: 3300 },
+      { title: "TUTTOFARE", desc: "Gioca 10 giochi diversi", stat: "unique", target: 10, baseReward: 4200 }
     ],
     critic: [
-      { title: "CRITICO", desc: "Vota 3 giochi", stat: "votes", target: 3, reward: 200 },
-      { title: "RECENSORE", desc: "Vota 1 gioco", stat: "votes", target: 1, reward: 120 }
+      { title: "CRITICO", desc: "Vota 2 giochi", stat: "votes", target: 2, baseReward: 1200 },
+      { title: "GIURATO PRO", desc: "Vota 4 giochi", stat: "votes", target: 4, baseReward: 2000 },
+      { title: "ESPERTO DEL GUSTO", desc: "Vota 6 giochi", stat: "votes", target: 6, baseReward: 2900 },
+      { title: "MAESTRO CRITICO", desc: "Vota 8 giochi", stat: "votes", target: 8, baseReward: 3800 }
+    ],
+    // Usato automaticamente nello slot "critic" quando tutti i giochi sono già stati votati
+    criticFallback: [
+      { title: "VETERANO", desc: "Gioca 6 partite", stat: "plays", target: 6, baseReward: 1500 },
+      { title: "NON STOP", desc: "Gioca 10 partite", stat: "plays", target: 10, baseReward: 2300 },
+      { title: "CACCIA ALLA VITTORIA", desc: "Vinci 5 partite", stat: "wins", target: 5, baseReward: 2400 },
+      { title: "SCHIACCIASASSI", desc: "Vinci 8 partite", stat: "wins", target: 8, baseReward: 3400 },
+      { title: "ARENA RUN", desc: "Gioca 5 partite al Torneo", stat: "tourney", target: 5, baseReward: 2550 },
+      { title: "TOUR D'ARCADE", desc: "Gioca 5 giochi diversi", stat: "unique", target: 5, baseReward: 2100 }
     ],
     bonus: [
-      { title: "MISSIONE BONUS VIP", desc: "Gioca 8 partite oggi", stat: "plays", target: 8, reward: 800 }
+      { title: "MISSIONE BONUS VIP", desc: "Gioca 12 partite", stat: "plays", target: 12, baseReward: 3400 },
+      { title: "VIP MARATHON", desc: "Gioca 18 partite", stat: "plays", target: 18, baseReward: 4800 },
+      { title: "VIP DOMINANCE", desc: "Vinci 8 partite", stat: "wins", target: 8, baseReward: 4200 },
+      { title: "VIP CHAMPION", desc: "Vinci 12 partite", stat: "wins", target: 12, baseReward: 5600 },
+      { title: "VIP EXPLORER", desc: "Gioca 7 giochi diversi", stat: "unique", target: 7, baseReward: 3800 },
+      { title: "VIP ARENA", desc: "Gioca 8 partite al Torneo", stat: "tourney", target: 8, baseReward: 4500 }
     ]
   };
+  
+  function getUnvotedGamesCount() {
+    return GAMES_CATALOG.filter(g => !userState.ratings[g.id]).length;
+  }
+
+  function getDynamicMissionReward(baseReward) {
+    const lvl = currentUser ? getLevelInfo(userState.xp, true).level : 1;
+    // Ricompense alte ai livelli bassi e progressivamente più basse ai livelli alti
+    let factor = 1.0;
+    if (lvl > 75) factor = 0.12;
+    else if (lvl > 50) factor = 0.25;
+    else if (lvl > 25) factor = 0.45;
+    else if (lvl > 10) factor = 0.70;
+    else factor = 1.0;
+
+    return Math.max(120, Math.round(baseReward * factor));
+  }
+
+  function getMissionStatsSnapshot() {
+    const dm = userState.dailyMissions;
+    return {
+      plays: dm.plays || 0,
+      wins: dm.wins || 0,
+      unique: (dm.uniqueGames || []).length,
+      votes: dm.votes || 0,
+      tourney: userState.tourneyPlays || 0
+    };
+  }
+
+  function getActivePoolForSlot(key) {
+    if (key === "critic" && getUnvotedGamesCount() <= 0) {
+      return MISSION_POOL.criticFallback;
+    }
+    return MISSION_POOL[key] || [];
+  }
 
   function getActiveMission(key) {
     const dm = userState.dailyMissions;
     if (!dm.variants) dm.variants = {};
-    const list = MISSION_POOL[key] || [];
-    const idx = dm.variants[key] || 0;
-    return list[idx % list.length];
+    const list = getActivePoolForSlot(key);
+    const idx = (dm.variants[key] || 0) % list.length;
+    const raw = list[idx];
+
+    // Se restano meno giochi da votare rispetto al target, adatta il target automaticamente
+    let target = raw.target;
+    let desc = raw.desc;
+    if (raw.stat === "votes") {
+      const rem = getUnvotedGamesCount();
+      if (rem > 0 && target > rem) {
+        target = rem;
+        desc = `Vota ${rem} ${rem === 1 ? "gioco" : "giochi"}`;
+      }
+    }
+
+    return {
+      ...raw,
+      target,
+      desc,
+      reward: getDynamicMissionReward(raw.baseReward)
+    };
+  }
+
+  function rotateMissionSlot(key) {
+    const dm = userState.dailyMissions;
+    if (!dm.variants) dm.variants = {};
+    if (!dm.offsets) dm.offsets = {};
+
+    const list = getActivePoolForSlot(key);
+    const currIdx = (dm.variants[key] || 0) % list.length;
+    let nextIdx = currIdx;
+    if (list.length > 1) {
+      while (nextIdx === currIdx) {
+        nextIdx = Math.floor(Math.random() * list.length);
+      }
+    }
+    dm.variants[key] = nextIdx;
+    dm.claimed[key] = false;
+
+    // Salva lo snapshot attuale come punto di partenza per la nuova sfida
+    const nextMission = getActiveMission(key);
+    const stats = getMissionStatsSnapshot();
+    dm.offsets[key] = stats[nextMission.stat] || 0;
   }
 
   function updateMissionsUI() {
     const dm = userState.dailyMissions;
-    const stats = {
-      plays: dm.plays || 0,
-      wins: dm.wins || 0,
-      unique: (dm.uniqueGames || []).length,
-      votes: dm.votes || 0
-    };
+    const stats = getMissionStatsSnapshot();
+    if (!dm.offsets) dm.offsets = {};
+
     const hasSkip = !!userState.inventory.mission_skipper;
     const bonusCard = document.getElementById("m-card-bonus");
     if (bonusCard) bonusCard.style.display = userState.inventory.vip_discount ? "flex" : "none";
 
-    Object.keys(MISSION_POOL).forEach(k => {
+    const badge = document.getElementById("dailyTierBadge");
+    if (badge) {
+      const lvl = currentUser ? getLevelInfo(userState.xp, true).level : 0;
+      badge.textContent = `Lv.${lvl} · ${dm.completedCount || 0} completate oggi`;
+    }
+
+    ["marathon", "dominator", "explorer", "critic", "bonus"].forEach(k => {
       const m = getActiveMission(k);
-      const val = Math.min(stats[m.stat] || 0, m.target);
-      const claimed = !!dm.claimed[k];
+      const offset = Number(dm.offsets[k]) || 0;
+      const currentVal = Math.max(0, (stats[m.stat] || 0) - offset);
+      const val = Math.min(currentVal, m.target);
+      const done = val >= m.target;
+
       const titleEl = document.getElementById("m-title-" + k);
       const descEl = document.getElementById("m-desc-" + k);
       const progEl = document.getElementById("m-prog-" + k);
@@ -3702,29 +3813,35 @@ TOURNAMENT</div>
       if (progEl) progEl.textContent = `${val} / ${m.target}`;
       if (barEl) barEl.style.width = `${Math.round((val / m.target) * 100)}%`;
       if (btnEl) {
-        btnEl.classList.toggle("is-claimed", claimed);
-        btnEl.classList.toggle("ready", !claimed && val >= m.target);
-        btnEl.disabled = claimed || val < m.target;
-        btnEl.textContent = claimed ? "RISCATTATA ✓" : (val >= m.target ? `RISCATTA +${m.reward} XP` : "IN CORSO");
+        btnEl.classList.toggle("is-claimed", false);
+        btnEl.classList.toggle("ready", done);
+        btnEl.disabled = !done;
+        btnEl.textContent = done
+          ? `RISCATTA +${m.reward.toLocaleString("it-IT")} XP`
+          : `IN CORSO · +${m.reward.toLocaleString("it-IT")} XP`;
       }
-      if (skipEl) skipEl.style.display = (hasSkip && !claimed && val < m.target && MISSION_POOL[k].length > 1) ? "block" : "none";
+      if (skipEl) {
+        const poolLen = getActivePoolForSlot(k).length;
+        skipEl.style.display = (hasSkip && !done && poolLen > 1) ? "block" : "none";
+      }
     });
   }
 
   window.claimDashboardMission = function (key) {
-    const dm = userState.dailyMissions;
-    if (dm.claimed[key]) return;
     const m = getActiveMission(key);
-    dm.claimed[key] = true;
-    addXp(m.reward || 200, "Missione completata!");
+    const stats = getMissionStatsSnapshot();
+    const offset = Number(userState.dailyMissions.offsets?.[key]) || 0;
+    const progress = Math.max(0, (stats[m.stat] || 0) - offset);
+    if (progress < m.target) return;
+
+    userState.dailyMissions.completedCount = (userState.dailyMissions.completedCount || 0) + 1;
+    rotateMissionSlot(key);
+    addXp(m.reward, `Missione "${m.title}" completata! Nuova sfida pronta.`);
   };
 
   window.skipDashboardMission = function (key) {
     if (!userState.inventory.mission_skipper) return;
-    const dm = userState.dailyMissions;
-    if (!dm.variants) dm.variants = {};
-    dm.variants[key] = ((dm.variants[key] || 0) + 1) % MISSION_POOL[key].length;
-    dm.claimed[key] = false;
+    rotateMissionSlot(key);
     saveState();
     showToast("🔄 Missione sostituita con una nuova sfida!");
   };
@@ -4964,5 +5081,3 @@ TOURNAMENT</div>
 </script>
 </body>
 </html>
-
-
