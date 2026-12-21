@@ -3207,16 +3207,24 @@ TOURNAMENT</div>
   }
 
   function checkPreviousWeekTournamentWinner() {
-    if (!isFirebaseActive || !db || !currentUser) return;
-    const prevWk = getPreviousWeekKey();
-    if (userState.claimedTournamentWinners && userState.claimedTournamentWinners[prevWk]) return;
+  if (!isFirebaseActive || !db || !currentUser) return;
+  const currentWk = getWeekKey();
 
-    db.ref(`tournaments/${prevWk}`).once("value").then(snap => {
-      if (!snap.exists()) return;
+  db.ref("tournaments").once("value").then(snap => {
+    if (!snap.exists()) return;
+    if (!userState.claimedTournamentWinners) userState.claimedTournamentWinners = {};
+
+    let updated = false;
+    snap.forEach(weekSnap => {
+      const wk = weekSnap.key;
+      // Controlla tutte le settimane concluse (diverse da quella attuale)
+      if (wk === currentWk) return;
+      if (userState.claimedTournamentWinners[wk]) return;
+
       let winnerUid = null;
       let bestScore = 0;
 
-      snap.forEach(ch => {
+      weekSnap.forEach(ch => {
         const val = ch.val();
         const sc = Number(val?.score) || 0;
         if (sc > bestScore) {
@@ -3226,13 +3234,16 @@ TOURNAMENT</div>
       });
 
       if (winnerUid && winnerUid === currentUser.uid && bestScore > 0) {
-        if (!userState.claimedTournamentWinners) userState.claimedTournamentWinners = {};
-        userState.claimedTournamentWinners[prevWk] = true;
-        addXp(TOURNAMENT_WINNER_XP, `🏆 1° Posto Torneo Settimanale (${prevWk})!`, false, true);
-        showToast(`🏆 HAI VINTO IL TORNEO DELLA SCORSA SETTIMANA! +${TOURNAMENT_WINNER_XP.toLocaleString("it-IT")} XP accreditati!`);
+        userState.claimedTournamentWinners[wk] = true;
+        addXp(TOURNAMENT_WINNER_XP, `🏆 1° Posto Torneo (${wk})!`, false, true);
+        showToast(`🏆 HAI VINTO IL TORNEO (${wk})! +${TOURNAMENT_WINNER_XP.toLocaleString("it-IT")} XP accreditati!`);
+        updated = true;
       }
-    }).catch(() => {});
-  }
+    });
+
+    if (updated) saveState();
+  }).catch(err => console.error("Errore controllo vincitore torneo:", err));
+}
 
   window.claimWeeklyTournamentReward = function () {
     const wk = getWeekKey();
