@@ -1202,6 +1202,13 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; overflow: hidden; flex-shrink: 0;
   }
+  #view-leaderboard .lb-avatar-mini { width: 42px; height: 42px; box-shadow: 0 0 0 2px rgba(255,255,255,.18); }
+  #view-leaderboard .lb-avatar-mini.is-small { width: 24px; height: 24px; font-size: .65rem; display: inline-flex; vertical-align: middle; }
+  .lb-general-list .lb-row { transition: transform .15s; }
+  .lb-general-list .lb-row:hover { transform: translateY(-2px); }
+  .lb-general-list .lb-row:nth-child(1) { border-color: #fbbf24; box-shadow: 0 0 16px rgba(251,191,36,.25); }
+  .lb-general-list .lb-row:nth-child(2) { border-color: #cbd5e1; }
+  .lb-general-list .lb-row:nth-child(3) { border-color: #d97706; }
   .lb-avatar-mini img { width: 100%; height: 100%; object-fit: cover; }
   .lb-player-name { font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .lb-player-sub { font-size: 0.73rem; color: var(--text-muted); }
@@ -2806,18 +2813,18 @@ TOURNAMENT</div>
   const GAME_STORAGE_KEYS_MAP = [
     { gameName: "Unos", winKeys: ["wins_MasterUno", "wins_Unos"], pointKeys: ["points_MasterUno", "points_Unos"], statsKeys: ["MasterUnoStats"] },
     { gameName: "Word Rush", winKeys: ["wins_Word Rush", "wins_WORD-RUSH"], pointKeys: ["points_Word Rush", "points_WORD-RUSH"], statsKeys: ["Word RushStats"] },
-    { gameName: "Non Fidarti", winKeys: ["wins_Non Fidarti", "wins_non-fidarti"], pointKeys: ["points_Non Fidarti", "points_non-fidarti"], statsKeys: ["NonFidartiStats"] },
-    { gameName: "Exploding Bomb", winKeys: ["wins_Exploding Bomb", "wins_MasterKittens"], pointKeys: ["points_Exploding Bomb", "points_MasterKittens"], statsKeys: ["MasterKittensStats"] },
+    { gameName: "Non Fidarti", winKeys: ["wins_Non Fidarti", "wins_non-fidarti"], pointKeys: ["nonFidartiHighScore", "points_Non Fidarti", "points_non-fidarti"], statsKeys: ["NonFidartiStats"] },
+    { gameName: "Exploding Bomb", winKeys: ["ek_wins", "wins_Exploding Bomb", "wins_MasterKittens"], pointKeys: ["points_masterkittens", "points_Exploding Bomb", "points_MasterKittens"], statsKeys: ["MasterKittensStats"] },
     { gameName: "Impostore", winKeys: ["wins_Impostore", "wins_MasterMurder"], pointKeys: ["points_Impostore", "points_MasterMurder"], statsKeys: ["MasterMurderStats"] },
-    { gameName: "Word Duel", winKeys: ["wins_Word Duel", "wins_MasterVerbum"], pointKeys: ["points_Word Duel", "points_MasterVerbum"], statsKeys: ["MasterVerbumStats"] },
+    { gameName: "Word Duel", winKeys: ["wins_Word Duel", "wins_MasterVerbum"], pointKeys: ["points_masterverbum", "points_Word Duel", "points_MasterVerbum"], statsKeys: ["MasterVerbumStats"] },
     { gameName: "Sudoku", winKeys: ["wins_Sudoku", "wins_MasterSudoku"], pointKeys: ["points_Sudoku", "points_MasterSudoku"], statsKeys: ["MasterSudokuStats"] },
     { gameName: "Free the Key", winKeys: ["wins_Free the Key", "wins_MasterKey"], pointKeys: ["points_Free the Key", "points_MasterKey", "points_masterkey"], statsKeys: ["MasterKeyStats"] },
-    { gameName: "Tetra Block", winKeys: ["wins_Tetra Block", "wins_MasterBlock"], pointKeys: ["points_Tetra Block", "points_MasterBlock"], statsKeys: ["MasterBlockStats"] },
+    { gameName: "Tetra Block", winKeys: ["wins_Tetra Block", "wins_MasterBlock"], pointKeys: ["points_masterblock", "points_Tetra Block", "points_MasterBlock"], statsKeys: ["MasterBlockStats"] },
     { gameName: "Tris Battle", winKeys: ["wins_Tris Battle", "wins_MasterTris"], pointKeys: ["points_Tris Battle", "points_MasterTris"], statsKeys: ["MasterTrisStats"] },
     { gameName: "Code Breaker", winKeys: ["wins_Code Breaker", "wins_MasterPassword"], pointKeys: ["points_Code Breaker", "points_MasterPassword"], statsKeys: ["MasterPasswordStats"] },
-    { gameName: "Royal Chess", winKeys: ["wins_Royal Chess", "wins_MasterChess"], pointKeys: ["points_Royal Chess", "points_MasterChess"], statsKeys: ["MasterChessStats"] },
-    { gameName: "BlackJack", winKeys: ["wins_BlackJack", "wins_MasterBlackJack"], pointKeys: ["points_BlackJack", "points_MasterBlackJack"], statsKeys: ["MasterBlackJackStats"] },
-    { gameName: "Snake", winKeys: ["wins_Snake", "wins_MasterSnake"], pointKeys: ["points_Snake", "points_MasterSnake", "snake_best_score"], statsKeys: ["MasterSnakeStats"] },
+    { gameName: "Royal Chess", winKeys: ["wins_Royal Chess", "wins_MasterChess"], pointKeys: ["points_masterchess", "points_Royal Chess", "points_MasterChess"], statsKeys: ["MasterChessStats"] },
+    { gameName: "BlackJack", winKeys: ["bj_wins", "wins_BlackJack", "wins_MasterBlackJack"], pointKeys: ["bj_score", "points_BlackJack", "points_MasterBlackJack"], statsKeys: ["MasterBlackJackStats"] },
+    { gameName: "Snake", winKeys: ["wins_Snake", "wins_MasterSnake"], pointKeys: ["snake_total_points", "points_Snake", "points_MasterSnake", "snake_best_score"], statsKeys: ["MasterSnakeStats"] },
     { gameName: "Atlantea", winKeys: ["wins_Atlantea", "wins_atlantea"], pointKeys: ["points_Atlantea", "points_atlantea"], statsKeys: ["AtlanteaStats"] },
     { gameName: "Battaglia Navale", winKeys: ["wins_Battaglia Navale", "wins_Battaglia-Navale", "wins_battaglia-navale"], pointKeys: ["points_Battaglia Navale", "points_Battaglia-Navale", "points_battaglia-navale"], statsKeys: ["BattagliaNavaleStats", "Battaglia-NavaleStats"] }
   ];
@@ -3165,14 +3172,16 @@ TOURNAMENT</div>
 
   /* ==================== 4. TORNEO SETTIMANALE, PREMIO +20.000 XP & TIMER ==================== */
   function getWeekNumber(d = new Date()) {
-    const dt = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const dt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
     dt.setUTCDate(dt.getUTCDate() + 4 - (dt.getUTCDay() || 7));
     const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
     return Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
   }
 
   function getWeekKey(d = new Date()) {
-    return `week_${d.getUTCFullYear()}_${getWeekNumber(d)}`;
+    const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+    return `week_${t.getUTCFullYear()}_${getWeekNumber(d)}`;
   }
 
   function getPreviousWeekKey(d = new Date()) {
@@ -3197,13 +3206,22 @@ TOURNAMENT</div>
     if (safePts <= 0) return;
     const wk = getWeekKey();
     userState.tournamentScores[wk] = (Number(userState.tournamentScores[wk]) || 0) + safePts;
-    if (isFirebaseActive && db && currentUser) {
-      db.ref(`tournaments/${wk}/${currentUser.uid}`).set({
-        username: userState.username,
-        score: userState.tournamentScores[wk],
-        updatedAt: Date.now()
-      }).catch(() => {});
-    }
+    publishTournamentScore();
+  }
+
+  function publishTournamentScore() {
+    const wk = getWeekKey();
+    const score = Number(userState.tournamentScores[wk]) || 0;
+    if (!score || !isFirebaseActive || !db || !currentUser) return;
+    db.ref(`tournaments/${wk}/${currentUser.uid}`).set({
+      username: userState.username,
+      avatar: userState.avatar || "",
+      score,
+      updatedAt: Date.now()
+    }).catch(err => {
+      console.error("Punti torneo non salvati:", err);
+      showToast("⚠️ Punti torneo non salvati online: " + (err.code || "errore"));
+    });
   }
 
   function checkPreviousWeekTournamentWinner() {
@@ -3553,6 +3571,13 @@ TOURNAMENT</div>
     userState.bestScoresPerGame[canonicalName] = (Number(userState.bestScoresPerGame[canonicalName]) || 0) + safePts;
     userState.dailyMissions.wins++;
 
+    const snapKey = `arcade_synced_raw_v2_${(currentUser && currentUser.uid) || "guest"}`;
+    const snapData = safeJsonParse(localStorage.getItem(snapKey)) || {};
+    if (snapData[canonicalName]) {
+      snapData[canonicalName].msg = true;
+      localStorage.setItem(snapKey, JSON.stringify(snapData));
+    }
+
     const activeT = getActiveTournamentGameObj();
     if (canonicalName.toLowerCase() === activeT.title.toLowerCase()) {
       addTournamentPoints(safePts);
@@ -3575,7 +3600,7 @@ TOURNAMENT</div>
     if (!gameName) return;
 
     const rawPts = Number(p.score ?? p.points);
-    const rawXp = Number(p.xp ?? p.points);
+    const rawXp = Number(p.xp ?? p.generalPoints ?? p.points);
     const isValidWin = p.win === true || p.isWin === true || (Number.isFinite(rawPts) && rawPts > 0);
     if (!isValidWin) return;
 
@@ -3586,7 +3611,7 @@ TOURNAMENT</div>
 
   function syncFromGamesLocalStorage() {
     const uid = (currentUser && currentUser.uid) || "guest";
-    const snapshotKey = `arcade_synced_game_totals_${uid}`;
+    const snapshotKey = `arcade_synced_raw_v2_${uid}`;
     let synced = safeJsonParse(localStorage.getItem(snapshotKey)) || {};
     let changed = false;
     let totalXpGained = 0;
@@ -3610,15 +3635,21 @@ TOURNAMENT</div>
       const currWins = Number(userState.winsPerGame?.[cfg.gameName]) || 0;
       const currBest = Number(userState.bestScoresPerGame?.[cfg.gameName]) || 0;
 
-      if (!prev) {
-        synced[cfg.gameName] = { wins: Math.max(detectedWins, currWins), points: Math.max(detectedPoints, currBest) };
+      if (!prev || prev.wins === undefined) {
+        synced[cfg.gameName] = { wins: detectedWins, points: detectedPoints };
         if (detectedWins > currWins) { userState.winsPerGame[cfg.gameName] = detectedWins; changed = true; }
         if (detectedPoints > currBest) { userState.bestScoresPerGame[cfg.gameName] = detectedPoints; changed = true; }
         return;
       }
 
-      const deltaWins = Math.max(0, detectedWins - Math.max(Number(prev.wins) || 0, currWins));
-      const deltaPoints = Math.max(0, detectedPoints - Math.max(Number(prev.points) || 0, currBest));
+      const deltaWins = Math.max(0, detectedWins - (Number(prev.wins) || 0));
+      const deltaPoints = Math.max(0, detectedPoints - (Number(prev.points) || 0));
+
+      // Già conteggiato tramite messaggio del gioco: aggiorna solo il riferimento
+      if (prev.msg && (deltaWins || deltaPoints)) {
+        synced[cfg.gameName] = { wins: detectedWins, points: detectedPoints };
+        return;
+      }
 
       if (deltaWins > 0 || deltaPoints > 0) {
         const baseReward = deltaPoints > 0 ? deltaPoints : (deltaWins * 50);
@@ -3627,7 +3658,7 @@ TOURNAMENT</div>
           userState.winsPerGame[cfg.gameName] = currWins + deltaWins;
           userState.dailyMissions.wins += deltaWins;
         }
-        userState.bestScoresPerGame[cfg.gameName] = Math.max(currBest, detectedPoints || (currBest + baseReward));
+        userState.bestScoresPerGame[cfg.gameName] = currBest + baseReward;
 
         if (cfg.gameName.toLowerCase() === activeTourney.title.toLowerCase()) {
           const tourneyPts = deltaPoints > 0 ? deltaPoints : (deltaWins * 50);
@@ -4151,9 +4182,9 @@ TOURNAMENT</div>
         <div class="lb-row ${isMe ? "is-me" : ""} ${rb > 0 ? "is-rebirth" : ""}">
           <div class="lb-row-left">
             <div class="lb-pos-badge">${medal}</div>
-            <div class="lb-avatar-mini">${u.username.charAt(0).toUpperCase()}</div>
+            <div class="lb-avatar-mini">${lbAvatar(u.avatar, u.username)}</div>
             <div>
-              <div class="lb-player-name">${u.username} ${isMe ? "(Tu)" : ""} ${rb > 0 ? `<span class="rb-seal-badge">RB ${rb}</span>` : ""}</div>
+              <div class="lb-player-name">${escapeHtml(u.username)} ${isMe ? "(Tu)" : ""} ${rb > 0 ? `<span class="rb-seal-badge">RB ${rb}</span>` : ""}</div>
               <div class="lb-player-sub">Lv.${lvl} · ${u.gamesPlayed || 0} partite</div>
             </div>
           </div>
@@ -4185,9 +4216,9 @@ TOURNAMENT</div>
           <div class="lb-row ${isMe ? "is-me" : ""}">
             <div class="lb-row-left">
               <div class="lb-pos-badge">${medal}</div>
-              <div class="lb-avatar-mini">${(r.username || "G").charAt(0).toUpperCase()}</div>
+              <div class="lb-avatar-mini">${lbAvatar(isMe ? userState.avatar : (r.avatar || cachedFirebaseUsers.find(u => u.uid === r.uid)?.avatar), r.username)}</div>
               <div>
-                <div class="lb-player-name">${r.username || "Giocatore"} ${isMe ? "(Tu)" : ""} ${i === 0 ? `<span class="rb-seal-badge">+20K XP</span>` : ""}</div>
+                <div class="lb-player-name">${escapeHtml(r.username || "Giocatore")} ${isMe ? "(Tu)" : ""} ${i === 0 ? `<span class="rb-seal-badge">+20K XP</span>` : ""}</div>
                 <div class="lb-player-sub">Torneo: ${activeT.title}</div>
               </div>
             </div>
@@ -4203,7 +4234,7 @@ TOURNAMENT</div>
           snap.forEach(ch => {
             const val = ch.val();
             if (val && (Number(val.score) || 0) > 0) {
-              rows.push({ uid: ch.key, username: val.username || "Giocatore", score: Number(val.score) || 0 });
+              rows.push({ uid: ch.key, username: val.username || "Giocatore", avatar: val.avatar, score: Number(val.score) || 0 });
             }
           });
         }
@@ -4266,16 +4297,16 @@ TOURNAMENT</div>
         if (currentUser && u.uid === currentUser.uid) return;
         if ((u.username || "").toLowerCase() === myNameLower) return;
         const sc = getGameLeaderboardScore(u, g);
-        if (sc > 0) board.push({ n: u.username, s: sc });
+        if (sc > 0) board.push({ n: u.username, s: sc, a: u.avatar });
       });
 
       const mySc = getGameLeaderboardScore(userState, g);
-      if (mySc > 0) board.push({ n: userState.username, s: mySc });
+      if (mySc > 0) board.push({ n: userState.username, s: mySc, a: userState.avatar });
 
       board.sort((a, b) => b.s - a.s);
       const top3 = board.slice(0, 3).map((r, i) => `
         <div class="lb-top3-row">
-          <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${r.n}</span>
+          <span class="lb-top3-player">${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} <span class="lb-avatar-mini is-small">${lbAvatar(r.a, r.n)}</span> ${escapeHtml(r.n)}</span>
           <strong>${r.s.toLocaleString("it-IT")} pts</strong>
         </div>`).join("") || `<div class="panel-subtitle">Nessun record registrato</div>`;
 
@@ -4588,13 +4619,22 @@ TOURNAMENT</div>
   window.handleAvatarFileUpload = function (e) {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      userState.avatar = reader.result;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 160;
+      const side = Math.min(img.width, img.height);
+      c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 160, 160);
+      URL.revokeObjectURL(url);
+      userState.avatar = c.toDataURL("image/jpeg", 0.82);
       saveState();
+      publishTournamentScore();
+      refreshLeaderboardData(false);
       showToast("📷 Foto profilo aggiornata!");
     };
-    reader.readAsDataURL(file);
+    img.onerror = () => showToast("❌ Immagine non valida.");
+    img.src = url;
   };
 
   function renderProfileCharts() {
@@ -4788,6 +4828,34 @@ TOURNAMENT</div>
   };
 
   /* ==================== 17. AGGIORNAMENTO GLOBALE UI ==================== */
+  function escapeHtml(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function isImageAvatar(v) {
+    return typeof v === "string" && /^(Image\/|data:image|https:)/.test(v);
+  }
+
+  function lbAvatar(val, name) {
+    const initial = escapeHtml(String(name || "G").charAt(0).toUpperCase());
+    if (isImageAvatar(val)) return `<img src="${escapeHtml(val)}" alt="" loading="lazy" onerror="this.replaceWith('${/^\w$/.test(initial) ? initial : "👤"}')"/>`;
+    return val ? escapeHtml(String(val).slice(0, 4)) : initial;
+  }
+
+  let navalRef = null;
+  function watchNavalWins(uid) {
+    if (navalRef) navalRef.off();
+    navalRef = db.ref(`navalBattle/stats/${uid}/wins`);
+    navalRef.on("value", snap => {
+      const wins = Number(snap.val()) || 0;
+      const key = `naval_wins_${uid}`;
+      const prev = localStorage.getItem(key);
+      localStorage.setItem(key, wins);
+      const delta = prev === null ? 0 : wins - Number(prev);
+      if (delta > 0) registerGameWin("Battaglia Navale", 100 * delta, 100 * delta);
+    });
+  }
+
   function renderAvatarInto(el, avatarVal, name) {
     if (!el) return;
     if (avatarVal && (avatarVal.startsWith("Image/") || avatarVal.startsWith("data:image") || avatarVal.startsWith("http"))) {
@@ -4963,12 +5031,11 @@ TOURNAMENT</div>
 
     if (isFirebaseActive && db && auth) {
       db.ref("settings/forcedTournament").on("value", snap => {
-        if (snap.exists()) {
-          forcedTournamentGame = snap.val();
-          localStorage.setItem("forced_tournament_game", forcedTournamentGame);
-          updateAllUI();
-          renderGamesCatalog();
-        }
+        forcedTournamentGame = snap.val() || null;
+        if (forcedTournamentGame) localStorage.setItem("forced_tournament_game", forcedTournamentGame);
+        else localStorage.removeItem("forced_tournament_game");
+        updateAllUI();
+        renderGamesCatalog();
       });
 
       db.ref("broadcast").on("value", snap => {
@@ -5007,6 +5074,8 @@ TOURNAMENT</div>
             else db.ref("users/" + user.uid).set(userState).catch(() => {});
             syncFromGamesLocalStorage();
             checkPreviousWeekTournamentWinner();
+            publishTournamentScore();
+            watchNavalWins(user.uid);
             updateAllUI();
             refreshLeaderboardData(false);
           });
@@ -5078,7 +5147,7 @@ TOURNAMENT</div>
     });
 
     const uid = (currentUser && currentUser.uid) || "guest";
-    localStorage.removeItem(`arcade_synced_game_totals_${uid}`);
+    localStorage.removeItem(`arcade_synced_raw_v2_${uid}`);
 
     saveState();
 
